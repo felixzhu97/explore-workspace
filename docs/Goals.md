@@ -10,7 +10,9 @@ Explore Workspace 目标态索引。细节在各产品 `goals/`；不得当作�
 ## 产品目标入口
 
 1. [IAM — 目标](iam/goals/)
+2. [Three — 目标](three/goals/)
 
 ## 目标册
 
 1. [Zero Trust — 零信任](iam/goals/zero-trust/) · [Glossary](iam/goals/zero-trust/Glossary.md) · [References](iam/goals/zero-trust/References.md)
+2. [Spatial AI — 空间智能](three/goals/spatial-ai/) · [Glossary](three/goals/spatial-ai/Glossary.md) · [References](three/goals/spatial-ai/References.md)

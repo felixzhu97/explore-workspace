@@ -35,7 +35,7 @@
 | lowcode | [Glossary](lowcode/Glossary.md) | [References](lowcode/References.md) | — | [USM](lowcode/User-Story-Map.md) | [c4-model](lowcode/c4-model/) |
 | ml | [Glossary](ml/Glossary.md) | [References](ml/References.md) | [Guideline](ml/Guideline.md) | [USM](ml/User-Story-Map.md) | [c4-model](ml/c4-model/) |
 | portfolio | [Glossary](portfolio/Glossary.md) | [References](portfolio/References.md) | — | [USM](portfolio/User-Story-Map.md) | [c4-model](portfolio/c4-model/) |
-| three | [Glossary](three/Glossary.md) | [References](three/References.md) | — | [USM](three/User-Story-Map.md) | [c4-model](three/c4-model/) |
+| three | [Glossary](three/Glossary.md) | [References](three/References.md) | — | [USM](three/User-Story-Map.md) | [c4-model](three/c4-model/) · [goals](three/goals/) |
 
 ## 目录
 
