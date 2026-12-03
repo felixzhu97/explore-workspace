@@ -1,25 +1,107 @@
-' Explore Workspace — 共用 PlantUML 样式（黑白 · 正交直线）
-' 凡图必引：结构图用 style-c4.puml；类图 / 领域图直接 !include 本文件。
+' Explore Workspace — crow's foot domain / class style
+' Notation: IE crow's foot (||--o{ / }o--|| / …).
+' Types: Aggregate Root · Entity · Value Object · Domain Event · Interface.
+' Pale header by stereotype, white body; hide «stereotype» and type circles.
+' Structural C4 uses style-c4.puml instead.
+hide stereotype
+hide circle
 skinparam backgroundColor #FFFFFF
 skinparam shadowing false
-skinparam roundcorner 0
+skinparam roundcorner 8
 skinparam linetype ortho
 skinparam ArrowColor #000000
-skinparam ArrowThickness 1
-skinparam ArrowFontColor #000000
-skinparam defaultFontColor #000000
+skinparam ArrowThickness 1.25
+skinparam ArrowFontColor #263238
+skinparam defaultFontColor #263238
 skinparam BorderColor #000000
-skinparam PackageBorderColor #000000
-skinparam PackageFontColor #000000
+skinparam PackageBorderColor #546E7A
+skinparam PackageFontColor #37474F
+skinparam classAttributeIconSize 0
+skinparam CircledCharacterFontSize 0
+skinparam CircledCharacterRadius 0
+skinparam packageStyle rectangle
+
+' Default — soft gray header, white body, black edge
 skinparam class {
   BackgroundColor #FFFFFF
   BorderColor #000000
-  FontColor #000000
+  FontColor #263238
+  HeaderBackgroundColor #F5F7FA
+  StereotypeFontColor #78909C
 }
-skinparam package {
+
+' Aggregate Root — soft green
+skinparam class<<Aggregate Root>> {
   BackgroundColor #FFFFFF
   BorderColor #000000
-  FontColor #000000
+  FontColor #263238
+  HeaderBackgroundColor #E0F2E9
 }
-skinparam packageStyle rectangle
-skinparam classAttributeIconSize 0
+skinparam class<<AggregateRoot>> {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #263238
+  HeaderBackgroundColor #E0F2E9
+}
+
+' Entity — lighter green
+skinparam class<<Entity>> {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #263238
+  HeaderBackgroundColor #E8F5E9
+}
+
+' Value Object — soft lavender
+skinparam class<<Value Object>> {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #263238
+  HeaderBackgroundColor #EDE7F6
+}
+skinparam class<<ValueObject>> {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #263238
+  HeaderBackgroundColor #EDE7F6
+}
+
+' Domain Event — soft orange
+skinparam class<<Domain Event>> {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #263238
+  HeaderBackgroundColor #FFF3E0
+}
+skinparam class<<DomainEvent>> {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #263238
+  HeaderBackgroundColor #FFF3E0
+}
+
+' Interface (仓储 / 领域服务端口) — soft indigo
+skinparam class<<Interface>> {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #263238
+  HeaderBackgroundColor #E8EAF6
+}
+
+skinparam package {
+  BackgroundColor #FAFBFC
+  BorderColor #78909C
+  FontColor #37474F
+}
+
+skinparam sequence {
+  ArrowColor #000000
+  LifeLineBorderColor #78909C
+  LifeLineBackgroundColor #FFFFFF
+  ParticipantBorderColor #000000
+  ParticipantBackgroundColor #F5F7FA
+  ParticipantFontColor #263238
+  ActorBorderColor #000000
+  ActorBackgroundColor #E3EEF8
+  ActorFontColor #263238
+}

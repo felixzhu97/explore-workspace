@@ -1,6 +1,5 @@
 @startuml C4-Dynamic-Native-Pkce-Login
 !include ../../c4-model/style.puml
-!theme plain
 title 动态 — 原生登录（PKCE）
 
 actor "End User" as user

@@ -6,10 +6,10 @@ FinPulse 单体仓的 PlantUML C4 图。
 
 | Track | Files | Style |
 | ----- | ----- | ----- |
-| **Structural C4** | C1–C3、Deployment | 官方 **`C4_blue_new`** 主题（线框；亦覆盖组件） |
-| **Domain + Dynamics** | Code 领域模型、`C4-Dynamic-*` | 经 [`style-zinc.puml`](./style-zinc.puml) 共享 zinc 外观 |
+| **Structural C4** | C1–C3、Deployment | [`../../c4-model/style-c4.puml`](../../c4-model/style-c4.puml) 官方 `C4_blue` |
+| **Domain + Dynamics** | Code 领域模型、`C4-Dynamic-*` | [`../../c4-model/style.puml`](../../c4-model/style.puml) 乌鸦脚 · 五类（聚合根/实体/值对象/领域事件/接口） |
 
-禁止将 `C4_blue_new` 混入领域 / 动态图（亦禁止对结构 C4 套用 `style-zinc.puml`）。优先 `C4_blue_new`，勿仅用裸 `!NEW_C4_STYLE=1`，以保证 Component 图保持线框外观。
+样式以工作区共用文件为准；领域图用乌鸦脚 `style.puml`（五类 stereotype）；结构图用 `style-c4.puml` 的 `C4_blue`。
 
 ## 文件
 
@@ -23,8 +23,6 @@ FinPulse 单体仓的 PlantUML C4 图。
 | [C4-Dynamic-Auth-Login.puml](./C4-Dynamic-Auth-Login.puml) | Dynamic | 登录 → auth 模块 → DB → Bearer token |
 | [C4-Dynamic-Portfolio-Aggregate.puml](./C4-Dynamic-Portfolio-Aggregate.puml) | Dynamic | Client → Java 代理 → Python → DB → 聚合 |
 | [C4-Dynamic-Quotes-Subscribe.puml](./C4-Dynamic-Quotes-Subscribe.puml) | Dynamic | WS `/ws/quotes` 订阅与行情推送 |
-| [style-zinc.puml](./style-zinc.puml) | Shared | 仅用于 Code + Dynamics 的 zinc 样式 |
-
 > Component 与 Deployment **有意**不拆为 Backend/Frontend 或 Production 兄弟文件。
 
 ### Code / 领域模型说明
@@ -35,23 +33,9 @@ FinPulse 单体仓的 PlantUML C4 图。
 - 类型化 Id / Money / Symbol / Quantity 位于 `domain.model`（无 `domain.vo`）；实体使用 `@EmbeddedId` 类型化 id。
 - 行为为动词 + 名词（`createPortfolio`、`updateName`、`changeStatus`）。
 
-### Dynamic 角色配色
-
-`C4-Dynamic-*` 按角色着色参与者（经 `style-zinc.puml` stereotype）：
-
-| Stereotype | Role | Tint |
-| ---------- | ---- | ---- |
-| (actor) | 投资者 / 用户 | Emerald |
-| `<<ui>>` | Portal / Admin / Mobile | Slate |
-| `<<java>>` | Java API `:8801` | Blue |
-| `<<python>>` | Python Analytics `:8800` | Teal |
-| `<<db>>` | PostgreSQL | Amber |
-| `<<bus>>` | Redis / Kafka | Orange |
-| `<<external>>` | 行情提供方 | Zinc gray |
-
 ### 何时打开哪条轨道
 
-- 边界 / 部署拓扑 → Structural C4（`C4_blue_new`）。
+- 边界 / 部署拓扑 → Structural C4（`C4_blue`）。
 - 统一语言 / 聚合根 → Code 领域模型。
 - 运行时请求路径（认证、组合聚合、行情）→ `C4-Dynamic-*`。
 

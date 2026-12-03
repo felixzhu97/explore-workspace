@@ -1,51 +1,36 @@
 @startuml C4-Code-Domain-Model-Relations
 !include ../../c4-model/style.puml
-!theme plain
-skinparam classAttributeIconSize 0
-skinparam class {
-  BackgroundColor #FFFFFF
-  BorderColor #000000
-  FontColor #000000
-}
+hide stereotype
+hide circle
+
 
 title 领域模型关系 — Explore IAM
 
 hide members
 
-legend right
-  |= Stereotype |= 中文术语 |
-  | Bounded Context | 限界上下文 |
-  | Aggregate Root | 聚合根 |
-  | Entity | 实体 |
-  | Value Object | 值对象 |
-  | Domain Event | 领域事件 |
-  | Domain Service | 领域服务 |
-  | Repository | 仓储 |
-  | System | 系统 |
-  | Service | 应用服务 |
-endlegend
+!include ../../c4-model/legend-stereotype.puml
 
-package "Domain Kernel (shared/kernel)" as pkg_kernel {
-  class AbstractImmutableEntity<IdT> <<Abstract>> 
-  class AbstractEntity<IdT> <<Abstract>> 
-  class AbstractEmbeddable as "AbstractEmbeddable\n抽象可嵌入类型" <<Abstract>>
-  class AbstractNamedEntity <<Abstract>>
-  class AbstractAuditEvent <<Abstract>>
-  class DomainStrings 
+package "Domain Kernel\n领域内核" as pkg_kernel {
+  class "AbstractImmutableEntity\n不可变实体基类" as AbstractImmutableEntity<IdT> <<Entity>> 
+  class "AbstractEntity\n可变聚合基类" as AbstractEntity<IdT> <<Entity>> 
+  class AbstractEmbeddable as "AbstractEmbeddable\n可嵌入值对象基类" <<Value Object>>
+  class AbstractNamedEntity as "AbstractNamedEntity\n具名聚合基类" <<Entity>>
+  class AbstractAuditEvent as "AbstractAuditEvent\n不可变审计聚合基类" <<Domain Event>>
+  class DomainStrings as "DomainStrings\n域字符串校验"
 }
 
 AbstractEntity --|> AbstractImmutableEntity
 AbstractNamedEntity --|> AbstractEntity
 AbstractAuditEvent --|> AbstractImmutableEntity
 
-package "Common" as pkg_common {
-  class ResourceName <<Value Object>>
-  class "Permission" as Permission <<Value Object>> 
-  class Resource <<Value Object>>
-  class Scope <<Value Object>>
-  class PrincipalId <<Value Object>>
-  class ReasonCode <<Value Object>>
-  enum Effect <<Enum>>
+package "Common\n横切" as pkg_common {
+  class ResourceName as "ResourceName\n资源名" <<Value Object>>
+  class Permission as "Permission\n权限" <<Value Object>> 
+  class Resource as "Resource\n资源" <<Value Object>>
+  class Scope as "Scope\n范围" <<Value Object>>
+  class PrincipalId as "PrincipalId\n主体 ID" <<Value Object>>
+  class ReasonCode as "ReasonCode\n理由码" <<Value Object>>
+  enum Effect as "Effect\n效力" <<Value Object>>
 }
 
 ResourceName --|> AbstractEmbeddable
@@ -55,111 +40,116 @@ Scope --|> AbstractEmbeddable
 PrincipalId --|> AbstractEmbeddable
 ReasonCode --|> AbstractEmbeddable
 
-package "Identity" as pkg_identity {
+package "Identity\n身份" as pkg_identity {
   class User as "User\n用户" <<Aggregate Root>>
   class Group as "Group\n组" <<Aggregate Root>>
-  class ExternalId <<Value Object>>
-  class UserProvisionedEvent <<Domain Event>>
-  class UserProfileChangedEvent <<Domain Event>>
-  class UserDeactivatedEvent <<Domain Event>>
-  class UserReactivatedEvent <<Domain Event>>
-  class UserPasswordResetEvent <<Domain Event>>
-  class UserRoleAssignedEvent <<Domain Event>>
-  class UserRoleUnassignedEvent <<Domain Event>>
-  class UserDeletionRequestedEvent <<Domain Event>>
-  class UserDeletedEvent <<Domain Event>>
-  class GroupCreatedEvent <<Domain Event>>
-  class GroupProfileChangedEvent <<Domain Event>>
-  class GroupMembershipChangedEvent <<Domain Event>>
-  class GroupDeletedEvent <<Domain Event>>
-  class RoleCreatedEvent <<Domain Event>>
-  class GroupMember <<Entity>>
+  class ExternalId as "ExternalId\n外部 ID" <<Value Object>>
+  class UserProvisionedEvent as "UserProvisionedEvent\n用户已开通事件" <<Domain Event>>
+  class UserProfileChangedEvent as "UserProfileChangedEvent\n用户资料已变更事件" <<Domain Event>>
+  class UserDeactivatedEvent as "UserDeactivatedEvent\n用户已停用事件" <<Domain Event>>
+  class UserReactivatedEvent as "UserReactivatedEvent\n用户已恢复事件" <<Domain Event>>
+  class UserPasswordResetEvent as "UserPasswordResetEvent\n用户密码已重置事件" <<Domain Event>>
+  class UserRoleAssignedEvent as "UserRoleAssignedEvent\n用户已分配角色事件" <<Domain Event>>
+  class UserRoleUnassignedEvent as "UserRoleUnassignedEvent\n用户已解除角色事件" <<Domain Event>>
+  class UserDeletionRequestedEvent as "UserDeletionRequestedEvent\n用户删除请求事件" <<Domain Event>>
+  class UserDeletedEvent as "UserDeletedEvent\n用户已删除事件" <<Domain Event>>
+  class GroupCreatedEvent as "GroupCreatedEvent\n组已创建事件" <<Domain Event>>
+  class GroupProfileChangedEvent as "GroupProfileChangedEvent\n组资料已变更事件" <<Domain Event>>
+  class GroupMembershipChangedEvent as "GroupMembershipChangedEvent\n组成员已变更事件" <<Domain Event>>
+  class GroupDeletedEvent as "GroupDeletedEvent\n组已删除事件" <<Domain Event>>
+  class RoleCreatedEvent as "RoleCreatedEvent\n角色已创建事件" <<Domain Event>>
+  class GroupMember as "GroupMember\n组成员" <<Entity>>
   class RoleAssignment as "RoleAssignment\n角色绑定" <<Entity>>
   class Role as "Role\n角色" <<Aggregate Root>>
-  class ImpersonationPolicy <<Value Object>>
-  class TotpCredential <<Aggregate Root>>
-  class WebAuthnCredential <<Value Object>>
+  class ImpersonationPolicy as "ImpersonationPolicy\n模拟策略" <<Value Object>>
+  class TotpCredential as "TotpCredential\nTOTP 凭证" <<Aggregate Root>>
+  class WebAuthnCredential as "WebAuthnCredential\nWebAuthn 凭证" <<Value Object>>
 }
 
 User --|> AbstractEntity
 Group --|> AbstractEntity
 Role --|> AbstractNamedEntity
 TotpCredential --|> AbstractEntity
-Group "1" *-- "0..*" GroupMember : members
-User "1" *-- "0..*" RoleAssignment : roleBindings
-User "1" o-- "0..1" TotpCredential : optional
-User "1" o-- "0..*" WebAuthnCredential : passkeys
-Role --> ResourceName
-Role --> ImpersonationPolicy
+Group ||--o{ GroupMember : 成员 / members
+User ||--o{ RoleAssignment : 角色绑定 / roleBindings
+User ||--o{ TotpCredential : 可选 / optional
+User ||--o{ WebAuthnCredential : 通行密钥 / passkeys
+Role }o--|| ResourceName
+Role }o--|| ImpersonationPolicy
 ExternalId --|> AbstractEmbeddable
-User --> ExternalId
-Group --> ExternalId
-UserProvisionedEvent ..> User : userId
-UserDeletionRequestedEvent ..> User : userId
-GroupMembershipChangedEvent ..> Group : groupId
-RoleCreatedEvent ..> Role : roleId
+User }o--|| ExternalId
+Group }o--|| ExternalId
+UserProvisionedEvent }o..|| User : 用户 / userId
+UserDeletionRequestedEvent }o..|| User : 用户 / userId
+GroupMembershipChangedEvent }o..|| Group : 组 / groupId
+RoleCreatedEvent }o..|| Role : 角色 / roleId
 
-package "Provisioning" as pkg_provisioning {
-  class ProvisioningTarget <<Aggregate Root>>
-  class ProvisionedAccount <<Entity>>
+package "Provisioning\n开通" as pkg_provisioning {
+  class ProvisioningTarget as "ProvisioningTarget\n开通目标" <<Aggregate Root>>
+  class ProvisionedAccount as "ProvisionedAccount\n已开通账号" <<Entity>>
 }
 
 ProvisioningTarget --|> AbstractNamedEntity
-ProvisioningTarget "1" *-- "0..*" ProvisionedAccount : accounts
-ProvisionedAccount ..> User : iamUserId
-ProvisioningTarget ..> Group : assignmentGroupId
-ProvisioningTarget ..> UserProvisionedEvent : reacts via listener
-ProvisioningTarget ..> GroupMembershipChangedEvent : reacts via listener
+ProvisioningTarget ||--o{ ProvisionedAccount : 已开通账号 / accounts
+ProvisionedAccount }o..|| User : IAM 用户 / iamUserId
+ProvisioningTarget }o..|| Group : 指派组 / assignmentGroupId
+ProvisioningTarget }o..|| UserProvisionedEvent : 监听响应 / reacts via listener
+ProvisioningTarget }o..|| GroupMembershipChangedEvent : 监听响应 / reacts via listener
 
-package "Policy" as pkg_policy {
+package "Policy\n策略" as pkg_policy {
   class Policy as "Policy\n策略" <<Aggregate Root>>
-  class Rule <<Value Object>>
-  class PolicyAssignment <<Aggregate Root>>
-  class "Permission" as PermissionCatalogEntry <<Aggregate Root>> 
-  class AccessTuple <<Value Object>>
-  class AccessDecision <<Value Object>>
-  class PolicyEngine <<Domain Service>>
-  class PolicyCreatedEvent <<Domain Event>>
-  class PolicyAttachedEvent <<Domain Event>>
-  class PermissionCreatedEvent <<Domain Event>>
-  class AccessEvaluatedEvent <<Domain Event>>
+  class Rule as "Rule\n策略规则" <<Value Object>>
+  class PolicyAssignment as "PolicyAssignment\n策略绑定" <<Aggregate Root>>
+  class PermissionCatalogEntry as "PermissionCatalogEntry\n权限目录项" <<Aggregate Root>> 
+  class AccessTuple as "AccessTuple\n访问元组" <<Value Object>>
+  class AccessDecision as "AccessDecision\n访问决策" <<Value Object>>
+  class PolicyEngine as "PolicyEngine\n策略引擎" <<Interface>>
+  class PolicyCreatedEvent as "PolicyCreatedEvent\n策略已创建事件" <<Domain Event>>
+  class PolicyAttachedEvent as "PolicyAttachedEvent\n策略已绑定事件" <<Domain Event>>
+  class PermissionCreatedEvent as "PermissionCreatedEvent\n权限已创建事件" <<Domain Event>>
+  class AccessEvaluatedEvent as "AccessEvaluatedEvent\n访问已评估事件" <<Domain Event>>
 }
 
 Policy --|> AbstractNamedEntity
 PolicyAssignment --|> AbstractImmutableEntity
 PermissionCatalogEntry --|> AbstractImmutableEntity
-Policy "1" *-- "1..*" Rule : statements
-PolicyAssignment --> Policy : references policyId
-PolicyAssignment --> ResourceName
-PermissionCatalogEntry --> Permission
-PermissionCatalogEntry --> Resource
-PermissionCatalogEntry --> Scope : oauthScope
-AccessTuple --> PrincipalId
-AccessTuple --> Permission
-AccessTuple --> Resource
-AccessDecision --> Effect
-AccessDecision --> ReasonCode
-PolicyEngine ..> Policy : reads
-PolicyEngine ..> AccessDecision : returns
-PermissionCatalogEntry ..> PolicyEngine : catalog for Permission/Resource
+Policy ||--|{ Rule : 策略语句 / statements
+PolicyAssignment }o--|| Policy : 引用策略 / references policyId
+PolicyAssignment }o--|| ResourceName
+PermissionCatalogEntry }o--|| Permission
+PermissionCatalogEntry }o--|| Resource
+PermissionCatalogEntry }o--|| Scope : OAuth 范围 / oauthScope
+AccessTuple }o--|| PrincipalId
+AccessTuple }o--|| Permission
+AccessTuple }o--|| Resource
+AccessDecision }o--|| Effect
+AccessDecision }o--|| ReasonCode
+PolicyEngine }o..|| Policy : 读取 / reads
+PolicyEngine }o..|| AccessDecision : 返回 / returns
+PermissionCatalogEntry }o..|| PolicyEngine : 权限资源目录 / catalog for Permission/Resource
 
-package "Short-lived credentials" as pkg_sts {
-  class TokenExchange <<Aggregate Root>>
-  class RoleAssumedEvent <<Domain Event>>
+package "Short-lived credentials\n临时凭证" as pkg_sts {
+  class TokenExchange as "TokenExchange\n令牌交换" <<Aggregate Root>>
+  class RoleAssumedEvent as "RoleAssumedEvent\n角色已扮演事件" <<Domain Event>>
 }
 
 TokenExchange --|> AbstractImmutableEntity
-TokenExchange --> ResourceName
-RoleAssumedEvent ..> Role : roleId
+TokenExchange }o--|| ResourceName
+RoleAssumedEvent }o..|| Role : 角色 / roleId
 
-package "Federation" as pkg_federation {
+package "Federation\n联邦" as pkg_federation {
   class OAuthClient as "OAuthClient\nOAuth 客户端" <<Aggregate Root>>
   class FederatedIdentity as "FederatedIdentity\n联邦身份" <<Aggregate Root>>
-  class ClientId <<Value Object>>
-  class RedirectUri <<Value Object>>
-  class OAuthClientRegisteredEvent <<Domain Event>>
-  class OAuthClientScopesChangedEvent <<Domain Event>>
+  class ClientId as "ClientId\n客户端 ID" <<Value Object>>
+  class RedirectUri as "RedirectUri\n重定向 URI" <<Value Object>>
+  class OAuthClientRegisteredEvent as "OAuthClientRegisteredEvent\nOAuth 客户端已注册事件" <<Domain Event>>
+  class OAuthClientScopesChangedEvent as "OAuthClientScopesChangedEvent\nOAuth 客户端范围已变更事件" <<Domain Event>>
   note right of OAuthClient
+    公共客户端（explore-ai-ios / explore-chat-ios）：
+    须 PKCE；允许自定义 scheme 的 RedirectUri
+    （com.explore.*://oauth/callback）。
+    范围经 SAS oauth2_registered_client.scopes 持久化。
+    --
     Public clients (explore-ai-ios / explore-chat-ios):
     requireProofKey; custom-scheme RedirectUri
     (com.explore.*://oauth/callback) allowed.
@@ -168,30 +158,30 @@ package "Federation" as pkg_federation {
 }
 
 FederatedIdentity --|> AbstractImmutableEntity
-OAuthClient --> ClientId
-OAuthClient --> RedirectUri
-FederatedIdentity ..> User : links
+OAuthClient }o--|| ClientId
+OAuthClient }o--|| RedirectUri
+FederatedIdentity }o..|| User : 关联 / links
 
-package "Audit" as pkg_audit {
-  class AuditActor <<Value Object>>
-  class AuditTarget <<Value Object>>
-  class AdminActivity <<Aggregate Root>>
-  class DataAccessLog <<Aggregate Root>>
-  enum AuditOutcome <<Enum>>
+package "Audit\n审计" as pkg_audit {
+  class AuditActor as "AuditActor\n审计主体" <<Value Object>>
+  class AuditTarget as "AuditTarget\n审计目标" <<Value Object>>
+  class AdminActivity as "AdminActivity\n管理活动" <<Aggregate Root>>
+  class DataAccessLog as "DataAccessLog\n数据访问日志" <<Aggregate Root>>
+  enum AuditOutcome as "AuditOutcome\n审计结果" <<Value Object>>
 }
 
 AdminActivity --|> AbstractAuditEvent
 DataAccessLog --|> AbstractAuditEvent
-AdminActivity --> AuditActor
-AdminActivity --> AuditTarget
-AdminActivity --> AuditOutcome
-DataAccessLog --> PrincipalId
-DataAccessLog --> Permission
-DataAccessLog --> Resource
-DataAccessLog --> Effect
-DataAccessLog --> ReasonCode
-DataAccessLog ..> AccessDecision : records
-AccessEvaluatedEvent ..> DataAccessLog : handled into
-AdminActivity ..> UserDeletedEvent : handled into
+AdminActivity }o--|| AuditActor
+AdminActivity }o--|| AuditTarget
+AdminActivity }o--|| AuditOutcome
+DataAccessLog }o--|| PrincipalId
+DataAccessLog }o--|| Permission
+DataAccessLog }o--|| Resource
+DataAccessLog }o--|| Effect
+DataAccessLog }o--|| ReasonCode
+DataAccessLog }o..|| AccessDecision : 记录 / records
+AccessEvaluatedEvent }o..|| DataAccessLog : 处理入库 / handled into
+AdminActivity }o..|| UserDeletedEvent : 处理入库 / handled into
 
 @enduml

@@ -1,6 +1,5 @@
 @startuml C4-Dynamic-Search-FTS
 !include ../../c4-model/style.puml
-!theme plain
 title 动态 — 全文检索
 
 actor "用户" as user

@@ -1,31 +1,11 @@
 @startuml C4-Code-Domain-Model
 !include style.puml
-!theme plain
-skinparam classAttributeIconSize 0
-skinparam packageStyle rectangle
-skinparam package {
-  BackgroundColor #FFFFFF
-  BorderColor #000000
-  FontColor #000000
-}
-skinparam class {
-  BackgroundColor #FFFFFF
-  BorderColor #000000
-  FontColor #000000
-}
+
 title 领域模型 — Explore Workspace
 
-legend right
-  |= Stereotype |= 中文术语 |
-  | Bounded Context | 限界上下文 |
-  | Aggregate Root | 聚合根 |
-  | Entity | 实体 |
-  | Value Object | 值对象 |
-  | Domain Event | 领域事件 |
-  | 跨限界上下文 | 虚线；仅 ID / 事件 / 契约 |
-endlegend
+!include legend-stereotype.puml
 
-package "Identity & Access\n身份与访问" <<Bounded Context>> {
+package "Identity & Access\n身份与访问" {
   class User as "User\n用户" <<Aggregate Root>> {
     + 用户名 (username)
     + 邮箱 (email)
@@ -50,7 +30,7 @@ package "Identity & Access\n身份与访问" <<Bounded Context>> {
   }
 }
 
-package "Conversational AI\n对话与智能体" <<Bounded Context>> {
+package "Conversational AI\n对话与智能体" {
   class ChatSession as "ChatSession\n聊天会话" <<Aggregate Root>> {
     + 所有者 (ownerId)
     --
@@ -71,7 +51,7 @@ package "Conversational AI\n对话与智能体" <<Bounded Context>> {
   }
 }
 
-package "Social Messaging\n社交与即时通讯" <<Bounded Context>> {
+package "Social Messaging\n社交与即时通讯" {
   class Post as "Post\n动态" <<Aggregate Root>> {
     + 作者 (authorId)
     + 正文 (body)
@@ -87,7 +67,7 @@ package "Social Messaging\n社交与即时通讯" <<Bounded Context>> {
   }
 }
 
-package "Commerce\n电商交易" <<Bounded Context>> {
+package "Commerce\n电商交易" {
   class Product as "Product\n商品" <<Aggregate Root>> {
     + 名称 (name)
     + 价格 (price)
@@ -108,7 +88,7 @@ package "Commerce\n电商交易" <<Bounded Context>> {
   }
 }
 
-package "ML Platform\n机器学习平台" <<Bounded Context>> {
+package "ML Platform\n机器学习平台" {
   class ModelArtifact as "ModelArtifact\n模型制品" <<Aggregate Root>> {
     + 名称 (name)
     + 版本 (version)
@@ -124,7 +104,7 @@ package "ML Platform\n机器学习平台" <<Bounded Context>> {
   }
 }
 
-package "Wealth\n财富与投组" <<Bounded Context>> {
+package "Wealth\n财富与投组" {
   class Customer as "Customer\n客户" <<Aggregate Root>> {
     + 显示名 (displayName)
   }
@@ -145,7 +125,7 @@ package "Wealth\n财富与投组" <<Bounded Context>> {
   }
 }
 
-package "Lowcode Authoring\n低代码创作" <<Bounded Context>> {
+package "Lowcode Authoring\n低代码创作" {
   class Page as "Page\n页面" <<Aggregate Root>> {
     + 名称 (name)
   }
@@ -160,7 +140,7 @@ package "Lowcode Authoring\n低代码创作" <<Bounded Context>> {
   }
 }
 
-package "Visualization\n三维可视化" <<Bounded Context>> {
+package "Visualization\n三维可视化" {
   class FlightRoute as "FlightRoute\n飞行航线" <<Entity>> {
     + 起点 (origin)
     + 终点 (destination)
@@ -175,45 +155,45 @@ package "Visualization\n三维可视化" <<Bounded Context>> {
 }
 
 ' —— 限界上下文内结构 ——
-User "1" *-- "0..*" FederatedIdentity
+User ||--o{ FederatedIdentity
 User "0..*" -- "0..*" Role
-Group "1" *-- "0..*" User
-AllowPolicy "0..*" --> "0..*" Role : 绑定 / bind
-OAuthClient "0..*" ..> User : 代表 / acts for
+Group ||--o{ User
+AllowPolicy }o--o{ Role : 绑定 / bind
+OAuthClient }o..o{ User : 代表 / acts for
 
-ChatSession "1" *-- "0..*" ChatMessage
-Agent "1" *-- "0..*" Skill
-ChatSession "0..*" --> "0..1" Document : 检索 / retrieve
+ChatSession ||--o{ ChatMessage
+Agent ||--o{ Skill
+ChatSession }o--o| Document : 检索 / retrieve
 
-Post "0..*" --> "1" User : 作者 ID
-Conversation "1" *-- "0..*" DirectMessage
+Post }o--|| User : 作者 ID
+Conversation ||--o{ DirectMessage
 
-Order "1" *-- "0..*" OrderLine
-OrderLine "0..*" --> "1" Product
-Cart "0..*" --> "0..*" Product
-Order "0..1" --> "0..1" PaymentIntent
+Order ||--o{ OrderLine
+OrderLine }o--|| Product
+Cart }o--o{ Product
+Order |o--o| PaymentIntent
 
-TrainingJob "0..*" --> "1" Dataset
-TrainingJob "0..*" --> "0..1" ModelArtifact
-InferenceEndpoint "0..*" --> "1" ModelArtifact
+TrainingJob }o--|| Dataset
+TrainingJob }o--o| ModelArtifact
+InferenceEndpoint }o--|| ModelArtifact
 
-Customer "1" *-- "0..*" Account
-Portfolio "1" *-- "0..*" Position
-Position "0..*" --> "1" Instrument
-TradeOrder "0..*" --> "1" Instrument
-Portfolio "0..*" --> "1" Customer
+Customer ||--o{ Account
+Portfolio ||--o{ Position
+Position }o--|| Instrument
+TradeOrder }o--|| Instrument
+Portfolio }o--|| Customer
 
-Page "1" *-- "0..*" Component
-Page "0..*" --> "0..1" Theme
-Template "0..*" --> "0..*" Page
+Page ||--o{ Component
+Page }o--o| Theme
+Template }o--o{ Page
 
-FlightRoute --> GeoCoord : 端点 / endpoints
+FlightRoute }o--|| GeoCoord : 端点 / endpoints
 
 ' —— 跨限界上下文（虚线 · 仅意图） ——
-ChatSession ..> User : 所有者 ID / ownerId
-Order ..> User : 下单人 ID / buyerId
-Portfolio ..> User : 投资者 ID / investorId
-ChatSession ..> InferenceEndpoint : 可选回路 / loopback
-Post ..> Document : 可选入库 / ingest
+ChatSession }o..|| User : 所有者 ID / ownerId
+Order }o..|| User : 下单人 ID / buyerId
+Portfolio }o..|| User : 投资者 ID / investorId
+ChatSession }o..|| InferenceEndpoint : 可选回路 / loopback
+Post }o..|| Document : 可选入库 / ingest
 
 @enduml

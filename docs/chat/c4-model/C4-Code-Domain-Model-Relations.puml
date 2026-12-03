@@ -1,182 +1,173 @@
 @startuml C4-Code-Domain-Model-Relations
 !include ../../c4-model/style.puml
-!theme plain
-skinparam classAttributeIconSize 0
-skinparam class {
-  BackgroundColor #FFFFFF
-  BorderColor #000000
-  FontColor #000000
-}
-
-title 领域模型关系 — Explore Chat
+hide stereotype
+hide circle
 
 hide members
 
+title 领域模型关系 — Explore Chat
 
-legend right
-  |= Stereotype |= 中文术语 |
-  | Bounded Context | 限界上下文 |
-  | Aggregate Root | 聚合根 |
-  | Entity | 实体 |
-  | Value Object | 值对象 |
-  | Domain Event | 领域事件 |
-  | Domain Service | 领域服务 |
-  | Repository | 仓储 |
-  | System | 系统 |
-  | Service | 应用服务 |
-endlegend
+!include ../../c4-model/legend-stereotype.puml
 
 ' ── Domain Kernel ──────────────────────────────────────────
-package "Domain Kernel" as pkg_kernel {
-  abstract class AbstractImmutable <<Abstract>> 
-  abstract class AbstractEntity <<Abstract>> 
+package "Domain Kernel\n领域内核" as pkg_kernel {
+  abstract class AbstractImmutable as "AbstractImmutable\n不可变基类" <<Entity>>
+  abstract class AbstractEntity as "AbstractEntity\n实体基类" <<Entity>>
 }
 
 AbstractImmutable <|-- AbstractEntity
 
 ' ── Auth ───────────────────────────────────────────────────
-package "Auth" as pkg_auth {
-  interface AuthService <<Domain Service>>
-  class AuthTokens <<Value Object>>
+package "Auth\n认证" as pkg_auth {
+  interface AuthService as "AuthService\n认证服务" <<Interface>>
+  class AuthTokens as "AuthTokens\n认证令牌对" <<Value Object>>
 }
 
-AuthService ..> AuthTokens
+AuthService }o..|| AuthTokens
 
 ' ── User ───────────────────────────────────────────────────
-package "User" as pkg_user {
+package "User\n用户" as pkg_user {
   class User as "User\n用户" <<Aggregate Root>>
-  interface UserRepository <<Repository>>
+  interface UserRepository as "UserRepository\n用户仓储" <<Interface>>
 }
 
-AuthService ..> User
+AuthService }o..|| User
 
 ' ── Follow ─────────────────────────────────────────────────
-package "Follow" as pkg_follow {
-  class UserFollow <<Entity>>
+package "Follow\n关注" as pkg_follow {
+  class UserFollow as "UserFollow\n用户关注" <<Entity>>
 }
 
-User "1" o-- "0..*" UserFollow : follower
-User "1" o-- "0..*" UserFollow : following
+User ||--o{ UserFollow : 关注方 / follower
+User ||--o{ UserFollow : 被关注方 / following
 
 ' ── Chat ───────────────────────────────────────────────────
-package "Chat" as pkg_chat {
+package "Chat\n聊天" as pkg_chat {
   class Chat as "Chat\n聊天" <<Aggregate Root>>
-  enum ChatType <<Value Object>>
-  class ChatParticipant <<Entity>>
-  interface ChatRepository <<Repository>>
-  interface ChatParticipantRepository <<Repository>>
-  class SpringDataChatRepository 
-  class SpringDataChatParticipantRepository 
+  enum ChatType as "ChatType\n会话类型" <<Value Object>>
+  class ChatParticipant as "ChatParticipant\n会话参与者" <<Entity>>
+  interface ChatRepository as "ChatRepository\n聊天仓储" <<Interface>>
+  interface ChatParticipantRepository as "ChatParticipantRepository\n会话参与者仓储" <<Interface>>
+  class SpringDataChatRepository as "SpringDataChatRepository\nSpring Data 聊天仓储"
+  class SpringDataChatParticipantRepository as "SpringDataChatParticipantRepository\nSpring Data 会话参与者仓储"
 }
 
-Chat "1" *-- "1..*" ChatParticipant
-Chat --> ChatType
-ChatParticipant --> User
+Chat ||--|{ ChatParticipant
+Chat }o--|| ChatType
+ChatParticipant }o--|| User
 
 ' ── Message ────────────────────────────────────────────────
-package "Message" as pkg_message {
+package "Message\n消息" as pkg_message {
   class Message as "Message\n消息" <<Aggregate Root>>
-  enum MessageType <<Enum>>
-  class MessageReaction <<Entity>>
-  class MessageRead <<Entity>>
-  interface MessageRepository <<Repository>>
+  enum MessageType as "MessageType\n消息类型" <<Value Object>>
+  class MessageReaction as "MessageReaction\n消息反应" <<Entity>>
+  class MessageRead as "MessageRead\n消息已读" <<Entity>>
+  interface MessageRepository as "MessageRepository\n消息仓储" <<Interface>>
   note right of Message
+    参与者校验在 ChatsService 中
+    （非 Chat.ensureParticipant）。
+    软删除：markDeleted() → deleted。
+    clientMsgId 仅属客户端本地聊天投影。
+    ----
     Participant checks live in ChatsService
     (not Chat.ensureParticipant).
     Soft delete: markDeleted() → deleted.
     clientMsgId is client Local Chat Projection only.
   end note
-  class SpringDataMessageRepository 
+  class SpringDataMessageRepository as "SpringDataMessageRepository\nSpring Data 消息仓储"
 }
 
 SpringDataMessageRepository ..|> MessageRepository
 SpringDataChatRepository ..|> ChatRepository
 SpringDataChatParticipantRepository ..|> ChatParticipantRepository
 
-Chat "1" o-- "0..*" Message : chatId
-Message "1" o-- "0..*" MessageReaction
-Message "1" o-- "0..*" MessageRead
-Message --> User : senderId
-Message ..> MessageRepository
-Chat ..> ChatRepository
+Chat ||--o{ Message : 会话标识 / chatId
+Message ||--o{ MessageReaction
+Message ||--o{ MessageRead
+Message }o--|| User : 发送方 / senderId
+Message }o..|| MessageRepository
+Chat }o..|| ChatRepository
 
 ' ── Group ──────────────────────────────────────────────────
-package "Group" as pkg_group {
-  class Group as "Group\n组" <<Aggregate Root>>
-  class GroupParticipant <<Entity>>
+package "Group\n群组" as pkg_group {
+  class Group as "Group\n群组" <<Aggregate Root>>
+  class GroupParticipant as "GroupParticipant\n群组成员" <<Entity>>
 }
 
-Group "1" *-- "0..*" GroupParticipant
+Group ||--o{ GroupParticipant
 
 ' ── Post ───────────────────────────────────────────────────
-package "Post" as pkg_post {
-  class Post as "Post\n动态" <<Aggregate Root>>
-  enum MediaType <<Enum>>
-  class FeedEntry <<Entity>>
-  interface PostRepository <<Repository>>
+package "Post\n帖子" as pkg_post {
+  class Post as "Post\n帖子" <<Aggregate Root>>
+  enum MediaType as "MediaType\n媒体类型" <<Value Object>>
+  class FeedEntry as "FeedEntry\n信息流条目" <<Entity>>
+  interface PostRepository as "PostRepository\n帖子仓储" <<Interface>>
 }
 
-Post --> User : author
-Post "1" o-- "0..*" FeedEntry
+Post }o--|| User : 作者 / author
+Post ||--o{ FeedEntry
 
 ' ── Comment ────────────────────────────────────────────────
-package "Comment" as pkg_comment {
-  class Comment <<Entity>>
-  interface CommentRepository <<Repository>>
+package "Comment\n评论" as pkg_comment {
+  class Comment as "Comment\n评论" <<Entity>>
+  interface CommentRepository as "CommentRepository\n评论仓储" <<Interface>>
 }
 
-Post "1" o-- "0..*" Comment
-Comment --> User : author
+Post ||--o{ Comment
+Comment }o--|| User : 作者 / author
 
 ' ── Call ───────────────────────────────────────────────────
-package "Call" as pkg_call {
-  class Call <<Aggregate Root>>
-  enum CallStatus <<Enum>>
+package "Call\n通话" as pkg_call {
+  class Call as "Call\n通话" <<Aggregate Root>>
+  enum CallStatus as "CallStatus\n通话状态" <<Value Object>>
 }
 
 ' ── Notification ───────────────────────────────────────────
-package "Notification" as pkg_notification {
-  class Notification <<Entity>>
-  interface NotificationRepository <<Repository>>
+package "Notification\n通知" as pkg_notification {
+  class Notification as "Notification\n通知" <<Entity>>
+  interface NotificationRepository as "NotificationRepository\n通知仓储" <<Interface>>
 }
 
-Notification --> Post
+Notification }o--|| Post
 
 ' ── Status ─────────────────────────────────────────────────
-package "Status" as pkg_status {
-  class Status <<Aggregate Root>>
-  interface StatusRepository <<Repository>>
+package "Status\n状态" as pkg_status {
+  class Status as "Status\n状态" <<Aggregate Root>>
+  interface StatusRepository as "StatusRepository\n状态仓储" <<Interface>>
 }
 
-Status --> User : author
-
-N_LAYERS .. pkg_kernel
-N_LAYERS .. pkg_user
-N_LAYERS .. pkg_chat
-N_LAYERS .. pkg_post
+Status }o--|| User : 作者 / author
 
 ' --- Client Local Chat Projection (TS web/mobile) ---
 ' Display name Message; alias ClientMessage avoids clash with Java Message.
-package "Local Chat Projection" as pkg_projection {
-  class ChatId <<Value Object>>
-  class MessageId <<Value Object>>
-  class ClientMsgId <<Value Object>>
-  class SenderId <<Value Object>>
-  class MessageBody <<Value Object>>
-  class ChatTitle <<Value Object>>
-  class AvatarURL <<Value Object>>
-  class MessageDeliveryStatus <<Value Object>>
-  class ChatCatalog <<Aggregate Root>>
-  class ChatThread <<Aggregate Root>>
-  class "Message" as ClientMessage <<Entity>> 
-  class ThreadHydrated <<Domain Event>>
-  class MessageAccepted <<Domain Event>>
-  class LastMessageChanged <<Domain Event>>
-  class DeliveryStatusChanged <<Domain Event>>
-  class CatalogReplaced <<Domain Event>>
-  class ChatPreviewChanged <<Domain Event>>
-  interface ChatProjectionRepository <<Repository>>
+package "Local Chat Projection\n本地聊天投影" as pkg_projection {
+  class ChatId as "ChatId\n会话 ID" <<Value Object>>
+  class MessageId as "MessageId\n消息 ID" <<Value Object>>
+  class ClientMsgId as "ClientMsgId\n客户端消息号" <<Value Object>>
+  class SenderId as "SenderId\n发送方标识" <<Value Object>>
+  class MessageBody as "MessageBody\n消息正文" <<Value Object>>
+  class ChatTitle as "ChatTitle\n会话标题" <<Value Object>>
+  class AvatarURL as "AvatarURL\n头像地址" <<Value Object>>
+  class MessageDeliveryStatus as "MessageDeliveryStatus\n消息投递状态" <<Value Object>>
+  class ChatCatalog as "ChatCatalog\n会话目录" <<Aggregate Root>>
+  class ChatThread as "ChatThread\n聊天线程" <<Aggregate Root>>
+  class "Message\n消息" as ClientMessage <<Entity>>
+  class ThreadHydrated as "ThreadHydrated\n线程已灌库" <<Domain Event>>
+  class MessageAccepted as "MessageAccepted\n消息已接受" <<Domain Event>>
+  class LastMessageChanged as "LastMessageChanged\n末条消息已变更" <<Domain Event>>
+  class DeliveryStatusChanged as "DeliveryStatusChanged\n投递状态变更" <<Domain Event>>
+  class CatalogReplaced as "CatalogReplaced\n目录已替换" <<Domain Event>>
+  class ChatPreviewChanged as "ChatPreviewChanged\n预览已变更" <<Domain Event>>
+  interface ChatProjectionRepository as "ChatProjectionRepository\n聊天投影仓储" <<Interface>>
   note as N_CLIENT
+    本地聊天投影：UI 读取客户端聚合；
+    权威来源 = Spring + IM 契约。
+    目录与线程为独立聚合；
+    ChatProjectionService / ChatThreadService
+    编排（非 Catalog⊃Thread）。
+    仓储持久化投影行；重建聚合。
+    客户端领域事件：仅进程内 drain。
+    ----
     Local Chat Projection: UI reads client aggregates;
     authority = Spring + IM Contract.
     Catalog and Thread are separate aggregates;
@@ -187,23 +178,23 @@ package "Local Chat Projection" as pkg_projection {
   end note
 }
 
-ChatCatalog ..> ChatId
-ChatCatalog ..> ChatTitle
-ChatCatalog ..> AvatarURL
-ChatThread "1" *-- "0..*" ClientMessage
-ChatThread --> ChatId
-ClientMessage --> MessageId
-ClientMessage --> ClientMsgId
-ClientMessage --> MessageDeliveryStatus
-ClientMessage --> MessageBody
-ChatThread ..> ThreadHydrated
-ChatThread ..> MessageAccepted
-ChatThread ..> LastMessageChanged
-ChatThread ..> DeliveryStatusChanged
-ChatCatalog ..> CatalogReplaced
-ChatCatalog ..> ChatPreviewChanged
-ChatProjectionRepository ..> ChatCatalog : rows ↔
-ChatProjectionRepository ..> ClientMessage : rows ↔
+ChatCatalog }o..|| ChatId
+ChatCatalog }o..|| ChatTitle
+ChatCatalog }o..|| AvatarURL
+ChatThread ||--o{ ClientMessage
+ChatThread }o--|| ChatId
+ClientMessage }o--|| MessageId
+ClientMessage }o--|| ClientMsgId
+ClientMessage }o--|| MessageDeliveryStatus
+ClientMessage }o--|| MessageBody
+ChatThread }o..|| ThreadHydrated
+ChatThread }o..|| MessageAccepted
+ChatThread }o..|| LastMessageChanged
+ChatThread }o..|| DeliveryStatusChanged
+ChatCatalog }o..|| CatalogReplaced
+ChatCatalog }o..|| ChatPreviewChanged
+ChatProjectionRepository }o..|| ChatCatalog : 行映射 / rows ↔
+ChatProjectionRepository }o..|| ClientMessage : 行映射 / rows ↔
 N_CLIENT .. ChatThread
 N_CLIENT .. ChatCatalog
 

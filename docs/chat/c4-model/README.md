@@ -26,25 +26,25 @@ Chat 架构视图。源为 `.puml`；PNG 可选。术语见 [Glossary](../../Glo
 
 ## Context
 
-![C1-Context](png/C1-Context.png)
+[C1-Context.puml](C1-Context.puml)
 
 ---
 
 ## Container
 
-![C2-Container](png/C2-Container.png)
+[C2-Container.puml](C2-Container.puml)
 
 ---
 
 ## Component
 
-![C3-Component](png/C3-Component.png)
+[C3-Component.puml](C3-Component.puml)
 
 ---
 
 ## Code
 
-![C4-Code-Domain-Model](png/C4-Code-Domain-Model.png)
+[C4-Code-Domain-Model.puml](C4-Code-Domain-Model.puml)
 
 `C4-Code-Domain-Model.puml` 的 PlantUML **package 以 Glossary 业务域命名**
 （User / Chat / Message / Post / Call…），不用 Java 包路径。类型为名词；方法为
@@ -61,7 +61,7 @@ Java feature 包：`controller` / `service` / `domain.model`（无 `domain.vo`�
 
 ### Plan
 
-![C4-Code-Domain-Model-Plan](png/C4-Code-Domain-Model-Plan.png)
+[C4-Code-Domain-Model-Plan.puml](C4-Code-Domain-Model-Plan.puml)
 
 相对 as-built 的**规划差分**（绿增 / 红删）：少聚合根、简化命名与关系。
 
@@ -78,7 +78,7 @@ cd docs/c4-model && plantuml -tpng -o png C4-Code-Domain-Model-Plan.puml
 
 ## Deployment
 
-![C4-Deployment](png/C4-Deployment.png)
+[C4-Deployment.puml](C4-Deployment.puml)
 
 本地：`pnpm` 启 Web `:4000` + Spring API `:9001` / Socket `:9002` + Explore IAM `:9100` + H2（或 `DATABASE_URL` Postgres）。生产拓扑以图内 note 简述；**不**默认 docker compose。
 
@@ -90,25 +90,25 @@ cd docs/c4-model && plantuml -tpng -o png C4-Code-Domain-Model-Plan.puml
 
 ### Auth Login
 
-![C4-Dynamic-Auth-Login](png/C4-Dynamic-Auth-Login.png)
+[C4-Dynamic-Auth-Login.puml](C4-Dynamic-Auth-Login.puml)
 
 密码路径：`POST /api/v1/auth/login` → HS JWT。IAM 路径：native PKCE → Bearer `GET /auth/me`。
 
 ### IAM Sign In (native)
 
-![C4-Dynamic-Iam-Sign-In](png/C4-Dynamic-Iam-Sign-In.png)
+[C4-Dynamic-Iam-Sign-In.puml](C4-Dynamic-Iam-Sign-In.puml)
 
 Chat iOS `IamAuthService` → Explore IAM → Bearer `/api/v1/auth/me` → 主 Tab。
 
 ### Post Create → Feed
 
-![C4-Dynamic-Post-Create-Feed](png/C4-Dynamic-Post-Create-Feed.png)
+[C4-Dynamic-Post-Create-Feed.puml](C4-Dynamic-Post-Create-Feed.puml)
 
 发帖写入 `social_posts` → 进程内 fan-out `feed_entries` → 再 `GET` 同帖。
 
 ### Search
 
-![C4-Dynamic-Search-FTS](png/C4-Dynamic-Search-FTS.png)
+[C4-Dynamic-Search-FTS.puml](C4-Dynamic-Search-FTS.puml)
 
 `/api/v1/search`：`UserRepository` / `SocialPostRepository` / `HashtagRepository`（JPA LIKE / 过滤）；无 FTS5 / Elasticsearch。
 

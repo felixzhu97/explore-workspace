@@ -16,13 +16,13 @@ PlantUML 绘制的 C4 架构模型，描述 Explore Lowcode（低代码）架构
 
 ## C1 — 系统上下文图
 
-![C1-Context](png/C1-Context.png)
+[C1-Context.puml](C1-Context.puml)
 
 ---
 
 ## C2 — 容器图
 
-![C2-Container](png/C2-Container.png)
+[C2-Container.puml](C2-Container.puml)
 
 > 业务域目录变更后 PNG 可能过期；用 PlantUML 从 `.puml` 重新生成。
 
@@ -30,7 +30,7 @@ PlantUML 绘制的 C4 架构模型，描述 Explore Lowcode（低代码）架构
 
 ## C3 — 前端组件图
 
-![C3-Component-Frontend](png/C3-Component-Frontend.png)
+[C3-Component-Frontend.puml](C3-Component-Frontend.puml)
 
 > 业务域目录变更后 PNG 可能过期；用 PlantUML 从 `.puml` 重新生成。
 

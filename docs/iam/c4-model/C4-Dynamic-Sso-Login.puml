@@ -1,6 +1,5 @@
 @startuml C4-Dynamic-Sso-Login
 !include ../../c4-model/style.puml
-!theme plain
 title 动态 — SSO 登录
 
 actor "End User" as user

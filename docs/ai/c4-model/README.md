@@ -9,9 +9,9 @@ PlantUML 绘制的 C4 架构模型，描述 AI Chat & Agent Platform 完整架�
 
 | Track | Files | Style |
 | ----- | ----- | ----- |
-| **Structural C4** | C1–C3, Deployment | `C4_blue_new` theme (wireframe) |
-| **Domain model** | `C4-Code-Domain-Model.puml` | 白底黑字黑边框（内联 `!theme plain`）；package 以业务域命名（Glossary Preferred Term），不用 Java 包路径 |
-| **Dynamics** | `C4-Dynamic-*` | [`style-zinc.puml`](style-zinc.puml) 或内联白底（见各文件） |
+| **Structural C4** | C1–C3, Deployment | [`../../c4-model/style-c4.puml`](../../c4-model/style-c4.puml) 官方 `C4_blue` |
+| **Domain model** | `C4-Code-Domain-Model.puml` | [`../../c4-model/style.puml`](../../c4-model/style.puml) 乌鸦脚 · 五类（聚合根/实体/值对象/领域事件/接口） |
+| **Dynamics** | `C4-Dynamic-*` | 同上 `style.puml` |
 
 ## 文件
 
@@ -22,7 +22,6 @@ PlantUML 绘制的 C4 架构模型，描述 AI Chat & Agent Platform 完整架�
 | `C3-Component.puml` | C3 | **单图**：Web + iOS + Backend；Boot 资源服务器、`ScimSecurityConfig` |
 | `C4-Code-Domain-Model.puml` | **Code** | 领域模型（Entity 行为 + VO / Repository；按业务域分 package：Domain Kernel、Common、Chat、RAG…） |
 | `C4-Deployment.puml` | Deployment | **单图**：本地（IAM :9100 / AI :9000 / Simulator）+ 生产 |
-| `style-zinc.puml` | Shared | Dynamic 序列图可选样式（Code 领域模型内联白底黑边框） |
 | `C4-Dynamic-Document-Upload.puml` | Dynamic | 文档上传 ETL |
 | `C4-Dynamic-Rag-Ask.puml` | Dynamic | RAG SSE 问答 |
 | `C4-Dynamic-Chat-Tools.puml` | Dynamic | Chat 工具 SSE + A2UI 图表 |
@@ -34,7 +33,7 @@ PlantUML 绘制的 C4 架构模型，描述 AI Chat & Agent Platform 完整架�
 
 ### When to open which track
 
-- 边界 / 部署拓扑 → Structural C4（`C4_blue_new`）
+- 边界 / 部署拓扑 → Structural C4（`C4_blue` / `style-c4.puml`）
 - 统一语言 / 聚合行为与值对象 → Code domain model
 - 运行时主链路（上传、RAG、Chat 工具）→ `C4-Dynamic-*`
 
@@ -42,19 +41,19 @@ PlantUML 绘制的 C4 架构模型，描述 AI Chat & Agent Platform 完整架�
 
 ## C1 - 系统上下文图
 
-![C1-Context](png/C1-Context.png)
+[C1-Context.puml](C1-Context.puml)
 
 ---
 
 ## C2 - 容器图
 
-![C2-Container](png/C2-Container.png)
+[C2-Container.puml](C2-Container.puml)
 
 ---
 
 ## C3 - 组件图
 
-![C3-Component](png/C3-Component.png)
+[C3-Component.puml](C3-Component.puml)
 
 前后端合并于单图（参照 Academic C3 结构）：Web App 边界 + Backend 四层分组。
 
@@ -62,15 +61,15 @@ PlantUML 绘制的 C4 架构模型，描述 AI Chat & Agent Platform 完整架�
 
 ## Code - 领域模型
 
-![C4-Code-Domain-Model](png/C4-Code-Domain-Model.png)
+[C4-Code-Domain-Model.puml](C4-Code-Domain-Model.puml)
 
-按 `com.ai.*.domain` 分包；**聚合根** 绿 · **实体** 蓝 · **值对象** 橙 · **Enum** 琥珀 · **领域事件** 紫（白底 + 彩色边框/标题，与 IAM authorization 图一致）。成员使用 UML `+field: Type` / `+method()`。术语见 [Glossary](../../Glossary.md) Appendix A。
+按 `com.ai.*.domain` 分包；乌鸦脚表示法；仅聚合根 / 实体 / 值对象 / 领域事件 / 接口（见图例）。成员使用 `+field: Type` / `+method()`。术语见 [Glossary](../../Glossary.md) Appendix A。
 
 ---
 
 ## C4 - 部署图
 
-![C4-Deployment](png/C4-Deployment.png)
+[C4-Deployment.puml](C4-Deployment.puml)
 
 本地 dev（`:4200` → `:9000`）与生产（Vercel + Render Starter）合并于单图；详见图内 `cloud-minimal prod` 注释。
 
@@ -87,9 +86,9 @@ PlantUML 绘制的 C4 架构模型，描述 AI Chat & Agent Platform 完整架�
 | [C4-Dynamic-Scim-Provisioning.puml](C4-Dynamic-Scim-Provisioning.puml) | Explore IAM SCIM 推送 → `write:ai_scim` → 创建 / 替换 / 停用 / 删除并擦除 Account |
 | [C4-Dynamic-A2A-Message.puml](C4-Dynamic-A2A-Message.puml) | A2A Agent Card 发现 → IAM Bearer → Task → baseline Agent |
 
-![C4-Dynamic-Rag-Ask](png/C4-Dynamic-Rag-Ask.png)
+[C4-Dynamic-Rag-Ask.puml](C4-Dynamic-Rag-Ask.puml)
 
-![C4-Dynamic-A2A-Message](png/C4-Dynamic-A2A-Message.png)
+[C4-Dynamic-A2A-Message.puml](C4-Dynamic-A2A-Message.puml)
 
 ---
 

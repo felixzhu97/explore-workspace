@@ -1,6 +1,5 @@
 @startuml C4-Dynamic-Policy-Evaluation
 !include ../../c4-model/style.puml
-!theme plain
 title 动态 — 策略求值
 
 actor "Caller" as caller

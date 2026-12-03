@@ -28,6 +28,10 @@ coverage/
 test-results/
 playwright-report/
 
+# PlantUML generated diagrams (render locally from .puml)
+**/c4-model/png/
+docs/**/c4-model/*.png
+
 # IDE and OS
 .DS_Store
 .idea/
