@@ -1,31 +1,18 @@
 @startuml C4-Code-Domain-Model-Plan
 !include ../../c4-model/style.puml
-!theme plain
-skinparam classAttributeIconSize 0
-skinparam class {
-  BackgroundColor #FFFFFF
-  BorderColor #000000
-  FontColor #000000
-}
+hide stereotype
+hide circle
 
 title 领域模型 — Chat（规划）
 
-legend right
-  |= Stereotype |= 中文术语 |
-  | Bounded Context | 限界上下文 |
-  | Aggregate Root | 聚合根 |
-  | Entity | 实体 |
-  | Value Object | 值对象 |
-  | Domain Event | 领域事件 |
-  | Domain Service | 领域服务 |
-  | Repository | 仓储 |
-  | Abstract | 抽象 |
-  | Enum | 枚举 |
-  | System | 系统 |
-  | Service | 应用服务 |
-endlegend
+!include ../../c4-model/legend-stereotype.puml
 
 note as N_PLAN
+  基线：C4-Code-Domain-Model.puml（已建成）。
+  目标：更少聚合根、更清晰边、Glossary 命名（User / Chat / Message / Post）。
+  优先业务域分包（见已建成图）。
+  线缆 SSoT：src/main/im-contract/openapi.yaml
+  ----
   Base: C4-Code-Domain-Model.puml (as-built).
   Goals: fewer AggregateRoots, clearer edges,
   Glossary names (User / Chat / Message / Post).
@@ -33,158 +20,181 @@ note as N_PLAN
   Wire SSoT: src/main/im-contract/openapi.yaml
 end note
 
-abstract class AbstractImmutable <<Abstract>> {
-  + id: String
-  + createdAt: Instant
+abstract class AbstractImmutable as "AbstractImmutable\n不可变基类" <<Entity>> {
+  + 标识 (id): String
+  + 创建时间 (createdAt): Instant
 }
-abstract class AbstractEntity <<Abstract>> {
-  + updatedAt: Instant
-  + version: long
-  # touch()
+abstract class AbstractEntity as "AbstractEntity\n实体基类" <<Entity>> {
+  + 更新时间 (updatedAt): Instant
+  + 版本 (version): long
+  # 触达() (touch())
 }
 AbstractImmutable <|-- AbstractEntity
 
 ' ========== Server (planned shape) ==========
 
-class User <<Aggregate Root>> {
-  username
-  email
-  avatar
-  status
-  online
+class User as "User\n用户" <<Aggregate Root>> {
+  用户名 (username)
+  电子邮箱 (email)
+  头像 (avatar)
+  状态 (status)
+  在线 (online)
   --
-  {static} createUser(...)
-  updateProfile(...)
-  markOnline(online)
+ {static} 创建用户() (createUser(...))
+  更新资料() (updateProfile(...))
+  标记在线() (markOnline(online))
 }
 note right of User
+  <color:#1A7F37>Glossary 首选术语：User</color>
+  （原 ChatUser）。
+  ----
   <color:#1A7F37>Glossary Preferred Term: User</color>
   (was ChatUser).
 end note
 
-class Follow <<Entity>> {
-  followerId
-  followingId
+class Follow as "Follow\n关注" <<Entity>> {
+  关注方标识 (followerId)
+  被关注方标识 (followingId)
 }
-User "1" o-- "0..*" Follow : follows
+User ||--o{ Follow : 关注 / follows
 
-class Chat <<Aggregate Root>> {
-  type: PRIVATE | GROUP
-  name
-  avatar
-  deleted
+class Chat as "Chat\n聊天" <<Aggregate Root>> {
+  类型 (type): PRIVATE | GROUP
+  名称 (name)
+  头像 (avatar)
+  已删除 (deleted)
   --
-  {static} createPrivate()
-  {static} createGroup(name)
-  rename(name)
-  markDeleted()
-  <color:#1A7F37>+ ensureParticipant(userId)</color>
+ {static} 创建私聊() (createPrivate())
+ {static} 创建群聊() (createGroup(name))
+  重命名() (rename(name))
+  标记删除() (markDeleted())
+  <color:#1A7F37>+ 确保参与者() (ensureParticipant(userId))</color>
 }
 
-class Participant <<Entity>> {
-  userId
-  role
-  archived
-  muted
+class Participant as "Participant\n会话参与者" <<Entity>> {
+  用户标识 (userId)
+  角色 (role)
+  已归档 (archived)
+  已静音 (muted)
   --
-  {static} createParticipant(...)
-  archive / mute
+ {static} 创建参与者() (createParticipant(...))
+  归档 / 静音 (archive / mute)
 }
 note right of Participant
+  <color:#1A7F37>重命名 ChatParticipant → Participant</color>
+  （由 Chat 拥有）。
+  ----
   <color:#1A7F37>Rename ChatParticipant → Participant</color>
   (owned by Chat).
 end note
 
-class Message <<Entity>> {
-  senderId
-  type
-  content
-  mediaUrl
-  deleted
-  <color:#1A7F37>+ clientMsgId?</color>
+class Message as "Message\n消息" <<Entity>> {
+  发送方标识 (senderId)
+  消息类型 (type)
+  内容 (content)
+  媒体地址 (mediaUrl)
+  已删除 (deleted)
+  <color:#1A7F37>+ 客户端消息号? (clientMsgId?)</color>
   --
-  {static} createMessage(...)
-  edit(content)
-  markDeleted()
+ {static} 创建消息() (createMessage(...))
+  编辑() (edit(content))
+  标记删除() (markDeleted())
 }
 note right of Message
+  <color:#CF222E>降级：原为 AggregateRoot</color>
+  <color:#1A7F37>→ Chat 内实体</color>
+  写路径：Chat.ensureParticipant
+  后 Message.createMessage → save。
+  ----
   <color:#CF222E>Demote: was AggregateRoot</color>
   <color:#1A7F37>→ Entity inside Chat</color>
   Write path: Chat.ensureParticipant
   then Message.createMessage → save.
 end note
 
-class Reaction <<Entity>> {
-  userId
-  emoji
+class Reaction as "Reaction\n消息反应" <<Entity>> {
+  用户标识 (userId)
+  表情 (emoji)
 }
-class ReadReceipt <<Entity>> {
-  userId
+class ReadReceipt as "ReadReceipt\n已读回执" <<Entity>> {
+  用户标识 (userId)
 }
 
-Chat "1" *-- "1..*" Participant
-Chat "1" *-- "0..*" Message
-Message "1" *-- "0..*" Reaction
-Message "1" *-- "0..*" ReadReceipt
-Participant --> User
-Message --> User : sender
+Chat ||--|{ Participant
+Chat ||--o{ Message
+Message ||--o{ Reaction
+Message ||--o{ ReadReceipt
+Participant }o--|| User
+Message }o--|| User : 发送方 / sender
 
-interface ChatRepository <<Repository>> {
-  findById / save
+interface ChatRepository as "ChatRepository\n聊天仓储" <<Interface>> {
+  按标识查找 / 保存 (findById / save)
 }
-interface MessageRepository <<Repository>> {
-  save / findByChatId
+interface MessageRepository as "MessageRepository\n消息仓储" <<Interface>> {
+  保存 / 按会话查找 (save / findByChatId)
 }
-Chat ..> ChatRepository
-Message ..> MessageRepository
+Chat }o..|| ChatRepository
+Message }o..|| MessageRepository
 
-class Post <<Aggregate Root>> {
-  authorId
-  caption
-  type
-  mediaUrls
+class Post as "Post\n帖子" <<Aggregate Root>> {
+  作者标识 (authorId)
+  标题文案 (caption)
+  类型 (type)
+  媒体地址列表 (mediaUrls)
   --
-  {static} create(...)
+ {static} 创建() (create(...))
 }
 note right of Post
+  <color:#1A7F37>Glossary 首选术语：Post</color>
+  （原 SocialPost）。
+  ----
   <color:#1A7F37>Glossary Preferred Term: Post</color>
   (was SocialPost).
 end note
 
-class Comment <<Entity>> {
-  userId
-  content
-  parentId?
+class Comment as "Comment\n评论" <<Entity>> {
+  用户标识 (userId)
+  内容 (content)
+  父评论? (parentId?)
 }
-class FeedEntry <<Entity>> {
-  postId
-  authorId
+class FeedEntry as "FeedEntry\n信息流条目" <<Entity>> {
+  帖子标识 (postId)
+  作者标识 (authorId)
 }
 
-Post "1" *-- "0..*" Comment
-Post "1" o-- "0..*" FeedEntry
-Post --> User : author
-Comment --> User : author
+Post ||--o{ Comment
+Post ||--o{ FeedEntry
+Post }o--|| User : 作者 / author
+Comment }o--|| User : 作者 / author
 
-class Notification <<Entity>> {
-  recipientId
-  actorId
-  type
-  postId?
-  readAt?
+class Notification as "Notification\n通知" <<Entity>> {
+  接收方标识 (recipientId)
+  行为方标识 (actorId)
+  类型 (type)
+  帖子标识? (postId?)
+  已读时间? (readAt?)
 }
 note right of Notification
+  <color:#1A7F37>Glossary 首选术语：Notification</color>
+  （原 ActivityNotification）。
+  非聚合根。
+  ----
   <color:#1A7F37>Glossary Preferred Term: Notification</color>
   (was ActivityNotification).
   Not an AggregateRoot.
 end note
-Notification --> Post
+Notification }o--|| Post
 
-class Group <<Entity>> {
-  name
-  creatorId
+class Group as "Group\n群组" <<Entity>> {
+  名称 (name)
+  创建者标识 (creatorId)
 }
 note right of Group
+  <color:#CF222E>降级 Group 聚合根</color>
+  （原 SocialGroup）
+  <color:#1A7F37>→ 实体 / Chat.type=GROUP</color>
+  消息群组优先用 Chat。
+  ----
   <color:#CF222E>Demote Group AggregateRoot</color>
   (was SocialGroup)
   <color:#1A7F37>→ Entity / Chat.type=GROUP</color>
@@ -193,63 +203,75 @@ end note
 
 ' ========== Client Local Chat Projection (planned) ==========
 
-class ChatId <<Value Object>>
-class ClientMsgId <<Value Object>>
-class DeliveryStatus <<Value Object>> {
+class ChatId as "ChatId\n会话 ID" <<Value Object>>
+class ClientMsgId as "ClientMsgId\n客户端消息号" <<Value Object>>
+class DeliveryStatus as "DeliveryStatus\n消息投递状态" <<Value Object>> {
   sending | sent | delivered | read | failed
   --
-  canTransition(to)
+  可转换() (canTransition(to))
 }
 
-class ChatThread <<Aggregate Root>> {
-  chatId: ChatId
+class ChatThread as "ChatThread\n聊天线程" <<Aggregate Root>> {
+  会话标识 (chatId): ChatId
   --
-  hydrate / accept
-  sendOptimistic
-  applyDelivery
-  timeline
-  pullDomainEvents
+  灌库 / 接受 (hydrate / accept)
+  乐观发送 (sendOptimistic)
+  应用投递 (applyDelivery)
+  时间线 (timeline)
+  拉取领域事件 (pullDomainEvents)
 }
 
-class ThreadMessage <<Entity>> {
-  id
-  clientMsgId
-  status: DeliveryStatus
+class ThreadMessage as "ThreadMessage\n线程消息" <<Entity>> {
+  标识 (id)
+  客户端消息号 (clientMsgId)
+  投递状态 (status): DeliveryStatus
   --
-  promote / transition
+  提升 / 转换 (promote / transition)
 }
 note right of ThreadMessage
+  <color:#1A7F37>客户端消息实体</color>
+  （避免与服务端 Message 冲突）。
+  ----
   <color:#1A7F37>Client message entity</color>
   (avoid clash with server Message).
 end note
 
-class ChatCatalog <<ReadModel>> {
-  summaries[]
+class ChatCatalog as "ChatCatalog\n会话目录" <<Interface>> {
+  摘要列表 (summaries[])
   --
-  replaceAll
-  applyPreview
-  list
+  整体替换 (replaceAll)
+  应用预览 (applyPreview)
+  列出 (list)
 }
 note right of ChatCatalog
+  <color:#CF222E>非 AggregateRoot</color>
+  <color:#1A7F37>→ ReadModel / 列表投影</color>
+  由服务编排；无 Catalog⊃Thread。
+  ----
   <color:#CF222E>Not AggregateRoot</color>
   <color:#1A7F37>→ ReadModel / list projection</color>
   Orchestrated by service; no Catalog⊃Thread.
 end note
 
-interface ChatProjectionRepository <<Repository>> {
-  listChats / upsertChats
-  listMessages / replaceMessages
+interface ChatProjectionRepository as "ChatProjectionRepository\n聊天投影仓储" <<Interface>> {
+  列出会话 / 更新会话行 (listChats / upsertChats)
+  列出消息 / 替换消息行 (listMessages / replaceMessages)
 }
 
-ChatThread "1" *-- "0..*" ThreadMessage
-ChatThread --> ChatId
-ThreadMessage --> ClientMsgId
-ThreadMessage --> DeliveryStatus
-ChatCatalog ..> ChatId
-ChatProjectionRepository ..> ChatCatalog
-ChatProjectionRepository ..> ThreadMessage
+ChatThread ||--o{ ThreadMessage
+ChatThread }o--|| ChatId
+ThreadMessage }o--|| ClientMsgId
+ThreadMessage }o--|| DeliveryStatus
+ChatCatalog }o..|| ChatId
+ChatProjectionRepository }o..|| ChatCatalog
+ChatProjectionRepository }o..|| ThreadMessage
 
 note as N_EVENTS
+  客户端领域事件（仅进程内）：
+  ThreadHydrated、MessageAccepted、
+  DeliveryStatusChanged、ChatPreviewChanged、…
+  <color:#CF222E>不要建模为网络事件。</color>
+  ----
   Client DomainEvents (in-process only):
   ThreadHydrated, MessageAccepted,
   DeliveryStatusChanged, ChatPreviewChanged, …

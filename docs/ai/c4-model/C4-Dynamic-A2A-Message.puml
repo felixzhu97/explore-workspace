@@ -1,6 +1,5 @@
 @startuml C4-Dynamic-A2A-Message
 !include ../../c4-model/style.puml
-!theme plain
 skinparam sequenceMessageAlign center
 
 title 动态 — A2A 任务

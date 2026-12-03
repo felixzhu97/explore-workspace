@@ -5,9 +5,9 @@
 
 | 轨 | 文件 | 样式 |
 |----|------|------|
-| 结构 C4 | C1–C3、Deployment | `C4_blue_new` |
-| 领域模型 | `C4-Code-Domain-Model*.puml` | 白底黑字黑边框 |
-| 动态 | `C4-Dynamic-*` | `!theme plain` 黑白 |
+| 结构 C4 | C1–C3、Deployment | [`../../c4-model/style-c4.puml`](../../c4-model/style-c4.puml) 官方 `C4_blue` |
+| 领域模型 | `C4-Code-Domain-Model*.puml` | [`../../c4-model/style.puml`](../../c4-model/style.puml) 乌鸦脚 · 五类（聚合根/实体/值对象/领域事件/接口） |
+| 动态 | `C4-Dynamic-*` | 同上 `style.puml` |
 
 规范见全局 [c4-model](~/.cursor/skills/reference/c4-model.md)。
 

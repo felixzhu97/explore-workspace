@@ -1,6 +1,5 @@
 @startuml C4-Dynamic-Scim-Provisioning
 !include ../../c4-model/style.puml
-!theme plain
 skinparam sequenceMessageAlign center
 
 title 动态 — SCIM 供给

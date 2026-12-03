@@ -15,8 +15,8 @@
 
 领域用语取 DDD 通行译名（聚合根、实体、值对象、领域事件等），不以字面硬译。
 
-凡 PlantUML 图：黑白为默认；**连线一律正交**，禁止曲线。
-样式唯一入口：[`c4-model/style.puml`](c4-model/style.puml)（类图）与 [`c4-model/style-c4.puml`](c4-model/style-c4.puml)（C4 结构/动态/部署）。
+凡 PlantUML 图：**连线一律正交**，禁止曲线。
+样式入口：[`c4-model/style.puml`](c4-model/style.puml)（领域乌鸦脚：聚合根 / 实体 / 值对象 / 领域事件 / 接口）与 [`c4-model/style-c4.puml`](c4-model/style-c4.puml)（结构 C4：官方 `C4_blue`）。
 动态图命名 `C4-Dynamic-<Scenario>.puml`，与结构图同目录扁平存放，不单立文件夹。
 
 ## 总览与产品

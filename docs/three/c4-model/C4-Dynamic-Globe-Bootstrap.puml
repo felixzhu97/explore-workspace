@@ -1,6 +1,5 @@
 @startuml C4-Dynamic-Globe-Bootstrap
 !include ../../c4-model/style.puml
-!theme plain
 title 动态 — Globe 启动
 
 actor "Browser User" as user

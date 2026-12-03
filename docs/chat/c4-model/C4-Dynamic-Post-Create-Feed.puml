@@ -1,6 +1,5 @@
 @startuml C4-Dynamic-Post-Create-Feed
 !include ../../c4-model/style.puml
-!theme plain
 title 动态 — 发帖与信息流
 
 actor "用户" as user

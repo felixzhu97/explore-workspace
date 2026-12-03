@@ -1,6 +1,5 @@
 @startuml C4-Dynamic-Iam-Native-Sign-In
 !include ../../c4-model/style.puml
-!theme plain
 title 动态 — IAM 原生登录（PKCE）
 
 actor "User" as user

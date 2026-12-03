@@ -1,39 +1,36 @@
 @startuml C4-Code-Domain-Model
 !include ../../c4-model/style.puml
-!theme plain
-skinparam classAttributeIconSize 0
-skinparam class {
-  BackgroundColor #FFFFFF
-  BorderColor #000000
-  FontColor #000000
-}
+hide stereotype
+hide circle
 
 title 领域模型 — Explore AI
 hide empty members
 
-legend right
-  |= Stereotype |= 中文术语 |
-  | Bounded Context | 限界上下文 |
-  | Aggregate Root | 聚合根 |
-  | Entity | 实体 |
-  | Value Object | 值对象 |
-  | Domain Event | 领域事件 |
-  | Domain Service | 领域服务 |
-  | Repository | 仓储 |
-  | Abstract | 抽象 |
-  | Enum | 枚举 |
-  | System | 系统 |
-  | Service | 应用服务 |
-endlegend
+!include ../../c4-model/legend-stereotype.puml
 
 note as N_LAYERS
-  controller → service → domain ← infra
+  controller → service → domain ← infra。
+  domain = model（实体、聚合、值对象）
+  + event（服务发布的领域事件记录）
+  + repository（持久化与出站端口）仅此。
+  各 feature 在 @EventListener handleXxxEvent 中
+  同步响应他方事件（发布方事务内）；禁止跨 feature 注入。
+  JPA 仓储继承 Spring Data Repository<T, ID>；
+  所有者隔离以显式 OwnerId 查询参数实现。
+  LLM 工具与工作流为 service 内应用端口。
+  规则违例抛出 DomainException(kind, code)。
+  聚合封装不变量；应用层编排用例。
+  ChatMessage 正文经 Spring AI ChatMemory 桥接持久化。
+  内核：见下方 Domain Kernel 与 Common 包。
+  首选术语：docs/Glossary.md
+  --
+  controller → service → domain ← infra.
   domain = model (entities, aggregates, value objects)
   + event (Domain Event records published by services)
   + repository (persistence and gateway ports) only.
-  Features react to other features' events in
-  @EventListener handleXxxEvent methods, synchronously
-  in the publisher's transaction; no cross-feature injection.
+  Features react in @EventListener handleXxxEvent methods,
+  synchronously in the publisher's transaction;
+  no cross-feature injection.
   JPA repositories extend Spring Data Repository<T, ID>;
   owner isolation is an explicit OwnerId query argument.
   LLM tools and workflows are application ports in service.
@@ -45,25 +42,25 @@ note as N_LAYERS
 end note
 
 ' ── Domain Kernel ──────────────────────────────────────────
-package "Domain Kernel" as pkg_base {
-  class AbstractEmbeddable <<Abstract>> {
+package "Domain Kernel\n领域内核" as pkg_base {
+  class AbstractEmbeddable as "AbstractEmbeddable\n抽象可嵌入类型" <<Value Object>> {
     implements Serializable
   }
-  class TypedId <<Value Object>> {
+  class TypedId as "TypedId\n类型化标识" <<Value Object>> {
     @Embeddable Lombok class, e.g. ScheduleId
     +value: UUID
     --
     +{static} generate()
     +{static} of(text)
   }
-  class AbstractImmutableEntity <<Abstract>> {
+  class AbstractImmutableEntity as "AbstractImmutableEntity\n抽象不可变实体" <<Entity>> {
     implements Persistable, Serializable
     +id: IdT
     +createdAt: Instant @CreationTimestamp
     --
     +isNew(): Persistable
   }
-  class AbstractEntity <<Abstract>> {
+  class AbstractEntity as "AbstractEntity\n抽象实体" <<Entity>> {
     +updatedAt: Instant @UpdateTimestamp
     +version: Long
   }
@@ -71,35 +68,35 @@ package "Domain Kernel" as pkg_base {
 
 AbstractEmbeddable <|-- TypedId
 AbstractImmutableEntity <|-- AbstractEntity
-TypedId --> AbstractImmutableEntity : embedded id
+TypedId }o--|| AbstractImmutableEntity : 嵌入标识 / embedded id
 
 ' ── Common (owner-aware bases) ─────────────────────────────
-package "Common" as pkg_common_kernel {
-  class AbstractOwnerAwareImmutable <<Abstract>> {
+package "Common\n横切" as pkg_common_kernel {
+  class AbstractOwnerAwareImmutable as "AbstractOwnerAwareImmutable\n归属不可变实体" <<Entity>> {
     +ownerId: OwnerId NOT NULL
     --
     +getOwnerIdValue()
   }
-  class AbstractOwnerAwareEntity <<Abstract>> {
+  class AbstractOwnerAwareEntity as "AbstractOwnerAwareEntity\n归属实体基类" <<Entity>> {
     +ownerId: OwnerId NOT NULL
     --
     +getOwnerIdValue()
   }
-  class AbstractToggleableNamedOwnerEntity <<Abstract>> {
+  class AbstractToggleableNamedOwnerEntity as "AbstractToggleableNamedOwnerEntity\n可开关命名实体" <<Entity>> {
     +name: String
     +enabled: boolean
     --
     +rename(name)
     +disable()
   }
-  class AbstractToggleableDescribedOwnerEntity <<Abstract>> {
+  class AbstractToggleableDescribedOwnerEntity as "AbstractToggleableDescribedOwnerEntity\n可开关描述实体" <<Entity>> {
     +description: String
     --
     +updateDescription(text)
     +enable()
     +updateEnabledState(enabled)
   }
-  class OwnerId <<Value Object>> {
+  class OwnerId as "OwnerId\n所有者标识" <<Value Object>> {
     +value: String
     --
     +{static} forClient(id)
@@ -108,7 +105,7 @@ package "Common" as pkg_common_kernel {
     +isAccount()
     +requireMergeableInto(target)
   }
-  interface OwnerScopedRepository<E, I> <<Repository>> {
+  interface "OwnerScopedRepository<E, I>\n归属仓储契约" as OwnerScopedRepository <<Interface>> {
     @NoRepositoryBean extends Repository<E, I>
     --
     +save(entity)
@@ -117,7 +114,7 @@ package "Common" as pkg_common_kernel {
     +deleteByIdAndOwnerId(id, ownerId)
     +existsByOwnerIdAndNameIgnoringId(ownerId, name, excludeId)
   }
-  class AiInvocationCompletedEvent <<Domain Event>> {
+  class AiInvocationCompletedEvent as "AiInvocationCompletedEvent\nAI 调用完成事件" <<Domain Event>> {
     +capability: String
     +operation: String
     +latencyMs: long
@@ -128,7 +125,7 @@ package "Common" as pkg_common_kernel {
     +documentId: String
     +agentType: String
   }
-  class AiInvocationFailedEvent <<Domain Event>> {
+  class AiInvocationFailedEvent as "AiInvocationFailedEvent\nAI 调用失败事件" <<Domain Event>> {
     +capability: String
     +operation: String
     +latencyMs: long
@@ -147,12 +144,12 @@ AbstractImmutableEntity <|-- AbstractOwnerAwareImmutable
 AbstractEntity <|-- AbstractOwnerAwareEntity
 AbstractOwnerAwareEntity <|-- AbstractToggleableNamedOwnerEntity
 AbstractToggleableNamedOwnerEntity <|-- AbstractToggleableDescribedOwnerEntity
-AbstractOwnerAwareEntity --> OwnerId
-AbstractOwnerAwareImmutable --> OwnerId
+AbstractOwnerAwareEntity }o--|| OwnerId
+AbstractOwnerAwareImmutable }o--|| OwnerId
 
 ' ── chat ───────────────────────────────────────────────────
-package "Chat" as pkg_chat {
-  class ChatSession <<Aggregate Root>> {
+package "Chat\n对话" as pkg_chat {
+  class ChatSession as "ChatSession\n聊天会话" <<Aggregate Root>> {
     +id: ChatSessionId
     +ownerId: OwnerId
     +title: SessionTitle
@@ -171,7 +168,7 @@ package "Chat" as pkg_chat {
     +isInactiveSince(cutoff)
     +isEmpty()
   }
-  class SessionTitle <<Value Object>> {
+  class SessionTitle as "SessionTitle\n会话标题" <<Value Object>> {
     +value: String
     --
     +{static} DEFAULT
@@ -180,7 +177,7 @@ package "Chat" as pkg_chat {
     +{static} createGeneratedTitle(modelTitle)
     +isDefault()
   }
-  class ChatMessage <<Entity>> {
+  class ChatMessage as "ChatMessage\n聊天消息" <<Entity>> {
     +id: MessageId
     +text: String
     +role: MessageRole
@@ -189,39 +186,39 @@ package "Chat" as pkg_chat {
     +isFromUser()
     +isFromAssistant()
   }
-  enum MessageRole <<Enum>> {
+  enum MessageRole as "MessageRole\n消息角色" <<Value Object>> {
     USER
     ASSISTANT
   }
-  class WebSource <<Value Object>> {
+  class WebSource as "WebSource\n网页来源" <<Value Object>> {
     +url: String
     +title: String
   }
-  class DetectedLanguage <<Value Object>> {
+  class DetectedLanguage as "DetectedLanguage\n检测语言" <<Value Object>> {
     +code: String
     --
     +{static} of(text)
   }
-  interface ChatSessionRepository <<Repository>> {
+  interface ChatSessionRepository as "ChatSessionRepository\n会话仓储" <<Interface>> {
     +save(session)
     +findById(id)
     +findByIdAndOwnerId(id, ownerId)
   }
-  interface ChatWebSourcesRepository <<Repository>> {
+  interface ChatWebSourcesRepository as "ChatWebSourcesRepository\n网页来源仓储" <<Interface>> {
     +findByConversationId(conversationId)
   }
-  class ChatSessionsErasedEvent <<Domain Event>> {
+  class ChatSessionsErasedEvent as "ChatSessionsErasedEvent\n会话清除事件" <<Domain Event>> {
     +sessionIds: List<String>
   }
 }
 
-ChatSession "1" *-- "0..*" ChatMessage
-ChatSession --> SessionTitle
-ChatMessage --> MessageRole
+ChatSession ||--o{ ChatMessage
+ChatSession }o--|| SessionTitle
+ChatMessage }o--|| MessageRole
 
 ' ── rag ────────────────────────────────────────────────────
-package "RAG" as pkg_rag {
-  class RagDocument <<Aggregate Root>> {
+package "RAG\n知识问答" as pkg_rag {
+  class RagDocument as "RagDocument\n文档" <<Aggregate Root>> {
     +id: DocumentId
     +ownerId: OwnerId
     +title: String
@@ -234,7 +231,7 @@ package "RAG" as pkg_rag {
     +createChunk(index, content, sourceMetadata)
     +isSearchable()
   }
-  class DocumentChunk <<Entity>> {
+  class DocumentChunk as "DocumentChunk\n文档分块" <<Entity>> {
     +id: ChunkId
     +documentId: DocumentId
     +ownerId: OwnerId
@@ -245,50 +242,50 @@ package "RAG" as pkg_rag {
     +calculateSimilarity(queryVector)
     +getExcerpt()
   }
-  class ScoredChunk <<Value Object>> {
+  class ScoredChunk as "ScoredChunk\n评分分块" <<Value Object>> {
     +chunk: DocumentChunk
     +score: double
     --
     +meetsThreshold(threshold)
   }
-  enum DocumentStatus <<Enum>> {
+  enum DocumentStatus as "DocumentStatus\n文档状态" <<Value Object>> {
     PROCESSING
     READY
     FAILED
   }
-  class SourceCitation <<Value Object>> {
+  class SourceCitation as "SourceCitation\n来源引用" <<Value Object>> {
     +content: String
     +score: double
   }
-  interface DocumentRepository <<Repository>> {
+  interface DocumentRepository as "DocumentRepository\n文档仓储" <<Interface>> {
     +save(document)
     +findByIdAndOwnerId(id, ownerId)
   }
 }
 
-RagDocument "1" *-- "0..*" DocumentChunk
-RagDocument --> DocumentStatus
-ScoredChunk --> DocumentChunk
+RagDocument ||--o{ DocumentChunk
+RagDocument }o--|| DocumentStatus
+ScoredChunk }o--|| DocumentChunk
 
 ' ── pipeline + skill ───────────────────────────────────────
-package "Pipeline" as pkg_pipeline {
-  class AgentPipeline <<Aggregate Root>> {
+package "Pipeline\n工作流画布" as pkg_pipeline {
+  class AgentPipeline as "AgentPipeline\n工作流流水线" <<Aggregate Root>> {
     +nodes: List
     +edges: List
     --
     +{static} create(nodes, edges)
     +executionOrder()
   }
-  class AgentDefinition <<Entity>> {
+  class AgentDefinition as "AgentDefinition\nAgent 定义" <<Entity>> {
     +type: AgentType
     +systemPrompt: String
   }
-  class PipelineNode <<Value Object>> {
+  class PipelineNode as "PipelineNode\n流水线节点" <<Value Object>> {
     +agentType: AgentType
     --
     +buildDefinition(fallback)
   }
-  class PipelineTemplate <<Entity>> {
+  class PipelineTemplate as "PipelineTemplate\n工作流模版" <<Entity>> {
     +id: PipelineTemplateId
     +name: String
     +agentTypes: List (workers only)
@@ -297,26 +294,26 @@ package "Pipeline" as pkg_pipeline {
     +buildLinearPipeline()
     +composeFirstMessage(scheduleBrief)
   }
-  class CustomAgent <<Entity>> {
+  class CustomAgent as "CustomAgent\n自定义 Agent" <<Entity>> {
     +id: CustomAgentId
     +agentType: String
     --
     +hasAgentType(agentType)
     +buildAgentDefinition()
   }
-  interface PipelineTemplateRepository <<Repository>> {
+  interface PipelineTemplateRepository as "PipelineTemplateRepository\n工作流模版仓储" <<Interface>> {
   }
-  interface CustomAgentRepository <<Repository>> {
+  interface CustomAgentRepository as "CustomAgentRepository\n自定义 Agent 仓储" <<Interface>> {
     +findAllByOwnerIdAndEnabledTrueOrderByNameAsc(ownerId)
   }
-  interface AgentRegistry <<Repository>> {
+  interface AgentRegistry as "AgentRegistry\nAgent 注册表" <<Interface>> {
     +listBuiltins(language)
     +listAll(ownerId, language)
   }
 }
 
-package "Agent" as pkg_agent {
-  class AgentRun <<Entity>> {
+package "Agent\n智能体" as pkg_agent {
+  class AgentRun as "AgentRun\n智能体运行" <<Entity>> {
     +agentType: String
     +message: String
     +reply: String
@@ -325,20 +322,20 @@ package "Agent" as pkg_agent {
   }
 }
 
-package "A2A" as pkg_a2a {
-  class AgentCard <<Value Object>> {
+package "A2A\nAgent2Agent" as pkg_a2a {
+  class AgentCard as "AgentCard\nAgent 名片" <<Value Object>> {
     +name: String
     +skills: List
     +supportedInterfaces: List
     --
     +{static} createCard(baseUrl, skills)
   }
-  class A2aSkill <<Value Object>> {
+  class A2aSkill as "A2aSkill\nA2A 技能" <<Value Object>> {
     +id: String
     +name: String
     +description: String
   }
-  class A2aTask <<Entity>> {
+  class A2aTask as "A2aTask\nA2A 任务" <<Entity>> {
     +id: String
     +status: A2aTaskStatus
     +artifacts: List
@@ -348,7 +345,7 @@ package "A2A" as pkg_a2a {
     +completeWithText(text)
     +failWithMessage(message)
   }
-  class A2aMessage <<Value Object>> {
+  class A2aMessage as "A2aMessage\nA2A 消息" <<Value Object>> {
     +messageId: String
     +role: String
     +parts: List
@@ -358,8 +355,8 @@ package "A2A" as pkg_a2a {
   }
 }
 
-package "Skill" as pkg_skill {
-  class Skill <<Aggregate Root>> {
+package "Skill\n技能" as pkg_skill {
+  class Skill as "Skill\n技能" <<Aggregate Root>> {
     +id: SkillId
     +name: String
     +enabled: boolean
@@ -369,14 +366,14 @@ package "Skill" as pkg_skill {
     +updateEnabledState(enabled)
     +toPromptSection()
   }
-  interface SkillRepository <<Repository>> {
+  interface SkillRepository as "SkillRepository\n技能仓储" <<Interface>> {
     +findEnabledByOwnerIdAndIds(ownerId, ids)
   }
 }
 
 ' ── automation ─────────────────────────────────────────────
-package "Automation" as pkg_automation {
-  class AutomationSchedule <<Aggregate Root>> {
+package "Automation\n定时自动化" as pkg_automation {
+  class AutomationSchedule as "AutomationSchedule\n自动化日程" <<Aggregate Root>> {
     @DynamicUpdate
     +id: ScheduleId
     +timing: ScheduleTiming
@@ -395,7 +392,7 @@ package "Automation" as pkg_automation {
     +resultEmail(textBody, htmlBody)
     +isOnce()
   }
-  class ScheduleTiming <<Value Object>> {
+  class ScheduleTiming as "ScheduleTiming\n日程时间规则" <<Value Object>> {
     +kind: ScheduleKind
     +cronExpression: String
     +timezone: String
@@ -404,7 +401,7 @@ package "Automation" as pkg_automation {
     +{static} once(timezone)
     +nextRunAfter(after): Instant
   }
-  class AutomationRun <<Entity>> {
+  class AutomationRun as "AutomationRun\n自动化运行记录" <<Entity>> {
     @DynamicUpdate
     +id: RunId
     +ownerId: OwnerId
@@ -417,21 +414,21 @@ package "Automation" as pkg_automation {
     +markFailedBeforeEmail(error)
     +markSkippedForQuota()
   }
-  enum RunStatus <<Enum>> {
+  enum RunStatus as "RunStatus\n运行状态" <<Value Object>> {
     SUCCESS
     FAILED
     SKIPPED
   }
 }
 
-AutomationSchedule "1" o-- "0..*" AutomationRun
-AutomationSchedule --> ScheduleTiming : next run from
+AutomationSchedule ||--o{ AutomationRun
+AutomationSchedule }o--|| ScheduleTiming : 下次运行依据 / next run from
 
 ' ── account ────────────────────────────────────────────────
-package "Account" as pkg_account {
-  class Account <<Entity>> {
-    +provider: String <<NaturalId>>
-    +subject: String <<NaturalId>>
+package "Account\n账号" as pkg_account {
+  class Account as "Account\n账号" <<Entity>> {
+    +provider: String
+    +subject: String
     +userName: String
     +email: ContactEmail
     +displayName: String
@@ -452,32 +449,37 @@ package "Account" as pkg_account {
     +findGuestOwnerId(): Optional
     +findDisplayLabel(): Optional
   }
-  class ExternalIdentity <<Value Object>> {
+  class ExternalIdentity as "ExternalIdentity\n外部身份" <<Value Object>> {
     +provider: String
     +subject: String
     --
     +{static} createIdentity(provider, subject)
     +{static} createIamIdentity(subject)
   }
-  class ContactEmail <<Value Object>> {
+  class ContactEmail as "ContactEmail\n联系邮箱" <<Value Object>> {
     +value: String
     --
     +{static} parseOptionalEmail(raw)
   }
-  class ClientId <<Value Object>> {
+  class ClientId as "ClientId\n客户端 ID" <<Value Object>> {
     +value: String (UUID)
     --
     +{static} parseId(raw)
     +{static} isValid(raw)
   }
-  class OwnerErasureRequestedEvent <<Domain Event>> {
+  class OwnerErasureRequestedEvent as "OwnerErasureRequestedEvent\n归属数据清除事件" <<Domain Event>> {
     +ownerId: OwnerId
   }
-  class GuestLinkedToAccountEvent <<Domain Event>> {
+  class GuestLinkedToAccountEvent as "GuestLinkedToAccountEvent\n访客并入账号事件" <<Domain Event>> {
     +fromOwnerId: OwnerId
     +toOwnerId: OwnerId
   }
   note bottom of Account
+    SCIM（规划中）：IAM 推送用户至 /scim/v2/Users。
+    externalId = IAM 用户 id = explore-iam 身份的 subject，
+    故首次登录复用预置账号。非活跃账号不可登录；
+    DELETE 先擦除归属数据。
+    --
     SCIM (planned): IAM pushes Users to /scim/v2/Users.
     externalId = IAM user id = subject of the
     explore-iam identity, so first sign-in reuses
@@ -486,19 +488,19 @@ package "Account" as pkg_account {
   end note
 }
 
-Account --> ExternalIdentity : identified by
-GuestLinkedToAccountEvent ..> Account : published on link
-OwnerErasureRequestedEvent ..> OwnerId : erase all rows of
-Account --> ContactEmail
-Account --> ClientId : linked browser
+Account }o--|| ExternalIdentity : 标识依据 / identified by
+GuestLinkedToAccountEvent }o..|| Account : 关联时发布 / published on link
+OwnerErasureRequestedEvent }o..|| OwnerId : 清除全部行 / erase all rows of
+Account }o--|| ContactEmail
+Account }o--|| ClientId : 关联浏览器 / linked browser
 
 ' ── billing ────────────────────────────────────────────────
-package "Billing" as pkg_billing {
-  enum Plan <<Enum>> {
+package "Billing\n计费" as pkg_billing {
+  enum Plan as "Plan\n套餐" <<Value Object>> {
     FREE
     PRO
   }
-  class QuotaPolicy <<Value Object>> {
+  class QuotaPolicy as "QuotaPolicy\n配额策略" <<Value Object>> {
     +enforced: boolean
     +plan: Plan
     --
@@ -506,7 +508,7 @@ package "Billing" as pkg_billing {
     +ipDailyLimit()
     +globalDailyLimit(): OptionalInt
   }
-  class DailyUsage <<Value Object>> {
+  class DailyUsage as "DailyUsage\n当日用量" <<Value Object>> {
     +day: LocalDate
     +count: int
     --
@@ -515,14 +517,14 @@ package "Billing" as pkg_billing {
     +consume(today)
     +release(today)
   }
-  class QuotaSubject <<Value Object>> {
+  class QuotaSubject as "QuotaSubject\n配额对象" <<Value Object>> {
     +key: String
     --
     +{static} owner(ownerId)
     +{static} address(ip)
     +{static} GLOBAL
   }
-  class QuotaDecision <<Value Object>> {
+  class QuotaDecision as "QuotaDecision\n配额判定" <<Value Object>> {
     +allowed: boolean
     +plan: Plan
     +limit: int
@@ -533,12 +535,12 @@ package "Billing" as pkg_billing {
   }
 }
 
-QuotaPolicy --> Plan
-QuotaDecision --> Plan
+QuotaPolicy }o--|| Plan
+QuotaDecision }o--|| Plan
 
 ' ── mcp ────────────────────────────────────────────────────
-package "MCP" as pkg_mcp {
-  class McpSession <<Aggregate Root>> {
+package "MCP\nMCP" as pkg_mcp {
+  class McpSession as "McpSession\nMCP 会话" <<Aggregate Root>> {
     +id: UUID
     +status: McpSessionStatus
     --
@@ -550,8 +552,8 @@ package "MCP" as pkg_mcp {
 }
 
 ' ── metrics ────────────────────────────────────────────────
-package "Metrics" as pkg_metrics {
-  class AiInvocationEvent <<Entity>> {
+package "Metrics\nAI 指标看板" as pkg_metrics {
+  class AiInvocationEvent as "AiInvocationEvent\nAI 调用事件" <<Entity>> {
     @Immutable
     +capability: AiCapability
     +outcome: InvocationOutcome
@@ -561,38 +563,38 @@ package "Metrics" as pkg_metrics {
     +{static} createSucceededEvent(capability, operation, latency, ownerId)
     +{static} createFailedEvent(capability, operation, latency, ownerId, error)
   }
-  class Latency <<Value Object>> {
+  class Latency as "Latency\n耗时" <<Value Object>> {
     +millis: long
     --
     +{static} measureSince(startNanos)
   }
-  class ErrorSummary <<Value Object>> {
+  class ErrorSummary as "ErrorSummary\n错误摘要" <<Value Object>> {
     +code: String
     +message: String
     --
     +{static} createSummary(throwable)
   }
-  class TokenUsage <<Value Object>> {
+  class TokenUsage as "TokenUsage\n令牌用量" <<Value Object>> {
     +prompt: Integer
     +completion: Integer
     --
     +calculateTotal()
   }
-  class InvocationStats <<Value Object>> {
+  class InvocationStats as "InvocationStats\n调用统计" <<Value Object>> {
     +requests: long
     +errors: long
     --
     +calculateErrorRate()
     +calculateSuccessRate()
   }
-  class MetricsWindow <<Value Object>> {
+  class MetricsWindow as "MetricsWindow\n指标时间窗" <<Value Object>> {
     +{static} parseWindow(range)
     +from(now)
   }
-  class LatencyStats <<Value Object>> {
+  class LatencyStats as "LatencyStats\n耗时统计" <<Value Object>> {
     +{static} calculateStats(latencies)
   }
-  enum AiCapability <<Enum>> {
+  enum AiCapability as "AiCapability\nAI 能力" <<Value Object>> {
     CHAT
     RAG
     AGENTS
@@ -603,8 +605,8 @@ package "Metrics" as pkg_metrics {
 }
 
 ' ── tools (sample) ─────────────────────────────────────────
-package "Tool Calling" as pkg_tools {
-  class WeatherSimulator <<Entity>> {
+package "Tool Calling\n工具调用" as pkg_tools {
+  class WeatherSimulator as "WeatherSimulator\n天气模拟器" <<Entity>> {
     +location: String
     +current: WeatherInfo
   }
@@ -612,6 +614,16 @@ package "Tool Calling" as pkg_tools {
 
 ' ── cross-cutting (kernel note) ─────────────────────────────
 note as KERNEL_NOTE
+  OwnerId 与归属感知实体基类位于上方 **Common** 包。
+  值对象与属性转换器（OwnerId、枚举、JSON 列表）
+  与使用它们的实体同处 domain.model。
+  类型化 id 为 AbstractEmbeddable 上的 @Embeddable Lombok 类，
+  映射为原生 UUID 列。
+  归属限定仓储方法显式接收 OwnerId
+  （findByIdAndOwnerId、deleteByIdAndOwnerId）；service 持有
+  @Transactional 边界。
+  默认 JPA snake_case 命名；domain 中不使用 @Table/@Column(name=)。
+  --
   OwnerId and owner-aware entity bases live in
   the **Common** package above.
   Value objects and attribute converters (OwnerId, enums, JSON lists)
@@ -624,7 +636,7 @@ note as KERNEL_NOTE
   Default JPA snake_case naming; no @Table/@Column(name=) in domain.
 end note
 
-AbstractOwnerAwareEntity <|-- ChatSession : metadata only
+AbstractOwnerAwareEntity <|-- ChatSession : 仅元数据 / metadata only
 AbstractOwnerAwareEntity <|-- RagDocument
 AbstractToggleableDescribedOwnerEntity <|-- Skill
 AbstractToggleableDescribedOwnerEntity <|-- PipelineTemplate
@@ -637,24 +649,24 @@ AbstractOwnerAwareImmutable <|-- AiInvocationEvent
 OwnerScopedRepository <|-- SkillRepository
 OwnerScopedRepository <|-- PipelineTemplateRepository
 
-ChatSession ..> OwnerId : owned by
-RagDocument ..> OwnerId : owned by
-Skill ..> OwnerId : owned by
-Account ..> OwnerId : links browser
-AiInvocationEvent ..> OwnerId : attributed to
-AutomationSchedule ..> PipelineTemplate : by id (PipelineTemplateId)
-AiInvocationEvent --> Latency
-AiInvocationEvent --> ErrorSummary
-AiInvocationEvent --> TokenUsage
-AiInvocationCompletedEvent ..> AiInvocationEvent : recorded as
-AiInvocationFailedEvent ..> AiInvocationEvent : recorded as
-ChatSessionsErasedEvent ..> AiInvocationEvent : deletes by session
-PipelineTemplate ..> AgentPipeline : builds linear
-CustomAgent ..> AgentDefinition : overrides builtin
-AgentRun ..> AgentDefinition : invokes worker
-A2aTask ..> AgentRun : maps one run
-AgentCard "1" *-- "*" A2aSkill
-A2aMessage ..> A2aTask : starts
+ChatSession }o..|| OwnerId : 归属 / owned by
+RagDocument }o..|| OwnerId : 归属 / owned by
+Skill }o..|| OwnerId : 归属 / owned by
+Account }o..|| OwnerId : 关联浏览器 / links browser
+AiInvocationEvent }o..|| OwnerId : 归因于 / attributed to
+AutomationSchedule }o..|| PipelineTemplate : 按模版标识 / by id (PipelineTemplateId)
+AiInvocationEvent }o--|| Latency
+AiInvocationEvent }o--|| ErrorSummary
+AiInvocationEvent }o--|| TokenUsage
+AiInvocationCompletedEvent }o..|| AiInvocationEvent : 记录为 / recorded as
+AiInvocationFailedEvent }o..|| AiInvocationEvent : 记录为 / recorded as
+ChatSessionsErasedEvent }o..|| AiInvocationEvent : 按会话删除 / deletes by session
+PipelineTemplate }o..|| AgentPipeline : 构建线性流水线 / builds linear
+CustomAgent }o..|| AgentDefinition : 覆盖内置 / overrides builtin
+AgentRun }o..|| AgentDefinition : 调用工作者 / invokes worker
+A2aTask }o..|| AgentRun : 映射单次运行 / maps one run
+AgentCard ||--o{ A2aSkill
+A2aMessage }o..|| A2aTask : 启动 / starts
 
 N_LAYERS .. pkg_chat
 N_LAYERS .. pkg_base

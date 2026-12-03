@@ -10,15 +10,14 @@ PlantUML C4 视图，描述 Explore Three（交互式 Three.js 地球仪）**现
 
 | Track | Files | Style |
 | ----- | ----- | ----- |
-| **Structural C4** | C1–C3、Deployment | [`style.puml`](style.puml) 令牌在 C4 include **之后内联**（白底黑字） |
-| **Domain model** | `C4-Code-Domain-Model.puml` | `!theme plain` + 白/黑 class skinparam |
-| **Dynamics** | `C4-Dynamic-*` | `!theme plain` sequence |
+| **Structural C4** | C1–C3、Deployment | [`../../c4-model/style-c4.puml`](../../c4-model/style-c4.puml) 官方 `C4_blue` |
+| **Domain model** | `C4-Code-Domain-Model.puml` | [`../../c4-model/style.puml`](../../c4-model/style.puml) 乌鸦脚 · 五类（聚合根/实体/值对象/领域事件/接口） |
+| **Dynamics** | `C4-Dynamic-*` | 同上 `style.puml` |
 
 ## 文件
 
 | 文件 | 层级 | 说明 |
 | --- | --- | --- |
-| `style.puml` | Shared | 结构图白/黑令牌（内联用，勿 `!include`） |
 | `C1-Context.puml` | C1 | 系统上下文（Browser User、Vercel、Static Assets） |
 | `C2-Container.puml` | C2 | Angular / 领域文件夹 / Three.js / GSAP |
 | `C3-Component.puml` | C3 | **单图**：UI + geography/route/theme/globe |
@@ -28,29 +27,29 @@ PlantUML C4 视图，描述 Explore Three（交互式 Three.js 地球仪）**现
 
 ## C1 - 系统上下文图
 
-![C1-Context](png/C1-Context.png)
+[C1-Context.puml](C1-Context.puml)
 
 ## C2 - 容器图
 
-![C2-Container](png/C2-Container.png)
+[C2-Container.puml](C2-Container.puml)
 
 ## C3 - 组件图
 
-![C3-Component](png/C3-Component.png)
+[C3-Component.puml](C3-Component.puml)
 
 ## Code - 领域模型
 
-![C4-Code-Domain-Model](png/C4-Code-Domain-Model.png)
+[C4-Code-Domain-Model.puml](C4-Code-Domain-Model.puml)
 
 按领域文件夹绘制产品类型（Geography / Route / Theme）。Globe 编排见 C3。术语见 [Glossary](../../Glossary.md)。
 
 ## C4 - 部署图
 
-![C4-Deployment](png/C4-Deployment.png)
+[C4-Deployment.puml](C4-Deployment.puml)
 
 ## Dynamic - 地球仪引导
 
-![C4-Dynamic-Globe-Bootstrap](png/C4-Dynamic-Globe-Bootstrap.png)
+[C4-Dynamic-Globe-Bootstrap.puml](C4-Dynamic-Globe-Bootstrap.puml)
 
 ## 技术栈
 

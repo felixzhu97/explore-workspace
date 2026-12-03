@@ -119,9 +119,9 @@ explore-lowcode/
 | User story map | [docs/User-Story-Map.md](../../docs/lowcode/User-Story-Map.md) |
 | Architecture Definition (TOGAF) | [docs/togaf/Architecture-Definition-Document.md](../../docs/lowcode/togaf/Architecture-Definition-Document.md) |
 
-[C1 Context](../../docs/lowcode/c4-model/png/C1-Context.png)
+[C1-Context.puml](../../docs/lowcode/c4-model/C1-Context.puml)
 
-[C2 Container](../../docs/lowcode/c4-model/png/C2-Container.png)
+[C2-Container.puml](../../docs/lowcode/c4-model/C2-Container.puml)
 
 ## Contributing
 

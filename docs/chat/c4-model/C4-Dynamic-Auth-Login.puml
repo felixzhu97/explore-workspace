@@ -1,6 +1,5 @@
 @startuml C4-Dynamic-Auth-Login
 !include ../../c4-model/style.puml
-!theme plain
 title 动态 — 登录
 
 actor "用户" as user

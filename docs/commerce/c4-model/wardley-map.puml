@@ -3,7 +3,6 @@
 title 沃德利地图 — 购物系统
 
 skinparam componentStyle rectangle
-skinparam packageStyle rectangle
 ' 自定义颜色
 skinparam backgroundColor #FEFEFE
 
