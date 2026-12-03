@@ -5,7 +5,7 @@
 
 | 轨 | 文件 | 样式 |
 |----|------|------|
-| 结构 C4 | C1–C3、Deployment、ZeroTrust-Target | `C4_blue_new` |
+| 结构 C4 | C1–C3、Deployment | `C4_blue_new` |
 | 领域模型 | `C4-Code-Domain-Model*.puml` | 白底黑字黑边框 |
 | 动态 | `C4-Dynamic-*` | `!theme plain` 黑白 |
 
@@ -22,9 +22,7 @@
 | `C3-Component.puml` | C3 | Console + 后端模块（含 SCIM）；`controller → service → domain ← infra` |
 | `C4-Code-Domain-Model.puml` | Code | 领域模型：按限界上下文分组（Kernel / Common / Identity / Policy / STS / Federation / Audit） |
 | `C4-Deployment.puml` | Deployment | 本地 H2 + Render Starter（Docker） |
-| `C4-ZeroTrust-Target.puml` | Container（目标） | IAM 为 PDP；AI / Chat / ML 为 PEP；受众绑定与令牌交换 |
 | `C4-Dynamic-Overview.puml` | Dynamic（宏观） | 治理 → 接入 RP → SSO → Bearer → STS → 审计 |
-| `C4-Dynamic-ZeroTrust-Target.puml` | Dynamic（目标） | MFA + DPoP → PEP → 在线 PDP → 交换至 ML → 吊销 / SIEM |
 | `C4-Dynamic-Sso-Login.puml` | Dynamic | OIDC Authorization Code（机密 + 公共 PKCE） |
 | `C4-Dynamic-Native-Pkce-Login.puml` | Dynamic | iOS ASWebAuthenticationSession + PKCE → RP Bearer |
 | `C4-Dynamic-Policy-Evaluation.puml` | Dynamic | 临时凭证 + `PolicyEngine`（Deny > Allow > 隐式拒绝） |
@@ -53,9 +51,10 @@
 2. `C4-Code-Domain-Model.puml`（统一语言）
 3. `C4-Dynamic-Overview.puml`，再读其他 `C4-Dynamic-*`
 4. `C4-Deployment.puml`
-5. Zero Trust 目标图 + 动态图
+5. 目标态见 [`../goals/`](../goals/) · [`Goals.md`](../../Goals.md)
 
 ---
+
 
 ## Google Cloud IAM 映射
 

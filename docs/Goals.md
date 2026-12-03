@@ -1,0 +1,16 @@
+# Goals
+
+Explore Workspace 目标态索引。细节在各产品 `goals/`；不得当作现行架构。现行模型以 [c4-model](c4-model/) 为准。
+
+## 目录
+
+1. [产品目标入口](#产品目标入口)
+2. [目标册](#目标册)
+
+## 产品目标入口
+
+1. [IAM — 目标](iam/goals/)
+
+## 目标册
+
+1. [Zero Trust — 零信任](iam/goals/zero-trust/) · [Glossary](iam/goals/zero-trust/Glossary.md) · [References](iam/goals/zero-trust/References.md)

@@ -21,7 +21,8 @@
 
 ## 总览与产品
 
-- **工作区总览**：[c4-model/](c4-model/) — 外部系统 · 内部系统 · 限界上下文 · 领域模型
+- **工作区总览**：[c4-model/](c4-model/) — 外部系统 · 内部系统 · 限界上下文 · 领域模型（现行）
+- **目标 / Goals**：[Goals.md](Goals.md) — 目标态索引；细节在各产品 `goals/`
 - **权威源**：[References.md](References.md) — 目录 · 概念 · 规范性引用 · 参考文献（去冗）
 - **产品分册**：`ai` · `chat` · `commerce` · `iam` · `lowcode` · `ml` · `portfolio` · `three`
 
@@ -30,7 +31,7 @@
 | ai | [Glossary](ai/Glossary.md) | [References](ai/References.md) | [Guideline](ai/Guideline.md) | [USM](ai/User-Story-Map.md) | [c4-model](ai/c4-model/) |
 | chat | [Glossary](chat/Glossary.md) | [References](chat/References.md) | [Guideline](chat/Guideline.md) | [USM](chat/User-Story-Map.md) | [c4-model](chat/c4-model/) |
 | commerce | [Glossary](commerce/Glossary.md) | [References](commerce/References.md) | — | [USM](commerce/User-Story-Map.md) | [c4-model](commerce/c4-model/) |
-| iam | [Glossary](iam/Glossary.md) | [References](iam/References.md) | [Guideline](iam/Guideline.md) | [USM](iam/User-Story-Map.md) | [c4-model](iam/c4-model/) |
+| iam | [Glossary](iam/Glossary.md) | [References](iam/References.md) | [Guideline](iam/Guideline.md) | [USM](iam/User-Story-Map.md) | [c4-model](iam/c4-model/) · [goals](iam/goals/) |
 | lowcode | [Glossary](lowcode/Glossary.md) | [References](lowcode/References.md) | — | [USM](lowcode/User-Story-Map.md) | [c4-model](lowcode/c4-model/) |
 | ml | [Glossary](ml/Glossary.md) | [References](ml/References.md) | [Guideline](ml/Guideline.md) | [USM](ml/User-Story-Map.md) | [c4-model](ml/c4-model/) |
 | portfolio | [Glossary](portfolio/Glossary.md) | [References](portfolio/References.md) | — | [USM](portfolio/User-Story-Map.md) | [c4-model](portfolio/c4-model/) |
@@ -42,18 +43,15 @@
 docs/
 ├── README.md
 ├── References.md                 # 工作区横切权威源 + 产品索引
-├── c4-model/                    # 工作区整体 C4（全局）
-│   ├── C1-Context.puml
-│   ├── C2-Container.puml
-│   ├── C4-Code-Domain-Model.puml
-│   └── C4-Code-Domain-Model-Relations.puml
+├── Goals.md                      # 目标态索引（仅）
+├── c4-model/                    # 工作区整体 C4（现行）
 └── {product}/                   # 产品分册（扁平）
     ├── Glossary.md              # 统一语言
     ├── References.md             # 完整目录 · 规范性引用 · 参考文献
     ├── Guideline.md             # 可选
     ├── User-Story-Map.md
-    ├── user-stories/
-    ├── c4-model/                # 产品级 C1–C4 与领域四视图
+    ├── c4-model/                # 产品级现行 C1–C4
+    ├── goals/                   # 可选：产品目标态细节
     └── api/openapi.yaml         # HTTP 契约
 ```
 
