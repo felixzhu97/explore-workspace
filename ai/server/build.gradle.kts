@@ -99,6 +99,9 @@ if (!cloudMinimal) {
 }
 
 tasks.withType<Test> {
+    // Spring AI + ONNX + Boot contexts need more than the shared 1g convention.
+    maxHeapSize = "2g"
+    maxParallelForks = 1
     systemProperty("org.gradle.internal.test.binary.results-store", "false")
     val buildDir = layout.buildDirectory
     doFirst {
