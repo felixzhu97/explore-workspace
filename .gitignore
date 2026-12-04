@@ -1,12 +1,16 @@
-# Node.js
+# Node.js / frontend
 node_modules/
 dist/
+out/
 .angular/
+.next/
+.turbo/
 *.local
+*.tsbuildinfo
 
 # Nx
-.nx/cache/
-.nx/workspace-data/
+.nx/
+
 # Java / Gradle
 .gradle/
 **/build/
@@ -18,15 +22,24 @@ dist/
 !.env.example
 **/.venv/
 
-# Logs and local data
+# Logs and local runtime data
 *.log
 logs/
 /data/
+**/server/data/
+*.db
+*.mv.db
+*.lock.db
+*.trace.db
 
 # Test reports and coverage
 coverage/
 test-results/
 playwright-report/
+
+# Deploy / local tooling caches
+.vercel/
+.pnpm-store/
 
 # PlantUML generated diagrams (render locally from .puml)
 **/c4-model/png/
@@ -37,3 +50,4 @@ docs/**/c4-model/*.png
 .idea/
 .vscode/
 *.swp
+*.iml
