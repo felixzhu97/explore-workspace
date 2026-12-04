@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import styled from '@emotion/styled'
-import { SIDEBAR_TOGGLE } from '@explore/portfolio-analytics'
-import { useAnalytics } from '@explore/portfolio-analytics/react'
+import { SIDEBAR_TOGGLE } from '@lab/portfolio-analytics'
+import { useAnalytics } from '@lab/portfolio-analytics/react'
 
 interface MenuItem {
   icon: string

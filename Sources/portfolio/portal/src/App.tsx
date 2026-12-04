@@ -1,6 +1,6 @@
 import styled from "@emotion/styled";
-import { CTA_CLICK, PAGE_VIEW } from "@explore/portfolio-analytics";
-import { useAnalytics, useFeatureIsOn, useFeatureValue } from "@explore/portfolio-analytics/react";
+import { CTA_CLICK, PAGE_VIEW } from "@lab/portfolio-analytics";
+import { useAnalytics, useFeatureIsOn, useFeatureValue } from "@lab/portfolio-analytics/react";
 import { useEffect } from "react";
 
 const Root = styled.div`

@@ -17,7 +17,7 @@ module.exports = async function productGenerator(tree, { name, roles = ['server'
     const root = `${productRoot}/${role}`;
     const project = `${name}-${role}`;
     if (role === 'server') {
-      tree.write(`${root}/build.gradle.kts`, 'plugins {\n    id("explore.java-conventions")\n}\n');
+      tree.write(`${root}/build.gradle.kts`, 'plugins {\n    id("lab.java-conventions")\n}\n');
       tree.write(`${root}/project.json`, json({ name: project, tags }));
       includeGradleProject(tree, project, root);
     } else if (role === 'ios') {

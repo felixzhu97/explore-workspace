@@ -2,7 +2,7 @@ package com.ai.common.controller.filter;
 
 import com.ai.common.controller.AnonymousId;
 import com.ai.common.infra.config.RateLimitProperties;
-import com.explore.errors.Problems;
+import com.lab.errors.Problems;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import jakarta.servlet.FilterChain;

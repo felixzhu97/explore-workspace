@@ -3,8 +3,8 @@ package com.ai.scim.mapper;
 import com.ai.account.domain.model.Account;
 import com.ai.account.domain.model.ContactEmail;
 import com.ai.scim.service.ScimAccountProfile;
-import com.explore.provisioning.ScimEmails;
-import com.explore.provisioning.ScimMeta;
+import com.lab.provisioning.ScimEmails;
+import com.lab.provisioning.ScimMeta;
 import com.unboundid.scim2.common.types.UserResource;
 import org.springframework.stereotype.Component;
 

@@ -1,5 +1,5 @@
 plugins {
-    id("explore.java-conventions")
+    id("lab.java-conventions")
     alias(libs.plugins.spring.boot)
     alias(libs.plugins.spring.dependency.management)
 }

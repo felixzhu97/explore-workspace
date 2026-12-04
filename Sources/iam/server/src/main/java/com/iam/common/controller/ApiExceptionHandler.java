@@ -1,6 +1,6 @@
 package com.iam.common.controller;
 
-import com.explore.errors.Problems;
+import com.lab.errors.Problems;
 import java.net.URI;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;

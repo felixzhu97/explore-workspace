@@ -14,7 +14,7 @@ import com.ai.vision.domain.model.Detection;
 import com.ai.vision.domain.repository.ImageCaptioner;
 import com.ai.vision.domain.repository.ObjectDetector;
 import com.ai.vision.domain.repository.OcrEngine;
-import com.explore.errors.DomainException;
+import com.lab.errors.DomainException;
 import io.micrometer.core.instrument.MeterRegistry;
 import io.micrometer.core.instrument.Timer;
 import java.awt.image.BufferedImage;

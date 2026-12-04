@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import styled from '@emotion/styled'
-import { SEARCH } from '@explore/portfolio-analytics'
-import { useAnalytics } from '@explore/portfolio-analytics/react'
+import { SEARCH } from '@lab/portfolio-analytics'
+import { useAnalytics } from '@lab/portfolio-analytics/react'
 import { StyledButton, StyledInput, StyledBadge, StyledAvatar } from '@/styled'
 
 const StyledHeader = styled.header`

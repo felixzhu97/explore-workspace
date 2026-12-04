@@ -1,5 +1,5 @@
 plugins {
-    id("explore.java-library-conventions")
+    id("lab.java-library-conventions")
 }
 
 dependencies {

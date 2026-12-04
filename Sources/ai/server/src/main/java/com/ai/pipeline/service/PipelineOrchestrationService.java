@@ -8,7 +8,7 @@ import com.ai.pipeline.domain.model.AgentPipeline;
 import com.ai.pipeline.domain.model.AgentType;
 import com.ai.pipeline.domain.model.RoutingPlan;
 import com.ai.pipeline.domain.repository.AgentRegistry;
-import com.explore.errors.DomainException;
+import com.lab.errors.DomainException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;

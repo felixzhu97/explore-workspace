@@ -1,6 +1,6 @@
 package com.chat.common.security;
 
-import com.explore.identity.BearerTokenScopeAuthorization;
+import com.lab.identity.BearerTokenScopeAuthorization;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

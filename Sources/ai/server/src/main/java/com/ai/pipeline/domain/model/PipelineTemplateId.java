@@ -1,6 +1,6 @@
 package com.ai.pipeline.domain.model;
 
-import com.explore.kernel.AbstractEmbeddable;
+import com.lab.kernel.AbstractEmbeddable;
 import jakarta.persistence.Embeddable;
 import java.util.UUID;
 import lombok.AccessLevel;

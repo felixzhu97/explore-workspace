@@ -1,6 +1,6 @@
 package com.iam.common;
 
-import com.explore.architecture.LayerRules;
+import com.lab.architecture.LayerRules;
 import com.tngtech.archunit.core.domain.JavaClasses;
 import com.tngtech.archunit.core.importer.ClassFileImporter;
 import com.tngtech.archunit.core.importer.ImportOption;

@@ -1,8 +1,8 @@
 package com.ai.account.domain.model;
 
 import com.ai.common.domain.model.OwnerId;
-import com.explore.errors.DomainException;
-import com.explore.kernel.AbstractEntity;
+import com.lab.errors.DomainException;
+import com.lab.kernel.AbstractEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Convert;
 import jakarta.persistence.Entity;

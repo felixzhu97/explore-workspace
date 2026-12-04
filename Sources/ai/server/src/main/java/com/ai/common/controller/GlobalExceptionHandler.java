@@ -1,6 +1,6 @@
 package com.ai.common.controller;
 
-import com.explore.errors.Problems;
+import com.lab.errors.Problems;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DataAccessException;
 import org.springframework.http.HttpStatus;

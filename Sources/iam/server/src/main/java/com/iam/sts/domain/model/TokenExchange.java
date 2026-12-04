@@ -1,6 +1,6 @@
 package com.iam.sts.domain.model;
 
-import com.explore.kernel.AbstractImmutableEntity;
+import com.lab.kernel.AbstractImmutableEntity;
 import com.iam.common.domain.base.DomainStrings;
 import com.iam.common.domain.model.ResourceName;
 import jakarta.persistence.AttributeOverride;

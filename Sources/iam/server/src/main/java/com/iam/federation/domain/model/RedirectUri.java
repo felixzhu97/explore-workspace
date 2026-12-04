@@ -6,7 +6,7 @@ import java.util.Objects;
 
 /**
  * Absolute redirect URI for an OIDC Relying Party. Allows {@code http}/{@code https} and native
- * custom schemes (for example {@code com.explore.ai://oauth/callback}). Fragments and dangerous
+ * custom schemes (for example {@code com.lab.ai://oauth/callback}). Fragments and dangerous
  * schemes are rejected.
  */
 public record RedirectUri(String value) {
@@ -53,7 +53,7 @@ public record RedirectUri(String value) {
         || "about".equals(scheme)) {
       return false;
     }
-    // Native app schemes: com.explore.ai, com.explore.chat, …
+    // Native app schemes: com.lab.ai, com.lab.chat, …
     return scheme.contains(".") && scheme.chars().allMatch(ch ->
         (ch >= 'a' && ch <= 'z')
             || (ch >= '0' && ch <= '9')

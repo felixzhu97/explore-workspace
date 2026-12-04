@@ -7,7 +7,7 @@ import com.ai.common.domain.model.OwnerId;
 import com.ai.skill.domain.model.Skill;
 import com.ai.skill.domain.model.SkillId;
 import com.ai.skill.domain.repository.SkillRepository;
-import com.explore.errors.DomainException;
+import com.lab.errors.DomainException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;

@@ -12,7 +12,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "explore-workspace"
+rootProject.name = "lab"
 
 include(":ai-server")
 project(":ai-server").projectDir = file("Sources/ai/server")

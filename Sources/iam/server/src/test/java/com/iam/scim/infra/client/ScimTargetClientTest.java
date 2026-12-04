@@ -12,8 +12,8 @@ import static org.springframework.test.web.client.response.MockRestResponseCreat
 import static org.springframework.test.web.client.response.MockRestResponseCreators.withStatus;
 import static org.springframework.test.web.client.response.MockRestResponseCreators.withSuccess;
 
-import com.explore.provisioning.ScimJsonHttpMessageConverter;
-import com.explore.provisioning.ScimProvisioningContract;
+import com.lab.provisioning.ScimJsonHttpMessageConverter;
+import com.lab.provisioning.ScimProvisioningContract;
 import com.iam.identity.domain.model.ExternalId;
 import com.iam.identity.domain.model.User;
 import com.iam.scim.domain.model.ProvisioningTarget;

@@ -17,7 +17,7 @@ import com.ai.rag.domain.repository.DocumentRepository;
 import com.ai.rag.domain.repository.DocumentTransformer;
 import com.ai.rag.domain.repository.DocumentWriter;
 import com.ai.testsupport.AbstractDataJpaTest;
-import com.explore.errors.DomainException;
+import com.lab.errors.DomainException;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;

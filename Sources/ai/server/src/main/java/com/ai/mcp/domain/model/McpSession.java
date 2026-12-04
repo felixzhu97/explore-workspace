@@ -1,6 +1,6 @@
 package com.ai.mcp.domain.model;
 
-import com.explore.errors.DomainException;
+import com.lab.errors.DomainException;
 import java.util.Objects;
 import java.util.UUID;
 import lombok.Getter;

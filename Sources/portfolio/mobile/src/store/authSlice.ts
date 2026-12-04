@@ -1,7 +1,7 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import type { Customer } from "@/src/types/customer";
 
-const AUTH_STORAGE_KEY = "@explore/portfolio/auth_token";
+const AUTH_STORAGE_KEY = "@lab/portfolio/auth_token";
 
 export interface AuthState {
   token: string | null;

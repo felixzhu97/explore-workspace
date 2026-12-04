@@ -1,6 +1,6 @@
 package com.iam.federation.domain.model;
 
-import com.explore.kernel.AbstractImmutableEntity;
+import com.lab.kernel.AbstractImmutableEntity;
 import com.iam.common.domain.base.DomainStrings;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
