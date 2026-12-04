@@ -2,7 +2,7 @@
   "name": "iam-console",
   "version": "0.0.1",
   "private": true,
-  "description": "Explore IAM \u2014 shared identity and OIDC for Explore products",
+  "description": "IAM \u2014 shared identity and OIDC for products",
   "type": "module",
   "scripts": {
     "ng": "ng",

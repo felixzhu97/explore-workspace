@@ -1,6 +1,6 @@
 package com.iam.scim.infra.client;
 
-import com.explore.provisioning.ScimJsonHttpMessageConverter;
+import com.lab.provisioning.ScimJsonHttpMessageConverter;
 import com.iam.identity.domain.model.User;
 import com.iam.scim.domain.model.ProvisioningTarget;
 import com.iam.scim.domain.service.ScimTargetGateway;

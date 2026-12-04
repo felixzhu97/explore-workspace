@@ -1,6 +1,6 @@
 export default {
   // Navbar
-  shopping_system: 'Explore Commerce',
+  shopping_system: 'Commerce',
   all_products: 'All Products',
   electronics: 'Electronics',
   clothing: 'Clothing',

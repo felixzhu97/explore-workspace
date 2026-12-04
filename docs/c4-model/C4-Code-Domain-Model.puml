@@ -1,7 +1,7 @@
 @startuml C4-Code-Domain-Model
 !include style.puml
 
-title 领域模型 — Explore Workspace
+title 领域模型 — lab
 
 !include legend-stereotype.puml
 

@@ -10,7 +10,7 @@ Chat 架构视图。源为 `.puml`；PNG 可选。术语见 [Glossary](../../Glo
 
 | 文件                               | 层级       | 说明                                                |
 | ---------------------------------- | ---------- | --------------------------------------------------- |
-| `C1-Context.puml`                  | C1         | 系统上下文（含 Explore IAM）                    |
+| `C1-Context.puml`                  | C1         | 系统上下文（含 IAM）                    |
 | `C2-Container.puml`                | C2         | 容器（Web / Admin / Expo / SwiftUI iOS / Spring / IAM） |
 | `C3-Component.puml`                | C3         | 组件（Web + Expo + iOS + 双轨 JWT）             |
 | `C4-Code-Domain-Model.puml`        | Code       | 领域模型                            |
@@ -80,7 +80,7 @@ cd docs/c4-model && plantuml -tpng -o png C4-Code-Domain-Model-Plan.puml
 
 [C4-Deployment.puml](C4-Deployment.puml)
 
-本地：`pnpm` 启 Web `:4000` + Spring API `:9001` / Socket `:9002` + Explore IAM `:9100` + H2（或 `DATABASE_URL` Postgres）。生产拓扑以图内 note 简述；**不**默认 docker compose。
+本地：`pnpm` 启 Web `:4000` + Spring API `:9001` / Socket `:9002` + IAM `:9100` + H2（或 `DATABASE_URL` Postgres）。生产拓扑以图内 note 简述；**不**默认 docker compose。
 
 ---
 
@@ -98,7 +98,7 @@ cd docs/c4-model && plantuml -tpng -o png C4-Code-Domain-Model-Plan.puml
 
 [C4-Dynamic-Iam-Sign-In.puml](C4-Dynamic-Iam-Sign-In.puml)
 
-Chat iOS `IamAuthService` → Explore IAM → Bearer `/api/v1/auth/me` → 主 Tab。
+Chat iOS `IamAuthService` → IAM → Bearer `/api/v1/auth/me` → 主 Tab。
 
 ### Post Create → Feed
 
@@ -122,8 +122,8 @@ Chat iOS `IamAuthService` → Explore IAM → Bearer `/api/v1/auth/me` → 主 T
 | Mobile       | Expo / React Native (`src/main/mobile`)                                                        |
 | API          | Spring Boot；REST / Socket.IO；`:9001`                                         |
 | 持久化       | H2 / Postgres（JPA + Liquibase）                                                       |
-| 旁路（可选） | [explore-ml](https://github.com/felixzhu97/explore-ml) `python_ml/` — 单一应用 `:8000`（recommendation、vision、rag、image_playground、speech、video）；`EXPLORE_ML_API_URL` |
-| AI           | 本地 Ollama；Explore AI 经 Spring BFF                                                  |
+| 旁路（可选） | [ml](https://github.com/felixzhu97/lab) `python_ml/` — 单一应用 `:8000`（recommendation、vision、rag、image_playground、speech、video）；`ML_API_URL` |
+| AI           | 本地 Ollama；AI 经 Spring BFF                                                  |
 
 限界上下文（Java）：`auth` / `users` / `post` / `comments` / `chats` / `search` / `notifications` / …
 

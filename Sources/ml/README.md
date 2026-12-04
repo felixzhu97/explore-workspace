@@ -1,7 +1,7 @@
-# Explore ML
+# ML
 
-`explore-ml` is an optional Python FastAPI app you can run beside sibling
-Explore products. It serves recommendation, vision, RAG, and media
+`ml` is an optional Python FastAPI app you can run beside sibling
+products. It serves recommendation, vision, RAG, and media
 generation — including speech transcription — on loopback.
 
 Product clients never call it directly. A Spring (or other) API proxies over
@@ -21,8 +21,8 @@ guide.
 ### Initial setup
 
 ```bash
-git clone https://github.com/felixzhu97/explore-workspace.git
-cd explore-workspace
+git clone https://github.com/felixzhu97/lab.git
+cd lab
 pnpm install
 cp ml/server/.env.example ml/server/.env
 ```

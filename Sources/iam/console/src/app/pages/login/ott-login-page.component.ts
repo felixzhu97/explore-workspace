@@ -7,7 +7,7 @@ import { appendHidden, readCsrfToken, safeContinuePath } from '../../shared/auth
 import { ZardButtonComponent } from '../../shared/components/button/button.component';
 import { ZardInputDirective } from '../../shared/components/input/input.directive';
 
-const REMEMBER_USERNAME_KEY = 'explore-iam.remember-username';
+const REMEMBER_USERNAME_KEY = 'iam.remember-username';
 
 @Component({
   selector: 'app-ott-login-page',

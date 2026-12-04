@@ -17,9 +17,9 @@ class OAuthClientMapperTest {
   void shouldRequireProofKeyWhenMappingPublicClient() {
     OAuthClient client =
         OAuthClient.createPublicBootstrapOAuthClient(
-            new ClientId("explore-ai-ios"),
-            "Explore AI iOS",
-            Set.of(new RedirectUri("com.explore.ai://oauth/callback")),
+            new ClientId("ai-ios"),
+            "AI iOS",
+            Set.of(new RedirectUri("com.lab.ai://oauth/callback")),
             Set.of(),
             Set.of("openid", "profile", "email"));
 

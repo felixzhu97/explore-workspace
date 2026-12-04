@@ -1,7 +1,7 @@
 # Image Playground
 
 Local loopback image generation (Apple [Image Playground](https://developer.apple.com/documentation/imageplayground)–aligned name).
-Package `image_playground` in the single Explore ML app (port 8000):
+Package `image_playground` in the single ML app (port 8000):
 `module.py` / `config.py` / `controller/` / `service/` / `domain/` / `infra/` /
 `tests/` / `training/`.
 

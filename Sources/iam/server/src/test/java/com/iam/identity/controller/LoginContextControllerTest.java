@@ -30,18 +30,18 @@ class LoginContextControllerTest {
   }
 
   @Test
-  @DisplayName("should resolve explore-ai client name when client_id is present")
-  void shouldResolveExploreAiClientNameWhenClientIdIsPresent() {
+  @DisplayName("should resolve ai client name when client_id is present")
+  void shouldResolveAiUpstreamClientNameWhenClientIdIsPresent() {
     LoginContextResponse body =
         RestClient.create()
             .get()
-            .uri("http://localhost:" + this.port + "/api/login/context?client_id=explore-ai")
+            .uri("http://localhost:" + this.port + "/api/login/context?client_id=ai")
             .retrieve()
             .body(LoginContextResponse.class);
 
     assertThat(body).isNotNull();
     assertThat(body.oauth()).isTrue();
-    assertThat(body.clientId()).isEqualTo("explore-ai");
-    assertThat(body.clientName()).isEqualTo("Explore AI");
+    assertThat(body.clientId()).isEqualTo("ai");
+    assertThat(body.clientName()).isEqualTo("AI");
   }
 }

@@ -150,7 +150,7 @@ describe('ChatService http flows', () => {
     expect(service.isLoadingSession()).toBe(false);
     expect(navigateSpy).not.toHaveBeenCalledWith('/chat/s1');
     expect(navigateSpy).not.toHaveBeenCalledWith('/chat/s1', expect.anything());
-    expect(sessionStorage.getItem('explore-ai.chat.activeSessionId')).toBeNull();
+    expect(sessionStorage.getItem('ai.chat.activeSessionId')).toBeNull();
   });
 
   it('should reuse existing empty session instead of creating another', () => {
@@ -181,7 +181,7 @@ describe('ChatService http flows', () => {
   it('should stay on empty session on bare chat refresh instead of opening history', async () => {
     await router.navigateByUrl('/chat');
     // Stale empty-session persistence must be ignored.
-    sessionStorage.setItem('explore-ai.chat.activeSessionId', 'empty');
+    sessionStorage.setItem('ai.chat.activeSessionId', 'empty');
     service.loadSessions();
     httpMock.expectOne(`${API_BASE_URL}/chat/sessions`).flush([
       {
@@ -210,13 +210,13 @@ describe('ChatService http flows', () => {
     httpMock.expectOne(`${API_BASE_URL}/chat/sessions/empty-old`).flush(null);
     expect(service.activeSessionId()).toBe('empty');
     expect(service.messages()).toEqual([]);
-    expect(sessionStorage.getItem('explore-ai.chat.activeSessionId')).toBeNull();
+    expect(sessionStorage.getItem('ai.chat.activeSessionId')).toBeNull();
     expect(service.sessions().some(session => session.sessionId === 'empty-old')).toBe(false);
   });
 
   it('should create empty session on bare chat when only history exists', async () => {
     await router.navigateByUrl('/chat');
-    sessionStorage.setItem('explore-ai.chat.activeSessionId', 'older');
+    sessionStorage.setItem('ai.chat.activeSessionId', 'older');
     service.initializeSessions();
     httpMock.expectOne(`${API_BASE_URL}/chat/sessions`).flush([
       {
@@ -236,7 +236,7 @@ describe('ChatService http flows', () => {
     });
     httpMock.expectOne(`${API_BASE_URL}/chat/sessions/fresh/messages`).flush([]);
     expect(service.activeSessionId()).toBe('fresh');
-    expect(sessionStorage.getItem('explore-ai.chat.activeSessionId')).toBeNull();
+    expect(sessionStorage.getItem('ai.chat.activeSessionId')).toBeNull();
   });
 
   it('should not navigate to chat when bootstrapping sessions on a non-chat route', async () => {

@@ -100,7 +100,7 @@ const BackendSelect = styled.select`
   }
 `;
 
-type TextBackend = "local" | "explore";
+type TextBackend = "local" | "ai";
 
 interface TextGenerateDialogProps {
   isOpen: boolean;
@@ -133,7 +133,7 @@ export function TextGenerateDialog({
     const messages = [{ role: "user", content: prompt.trim() }];
     const onChunk = (chunk: string) => setOutput((prev) => prev + chunk);
     try {
-      if (backend === "explore") {
+      if (backend === "ai") {
         await service.postChatStream(messages, onChunk, {});
       } else {
         await service.postChatStream(messages, onChunk);
@@ -193,7 +193,7 @@ export function TextGenerateDialog({
             disabled={isSubmitting}
           >
             <option value="local">本地</option>
-            <option value="explore">Explore AI</option>
+            <option value="ai">AI</option>
           </BackendSelect>
           <Label
             htmlFor="text-prompt"

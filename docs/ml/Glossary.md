@@ -1,4 +1,4 @@
-# Glossary | Explore ML
+# Glossary | ML
 
 > 统一语言。列仅为 **名称 / Name**、**定义 / Definition**。  
 > 名称：中文在前、英文在后。定义：中文在上、英文换行；定义含举例。
@@ -20,7 +20,7 @@
 | 名称 / Name | 定义 / Definition |
 | ----------- | ----------------- |
 | 测试数据 / Fixture Data | 用于测试的固定样例数据（如：tests/golden.json）。<br>Fixed sample data for testing. (e.g. tests/golden.json). |
-| Explore ML / Explore ML | 探索工作区中的机器学习服务（如：explore-ml 服务入口）。<br>Explore machine learning services in the workspace. (e.g. explore-ml service entry). |
+| ML / ML | 实验室中的机器学习服务（如：ml 服务入口）。<br>Explore machine learning services in the workspace. (e.g. ml service entry). |
 | ML 应用 / ML App | 机器学习应用（如：ML 控制台应用壳）。<br>Machine learning applications. (e.g. ML console app shell). |
 | 模块 / Module | 相对独立的功能单元（如：推荐/视觉模块开关）。<br>Relatively independent functional units. (e.g. recommendation/vision module toggles). |
 | 设置 / Setting | 系统或用户的配置项（如：temperature=0.7）。<br>Configuration items of the system or user. (e.g. temperature=0.7). |

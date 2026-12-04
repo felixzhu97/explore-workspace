@@ -1,5 +1,5 @@
 {
-  "name": "explore-workspace",
+  "name": "lab",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -12,7 +12,7 @@
   },
   "devDependencies": {
     "@eslint/js": "catalog:",
-    "@explore/plugin": "workspace:*",
+    "@lab/plugin": "workspace:*",
     "@nx/eslint": "catalog:",
     "@nx/eslint-plugin": "catalog:",
     "@nx/gradle": "catalog:",

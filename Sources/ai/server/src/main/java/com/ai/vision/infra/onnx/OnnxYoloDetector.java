@@ -8,7 +8,7 @@ import ai.onnxruntime.OrtSession;
 import com.ai.vision.domain.model.Detection;
 import com.ai.vision.domain.repository.ObjectDetector;
 import com.ai.vision.infra.config.VisionModelProperties;
-import com.explore.errors.DomainException;
+import com.lab.errors.DomainException;
 import jakarta.annotation.PreDestroy;
 import java.awt.image.BufferedImage;
 import java.nio.FloatBuffer;

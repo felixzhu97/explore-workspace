@@ -1,6 +1,6 @@
 # Goals
 
-Explore Three — 目标态。总册 [../../Goals.md](../../Goals.md)。
+Three — 目标态。总册 [../../Goals.md](../../Goals.md)。
 
 ## 目录
 

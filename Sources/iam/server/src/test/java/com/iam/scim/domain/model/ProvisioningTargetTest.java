@@ -14,7 +14,7 @@ class ProvisioningTargetTest {
   void shouldStripTrailingSlashFromBaseUrlWhenCreated() {
     ProvisioningTarget target =
         ProvisioningTarget.createProvisioningTarget(
-            "explore-ai", "https://ai.example/scim/v2/", "iam-scim-outbound", " ");
+            "ai", "https://ai.example/scim/v2/", "iam-scim-outbound", " ");
 
     assertThat(target.getBaseUrl()).isEqualTo("https://ai.example/scim/v2");
     assertThat(target.isEnabled()).isTrue();
@@ -27,7 +27,7 @@ class ProvisioningTargetTest {
     assertThatThrownBy(
             () ->
                 ProvisioningTarget.createProvisioningTarget(
-                    "explore-ai", "ftp://ai.example/scim/v2", "iam-scim-outbound", null))
+                    "ai", "ftp://ai.example/scim/v2", "iam-scim-outbound", null))
         .isInstanceOf(IllegalArgumentException.class);
   }
 
@@ -37,11 +37,11 @@ class ProvisioningTargetTest {
     assertThatThrownBy(
             () ->
                 ProvisioningTarget.createProvisioningTarget(
-                    "explore-ai", "http://ai.example/scim/v2", "iam-scim-outbound", null))
+                    "ai", "http://ai.example/scim/v2", "iam-scim-outbound", null))
         .isInstanceOf(IllegalArgumentException.class);
     assertThat(
             ProvisioningTarget.createProvisioningTarget(
-                    "explore-ai", "http://localhost:8080/scim/v2", "iam-scim-outbound", null)
+                    "ai", "http://localhost:8080/scim/v2", "iam-scim-outbound", null)
                 .getBaseUrl())
         .isEqualTo("http://localhost:8080/scim/v2");
   }
@@ -118,6 +118,6 @@ class ProvisioningTargetTest {
 
   private static ProvisioningTarget target(String assignmentGroupId) {
     return ProvisioningTarget.createProvisioningTarget(
-        "explore-ai", "https://ai.example/scim/v2", "iam-scim-outbound", assignmentGroupId);
+        "ai", "https://ai.example/scim/v2", "iam-scim-outbound", assignmentGroupId);
   }
 }

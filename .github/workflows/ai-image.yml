@@ -23,4 +23,4 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Build the deploy image
-        run: docker build -f Sources/ai/server/Dockerfile -t explore-ai .
+        run: docker build -f Sources/ai/server/Dockerfile -t ai .

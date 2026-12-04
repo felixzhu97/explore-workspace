@@ -3,7 +3,7 @@
 hide stereotype
 hide circle
 
-title 领域模型 — Explore AI
+title 领域模型 — AI
 hide empty members
 
 !include ../../c4-model/legend-stereotype.puml
@@ -476,13 +476,13 @@ package "Account\n账号" as pkg_account {
   }
   note bottom of Account
     SCIM（规划中）：IAM 推送用户至 /scim/v2/Users。
-    externalId = IAM 用户 id = explore-iam 身份的 subject，
+    externalId = IAM 用户 id = iam 身份的 subject，
     故首次登录复用预置账号。非活跃账号不可登录；
     DELETE 先擦除归属数据。
     --
     SCIM (planned): IAM pushes Users to /scim/v2/Users.
     externalId = IAM user id = subject of the
-    explore-iam identity, so first sign-in reuses
+    iam identity, so first sign-in reuses
     the Provisioned Account. Inactive accounts
     cannot sign in; DELETE erases owner data first.
   end note

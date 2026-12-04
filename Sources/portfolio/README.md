@@ -35,7 +35,7 @@ Chinese docs: see bilingual [docs/Glossary.md](../docs/portfolio/Glossary.md). L
 | **Risk** | Insights and risk metrics for portfolio monitoring |
 | **Payments / trading** | Payment and trade flows from the mobile client |
 | **Admin** | Client, portfolio, and transaction management console |
-| **Analytics** | Shared `@explore/portfolio-analytics` event tracking and GrowthBook A/B hooks |
+| **Analytics** | Shared `@lab/portfolio-analytics` event tracking and GrowthBook A/B hooks |
 
 ## Screenshots
 
@@ -67,7 +67,7 @@ Chinese docs: see bilingual [docs/Glossary.md](../docs/portfolio/Glossary.md). L
 |-------|--------|
 | Web | React 19 + Vite, Emotion, Radix UI |
 | Mobile | React Native + Expo |
-| Shared packages | `@explore/portfolio-analytics`, `@explore/portfolio-ui`, `@explore/portfolio-utils` |
+| Shared packages | `@lab/portfolio-analytics`, `@lab/portfolio-ui`, `@lab/portfolio-utils` |
 | Backend | Java Spring Boot API (primary entry :8801), Python FastAPI analytics (:8800) |
 | Data | TimescaleDB, Redis, Kafka |
 | Tooling | pnpm workspaces, TypeScript 5; Bazel for Java API (`server/`) |
@@ -85,8 +85,8 @@ Chinese docs: see bilingual [docs/Glossary.md](../docs/portfolio/Glossary.md). L
 ## Getting Started
 
 ```bash
-git clone https://github.com/felixzhu97/explore-workspace.git
-cd explore-workspace
+git clone https://github.com/felixzhu97/lab.git
+cd lab
 pnpm install
 pnpm dev portfolio
 ```
@@ -106,21 +106,21 @@ After the backend is up, use `http://127.0.0.1:8801` as the API entry.
 
 ## Analytics
 
-Portal, admin, and mobile use `@explore/portfolio-analytics` via `AnalyticsProvider` and `useAnalytics().track()` / `identify()`. Events post to `POST /api/v1/analytics/events` (Console transport when no API is configured in development). The admin **Behavior** page (`/behavior`) lists events; row click opens a drawer with user details (`userId`, email, name).
+Portal, admin, and mobile use `@lab/portfolio-analytics` via `AnalyticsProvider` and `useAnalytics().track()` / `identify()`. Events post to `POST /api/v1/analytics/events` (Console transport when no API is configured in development). The admin **Behavior** page (`/behavior`) lists events; row click opens a drawer with user details (`userId`, email, name).
 
 ## Project Structure
 
 ```text
-explore-portfolio/
+portfolio/
 ├── server/            # Java (Spring) API — Bazel //server:server
 ├── analytics/         # FastAPI analytics (:8800)
 ├── admin/             # React admin console
 ├── portal/            # React investor portal
 ├── mobile/            # React Native (Expo)
 ├── packages/
-│   ├── analytics/     # @explore/portfolio-analytics
-│   ├── ui/            # @explore/portfolio-ui
-│   └── utils/         # @explore/portfolio-utils
+│   ├── analytics/     # @lab/portfolio-analytics
+│   ├── ui/            # @lab/portfolio-ui
+│   └── utils/         # @lab/portfolio-utils
 ├── scripts/           # Backend start, seed, database helpers
 └── (see ../docs/portfolio/)                 # Product, data, and R&D docs (en / zh)
 ```

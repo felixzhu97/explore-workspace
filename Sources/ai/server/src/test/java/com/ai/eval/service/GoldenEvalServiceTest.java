@@ -49,16 +49,16 @@ class GoldenEvalServiceTest {
         new GoldenEvalCase(
             "chat-1",
             GoldenEvalCategory.CHAT,
-            "What is Explore AI?",
+            "What is AI?",
             List.of("A demo platform"),
             false,
-            List.of("Explore AI is a demo platform."),
+            List.of("AI is a demo platform."),
             List.of(),
             List.of());
     when(suiteRepository.loadByCategories(List.of(GoldenEvalCategory.CHAT)))
         .thenReturn(List.of(evalCase));
-    when(chatService.sendMessage(eq("What is Explore AI?"), any(TextChatOptions.class)))
-        .thenReturn("Explore AI is a demo platform.");
+    when(chatService.sendMessage(eq("What is AI?"), any(TextChatOptions.class)))
+        .thenReturn("AI is a demo platform.");
     when(officialEvaluators.evaluateChat(anyString(), anyString(), anyList()))
         .thenReturn(
             new BuiltInGateResult(true, true, true, 1.0, 1.0, List.of("relevancy: PASS"), true));

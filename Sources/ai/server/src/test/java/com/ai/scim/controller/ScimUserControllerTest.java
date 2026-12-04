@@ -15,9 +15,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import com.ai.scim.infra.ScimSecurityConfig;
 import com.ai.scim.service.ScimAccountService;
-import com.explore.errors.DomainException;
-import com.explore.provisioning.ScimJsonHttpMessageConverter;
-import com.explore.provisioning.ScimMeta;
+import com.lab.errors.DomainException;
+import com.lab.provisioning.ScimJsonHttpMessageConverter;
+import com.lab.provisioning.ScimMeta;
 import com.unboundid.scim2.common.exceptions.PreconditionFailedException;
 import com.unboundid.scim2.common.types.Meta;
 import com.unboundid.scim2.common.types.UserResource;

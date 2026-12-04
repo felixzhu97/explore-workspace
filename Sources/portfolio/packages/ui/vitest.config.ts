@@ -28,7 +28,7 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      '@explore/portfolio-utils': path.resolve(__dirname, '../utils/src'),
+      '@lab/portfolio-utils': path.resolve(__dirname, '../utils/src'),
     },
   },
 });

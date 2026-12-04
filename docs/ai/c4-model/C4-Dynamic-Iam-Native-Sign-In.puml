@@ -4,15 +4,15 @@ title 动态 — IAM 原生登录（PKCE）
 
 actor "User" as user
 participant "AI iOS\nLoginView / AuthService" as ios <<ui>>
-participant "Explore IAM\n:9100" as iam <<java>>
+participant "IAM\n:9100" as iam <<java>>
 participant "AI Backend\n:9000" as api <<java>>
 
 user -> ios: 1. Tap Sign in with IAM
 ios -> ios: 2. PKCE verifier / challenge / state
-ios -> iam: 3. ASWebAuthenticationSession\nGET /oauth2/authorize\nclient_id=explore-ai-ios
+ios -> iam: 3. ASWebAuthenticationSession\nGET /oauth2/authorize\nclient_id=ai-ios
 iam --> ios: 4. /login SPA → credentials
 user -> iam: 5. demo / demo
-iam --> ios: 6. com.explore.ai://oauth/callback?code=
+iam --> ios: 6. com.lab.ai://oauth/callback?code=
 ios -> iam: 7. POST /oauth2/token + code_verifier
 iam --> ios: 8. access_token (email/profile claims)
 ios -> api: 9. GET /api/account/me\nAuthorization: Bearer

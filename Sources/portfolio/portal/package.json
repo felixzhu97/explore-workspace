@@ -16,9 +16,9 @@
   "dependencies": {
     "@emotion/react": "^11.11.0",
     "@emotion/styled": "^11.11.0",
-    "@explore/portfolio-analytics": "workspace:*",
-    "@explore/portfolio-ui": "workspace:*",
-    "@explore/portfolio-utils": "workspace:*",
+    "@lab/portfolio-analytics": "workspace:*",
+    "@lab/portfolio-ui": "workspace:*",
+    "@lab/portfolio-utils": "workspace:*",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },

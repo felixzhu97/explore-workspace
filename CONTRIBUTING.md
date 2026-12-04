@@ -1,6 +1,6 @@
-# Welcome to the Explore Workspace community!
+# Welcome to the lab community!
 
-Contributions to Explore Workspace are welcomed and encouraged.
+Contributions to lab are welcomed and encouraged.
 
 ## Index
 
@@ -27,13 +27,13 @@ Anything else that could enhance the project!
 
 ### Discussions
 
-Use [GitHub Discussions](https://github.com/felixzhu97/explore-workspace/discussions) for early, open-ended, or conceptual conversations — for example, to check whether an idea is directionally aligned with the goals of the project before proposing it as concrete work.
+Use [GitHub Discussions](https://github.com/felixzhu97/lab/discussions) for early, open-ended, or conceptual conversations — for example, to check whether an idea is directionally aligned with the goals of the project before proposing it as concrete work.
 
 Once an idea is well-defined enough to act on, open an issue for it and link back to the discussion.
 
 ### Issues
 
-To file a bug or feature request, use [GitHub issues](https://github.com/felixzhu97/explore-workspace/issues/new).
+To file a bug or feature request, use [GitHub issues](https://github.com/felixzhu97/lab/issues/new).
 
 For unexpected behavior or usability limitations, detailed instructions on how to reproduce the issue are appreciated. This will greatly help the priority setting and speed at which maintainers can get to your issue. See [Filing effective bug reports](#filing-effective-bug-reports) for what to include.
 
@@ -175,7 +175,7 @@ Describe what currently happens, what you expected to happen instead, and includ
 
 ### How do I pick something to work on?
 
-Take a look at the `good first issue` label in the [explore-workspace](https://github.com/felixzhu97/explore-workspace/contribute) project.
+Take a look at the `good first issue` label in the [lab](https://github.com/felixzhu97/lab/contribute) project.
 Before you start working on an issue:
 * Check the comments, assignees, and any references to pull requests — make sure nobody else is actively working on it, or awaiting help or review.
 * If someone is assigned to the issue or volunteered to work on it, and there are no signs of progress or activity over at least the past month, don't hesitate to check in with them
@@ -195,7 +195,7 @@ Sometimes an issue ends up bigger, harder, or more time-consuming than expected 
 
 ## AI contribution guidelines
 
-We welcome thoughtful use of AI tools in your contributions to Explore Workspace. We ask that you adhere to these rules in order to preserve the project's integrity, clarity, and quality, and to respect maintainer bandwidth:
+We welcome thoughtful use of AI tools in your contributions to lab. We ask that you adhere to these rules in order to preserve the project's integrity, clarity, and quality, and to respect maintainer bandwidth:
 
 * You should be able to explain and justify every line of code or documentation that was generated or assisted by AI. Your submission should reflect your own understanding and intent.
 * Use AI to augment, not totally replace, your reasoning or familiarity, especially for non-trivial parts of the system.
@@ -205,4 +205,4 @@ AI tools should be used to **enhance, not replace** the human elements that make
 
 ## Code of conduct
 
-To clarify what is expected of our contributors and community members, the Explore Workspace team has adopted the code of conduct defined by the Contributor Covenant. This document is used across many open source communities and articulates our values well. For more detail, please read the [Code of Conduct](CODE_OF_CONDUCT.md).
+To clarify what is expected of our contributors and community members, the lab team has adopted the code of conduct defined by the Contributor Covenant. This document is used across many open source communities and articulates our values well. For more detail, please read the [Code of Conduct](CODE_OF_CONDUCT.md).

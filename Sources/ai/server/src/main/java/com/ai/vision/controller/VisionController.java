@@ -6,7 +6,7 @@ import com.ai.vision.controller.dto.DetectResponse;
 import com.ai.vision.controller.dto.OcrResponse;
 import com.ai.vision.controller.dto.VisionHealthResponse;
 import com.ai.vision.service.VisionAnalysisService;
-import com.explore.errors.DomainException;
+import com.lab.errors.DomainException;
 import jakarta.servlet.http.HttpServletRequest;
 import java.io.IOException;
 import lombok.RequiredArgsConstructor;

@@ -1,6 +1,6 @@
 # References
 
-Explore ML — 机器学习平台。总册 [../References.md](../References.md)。
+ML — 机器学习平台。总册 [../References.md](../References.md)。
 
 ## 目录
 

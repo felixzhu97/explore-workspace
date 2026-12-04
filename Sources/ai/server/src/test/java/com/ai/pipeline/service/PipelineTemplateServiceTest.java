@@ -15,7 +15,7 @@ import com.ai.common.domain.model.OwnerId;
 import com.ai.pipeline.domain.model.PipelineTemplate;
 import com.ai.pipeline.domain.model.PipelineTemplateId;
 import com.ai.pipeline.domain.repository.PipelineTemplateRepository;
-import com.explore.errors.DomainException;
+import com.lab.errors.DomainException;
 import java.util.List;
 import java.util.Optional;
 import org.junit.jupiter.api.DisplayName;

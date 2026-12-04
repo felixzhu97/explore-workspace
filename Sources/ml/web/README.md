@@ -1,7 +1,7 @@
 # ui
 
 The model test UI is a local Angular app for exercising the modules of the
-Explore ML app under `../server/`. Each module gets one page, and every
+ML app under `../server/`. Each module gets one page, and every
 endpoint of that module can be called from its page. Controls come from
 [NG-ZORRO](https://ng.ant.design/), layout uses inline
 [Tailwind CSS](https://tailwindcss.com/) classes, and charts use

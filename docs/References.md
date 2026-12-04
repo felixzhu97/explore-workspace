@@ -1,6 +1,6 @@
 # References
 
-Explore Workspace 横切权威源。身份协议以本页与 [iam](iam/References.md) 为准；产品增量见各分册。
+lab 横切权威源。身份协议以本页与 [iam](iam/References.md) 为准；产品增量见各分册。
 
 ## 目录
 

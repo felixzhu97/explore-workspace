@@ -60,7 +60,7 @@ class DtoEnumWireValuesTest {
         Arguments.of(AccountPlan.PRO, "pro"),
         Arguments.of(LoginProvider.GOOGLE, "google"),
         Arguments.of(LoginProvider.GITHUB, "github"),
-        Arguments.of(LoginProvider.EXPLORE_IAM, "explore-iam"),
+        Arguments.of(LoginProvider.IAM, "iam"),
         Arguments.of(ImageGenerationStatus.SUCCESS, "SUCCESS"),
         Arguments.of(AgentRuntime.SINGLE, "single"),
         Arguments.of(AgentRuntime.DEEP, "deep"));

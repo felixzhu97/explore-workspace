@@ -3,21 +3,21 @@
 !include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
 !include style-c4.puml
 LAYOUT_TOP_DOWN()
-title 系统上下文 — Explore Workspace
+title 系统上下文 — lab
 
 Person(end_user, "终端用户\nEnd User", "经 Web / 原生客户端使用各产品")
 Person(operator, "运营与管理员\nOperator", "身份、内容、商品与投组运营")
 Person(builder, "开发者与设计师\nBuilder", "接入 OIDC、扩展 API、编排低代码与模型")
 
-System_Boundary(workspace, "Explore Workspace\n探索工作区") {
-  System(iam, "Explore IAM\n身份与访问", "OIDC / 策略 / STS / 审计 / SCIM")
-  System(ai, "Explore AI\n对话与智能体", "Chat · RAG · Agent · 工具调用")
-  System(chat, "Explore Chat\n社交与即时通讯", "Feed · 私信 · 通话 · 搜索")
-  System(commerce, "Explore Commerce\n电商交易", "店面 · 购物车 · 订单 · 支付")
-  System(ml, "Explore ML\n机器学习平台", "推荐 · 视觉 · 语音 · RAG 回路")
-  System(portfolio, "Explore Portfolio\n财富与投组", "账户 · 持仓 · 行情 · 交易")
-  System(lowcode, "Explore Lowcode\n低代码创作", "画布 · 组件 · 主题 · 导出")
-  System(three, "Explore Three\n三维可视化", "地球仪 · 航线 · 主题")
+System_Boundary(workspace, "lab\n实验室") {
+  System(iam, "IAM\n身份与访问", "OIDC / 策略 / STS / 审计 / SCIM")
+  System(ai, "AI\n对话与智能体", "Chat · RAG · Agent · 工具调用")
+  System(chat, "Chat\n社交与即时通讯", "Feed · 私信 · 通话 · 搜索")
+  System(commerce, "Commerce\n电商交易", "店面 · 购物车 · 订单 · 支付")
+  System(ml, "ML\n机器学习平台", "推荐 · 视觉 · 语音 · RAG 回路")
+  System(portfolio, "Portfolio\n财富与投组", "账户 · 持仓 · 行情 · 交易")
+  System(lowcode, "Lowcode\n低代码创作", "画布 · 组件 · 主题 · 导出")
+  System(three, "Three\n三维可视化", "地球仪 · 航线 · 主题")
 }
 
 ' —— 外部身份与托管 ——

@@ -3,27 +3,27 @@
 !include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
 !include ../../../c4-model/style-c4.puml
 LAYOUT_WITH_LEGEND()
-title 容器图（目标）— 空间智能 · Explore Three
+title 容器图（目标）— 空间智能 · Three
 
 Person(user, "终端用户\nEnd User", "浏览地球仪与场景；用自然语言说明场景意图")
 Person(builder, "开发者\nBuilder", "注册场景工具；配置空间生成任务")
 
-System_Boundary(three_b, "Explore Three（目标）") {
+System_Boundary(three_b, "Three（目标）") {
     Container(three_web, "Globe App\n地球仪应用", "Angular 22 · Three.js WebGPU", "程序化地球层 · 高斯溅射层 · 场景宿主")
     Container(scene_api, "Scene Facade\n场景门面", "HTTPS · JSON", "执行场景操作；解析空间资产引用")
     ContainerDb(local_cache, "Asset Cache\n资产缓存", "浏览器缓存 · CDN", "glTF · SPZ · PLY · 纹理")
 }
 
-System_Boundary(ai_b, "Explore AI") {
+System_Boundary(ai_b, "AI") {
     Container(ai_api, "AI API", "Spring Boot · Spring AI", "会话 · MCP · 三维产物契约 · 场景工具编排")
     Container(ai_web, "AI Web", "Angular", "在对话中下发并预览空间资产")
 }
 
-System_Boundary(ml_b, "Explore ML（私网 / 本机回环）") {
+System_Boundary(ml_b, "ML（私网 / 本机回环）") {
     Container(ml_api, "ML API", "FastAPI", "根据少量图片或视频生成空间资产")
 }
 
-System_Boundary(commerce_b, "Explore Commerce（消费方）") {
+System_Boundary(commerce_b, "Commerce（消费方）") {
     Container(commerce_admin, "Admin Viewer\n管理端三维预览", "Angular · Three.js", "按同一空间资产契约加载 glTF")
 }
 

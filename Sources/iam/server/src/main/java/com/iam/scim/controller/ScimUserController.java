@@ -1,11 +1,11 @@
 package com.iam.scim.controller;
 
-import static com.explore.provisioning.ScimJsonHttpMessageConverter.SCIM_JSON_VALUE;
+import static com.lab.provisioning.ScimJsonHttpMessageConverter.SCIM_JSON_VALUE;
 import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 
-import com.explore.provisioning.ScimEndpoints;
-import com.explore.provisioning.ScimLocations;
-import com.explore.provisioning.ScimMeta;
+import com.lab.provisioning.ScimEndpoints;
+import com.lab.provisioning.ScimLocations;
+import com.lab.provisioning.ScimMeta;
 import com.iam.scim.service.ScimProvisioningService;
 import com.unboundid.scim2.common.exceptions.ScimException;
 import com.unboundid.scim2.common.messages.ListResponse;

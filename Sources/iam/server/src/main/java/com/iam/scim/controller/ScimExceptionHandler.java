@@ -1,6 +1,6 @@
 package com.iam.scim.controller;
 
-import com.explore.provisioning.ScimErrors;
+import com.lab.provisioning.ScimErrors;
 import com.unboundid.scim2.common.exceptions.ScimException;
 import com.unboundid.scim2.common.messages.ErrorResponse;
 import org.slf4j.Logger;

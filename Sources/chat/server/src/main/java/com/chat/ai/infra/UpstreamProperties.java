@@ -6,17 +6,17 @@ import org.springframework.util.StringUtils;
 @ConfigurationProperties(prefix = "chat.upstreams")
 public class UpstreamProperties {
 
-  private String exploreMl = "http://localhost:8000";
+  private String ml = "http://localhost:8000";
   private String ollama = "http://localhost:11434";
-  private String exploreAi = "http://127.0.0.1:9000";
-  private String exploreAiServiceKey = "";
+  private String ai = "http://127.0.0.1:9000";
+  private String aiServiceKey = "";
 
-  public String getExploreMl() {
-    return exploreMl;
+  public String getMl() {
+    return ml;
   }
 
-  public void setExploreMl(String exploreMl) {
-    this.exploreMl = exploreMl;
+  public void setMl(String ml) {
+    this.ml = ml;
   }
 
   public String getOllama() {
@@ -27,24 +27,24 @@ public class UpstreamProperties {
     this.ollama = ollama;
   }
 
-  public String getExploreAi() {
-    return exploreAi;
+  public String getAi() {
+    return ai;
   }
 
-  public void setExploreAi(String exploreAi) {
-    this.exploreAi = exploreAi;
+  public void setAi(String ai) {
+    this.ai = ai;
   }
 
-  public String getExploreAiServiceKey() {
-    return exploreAiServiceKey;
+  public String getAiServiceKey() {
+    return aiServiceKey;
   }
 
-  public void setExploreAiServiceKey(String exploreAiServiceKey) {
-    this.exploreAiServiceKey = exploreAiServiceKey;
+  public void setAiServiceKey(String aiServiceKey) {
+    this.aiServiceKey = aiServiceKey;
   }
 
-  /** True when Explore AI base URL and service key are both set. */
-  public boolean isExploreAiConfigured() {
-    return StringUtils.hasText(exploreAi) && StringUtils.hasText(exploreAiServiceKey);
+  /** True when AI base URL and service key are both set. */
+  public boolean isAiConfigured() {
+    return StringUtils.hasText(ai) && StringUtils.hasText(aiServiceKey);
   }
 }

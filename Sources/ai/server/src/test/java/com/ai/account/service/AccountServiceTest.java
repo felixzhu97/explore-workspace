@@ -281,12 +281,12 @@ class AccountServiceTest {
   @Test
   void shouldIncludeExploreIamWhenExploreIamConfigured() {
     oauthExploreIamProperties.setEnabled(true);
-    oauthExploreIamProperties.setClientId("explore-ai");
+    oauthExploreIamProperties.setClientId("ai");
     oauthExploreIamProperties.setClientSecret("secret");
     oauthExploreIamProperties.setIssuerUri("http://localhost:9100");
 
     assertThat(useCase.isLoginAvailable()).isTrue();
-    assertThat(useCase.loginProviders()).containsExactly(LoginProvider.EXPLORE_IAM);
+    assertThat(useCase.loginProviders()).containsExactly(LoginProvider.IAM);
   }
 
   @Test
@@ -302,9 +302,9 @@ class AccountServiceTest {
     SecurityContextHolder.getContext()
         .setAuthentication(
             new JwtAuthenticationToken(jwt, AuthorityUtils.createAuthorityList("ROLE_USER")));
-    Account linked = account("explore-iam", "iam-sub-1", "iam@example.com", null);
+    Account linked = account("iam", "iam-sub-1", "iam@example.com", null);
     when(accountRepository.findByIdentity(
-            ExternalIdentity.createIdentity("explore-iam", "iam-sub-1")))
+            ExternalIdentity.createIdentity("iam", "iam-sub-1")))
         .thenReturn(Optional.of(linked));
     when(accountRepository.save(linked)).thenReturn(linked);
 
@@ -330,7 +330,7 @@ class AccountServiceTest {
         .setAuthentication(
             new JwtAuthenticationToken(jwt, AuthorityUtils.createAuthorityList("ROLE_USER")));
     when(accountRepository.findByIdentity(
-            ExternalIdentity.createIdentity("explore-iam", "iam-new")))
+            ExternalIdentity.createIdentity("iam", "iam-new")))
         .thenReturn(Optional.empty());
     when(accountRepository.save(org.mockito.ArgumentMatchers.any(Account.class)))
         .thenAnswer(invocation -> invocation.getArgument(0));

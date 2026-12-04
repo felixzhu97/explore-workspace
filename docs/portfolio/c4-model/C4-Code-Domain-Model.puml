@@ -3,7 +3,7 @@
 hide stereotype
 hide circle
 
-title 领域模型 — Explore Portfolio
+title 领域模型 — Portfolio
 hide empty members
 
 !include ../../c4-model/legend-stereotype.puml

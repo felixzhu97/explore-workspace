@@ -1,6 +1,6 @@
 # RAG Service
 
-Package `rag` in the single Explore ML app (port 8000): `module.py` /
+Package `rag` in the single ML app (port 8000): `module.py` /
 `config.py` / `controller/` / `service/` / `domain/` / `infra/` / `tests/` /
 `training/`. Setup and run commands:
 [`server/README.md`](../README.md).

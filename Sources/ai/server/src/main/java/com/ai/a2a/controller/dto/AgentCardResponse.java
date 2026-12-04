@@ -29,7 +29,7 @@ public record AgentCardResponse(
                         skill.getId(),
                         skill.getName(),
                         skill.getDescription(),
-                        List.of("explore-ai", skill.getId())))
+                        List.of("ai", skill.getId())))
             .toList();
     List<SupportedInterface> interfaces =
         card.getSupportedInterfaces().stream()
@@ -52,7 +52,7 @@ public record AgentCardResponse(
         Map.of(
             "oauth2",
             new SecurityScheme(
-                "oauth2", "Explore IAM OIDC; message APIs require write:ai_agent scope")),
+                "oauth2", "IAM OIDC; message APIs require write:ai_agent scope")),
         List.of(Map.of("oauth2", List.of("write:ai_agent"))));
   }
 

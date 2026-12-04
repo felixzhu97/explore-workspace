@@ -18,7 +18,7 @@ import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.stereotype.Repository;
 import org.springframework.web.client.RestClient;
 
-/** Loopback TTS to explore-ml speech (local Qwen3-TTS by default). */
+/** Loopback TTS to ml speech (local Qwen3-TTS by default). */
 @Repository
 @ConditionalOnProperty(name = "app.ai.tts.provider", havingValue = "speech", matchIfMissing = true)
 public class SpeechTextToSpeechGateway implements TextToSpeechGateway {
@@ -32,7 +32,7 @@ public class SpeechTextToSpeechGateway implements TextToSpeechGateway {
   private final String baseUrl;
 
   public SpeechTextToSpeechGateway(
-      @Value("${app.ai.tts.speech-base-url:${EXPLORE_ML_API_URL:http://localhost:8000}}")
+      @Value("${app.ai.tts.speech-base-url:${ML_API_URL:http://localhost:8000}}")
           String baseUrl,
       @Value("${app.ai.tts.speech.connect-timeout:5s}") Duration connectTimeout,
       @Value("${app.ai.tts.speech.read-timeout:120s}") Duration readTimeout,

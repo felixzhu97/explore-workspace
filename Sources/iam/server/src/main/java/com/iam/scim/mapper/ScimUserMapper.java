@@ -1,7 +1,7 @@
 package com.iam.scim.mapper;
 
-import com.explore.provisioning.ScimEmails;
-import com.explore.provisioning.ScimMeta;
+import com.lab.provisioning.ScimEmails;
+import com.lab.provisioning.ScimMeta;
 import com.iam.identity.domain.model.ExternalId;
 import com.iam.identity.domain.model.User;
 import com.iam.identity.service.UserProfile;

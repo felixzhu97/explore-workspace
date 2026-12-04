@@ -21,8 +21,8 @@ public class ChatKafkaProperties {
   private String topicFeedFanout = "feed.fanout";
   private String topicCommentCreated = "comment.created";
   private String topicAnalyticsEvents = "analytics.events";
-  private String clientId = "explore-chat-server";
-  private String consumerGroup = "explore-chat";
+  private String clientId = "chat-server";
+  private String consumerGroup = "chat";
 
   /**
    * Returns whether Kafka publishing is enabled.

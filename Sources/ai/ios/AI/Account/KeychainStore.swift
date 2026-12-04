@@ -2,7 +2,7 @@ import Foundation
 import Security
 
 enum KeychainStore {
-  private static let service = "com.explore.ai"
+  private static let service = "com.lab.ai"
   private static let accessTokenKey = "access_token"
 
   static var accessToken: String? {

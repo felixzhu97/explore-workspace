@@ -138,7 +138,7 @@ public class AccountService {
       providers.add(LoginProvider.GITHUB);
     }
     if (oauthExploreIamProperties.isReady()) {
-      providers.add(LoginProvider.EXPLORE_IAM);
+      providers.add(LoginProvider.IAM);
     }
     return List.copyOf(providers);
   }

@@ -1,4 +1,4 @@
-# 用户故事地图 | User Story Map — Explore ML
+# 用户故事地图 | User Story Map — ML
 > Jeff Patton 用户故事地图；正文与验收标准合并于本文（单一文档）。  
 > Jeff Patton user-story map; epics and GWT acceptance criteria live in this single document.  
 > 格式 / Format：Background → `As a` / `I want` / `So that` → Scenario GIVEN-WHEN-THEN（双语 / bilingual）。
@@ -58,7 +58,7 @@ journey
 
 ### 背景 | Background
 
-推荐、视觉、RAG、语音、图像、视频等能力耦在一起时，一改全动、交付风险高。兄弟产品只需稳定契约，不必触碰模型内部。期望各能力边界清晰、对外只暴露稳定接口，运算留在 Explore ML 内。 / When recommendation, vision, RAG, speech, image, and video are tangled, one change ripples everywhere and raises delivery risk. Sibling products need stable contracts, not model internals. Each capability should have clear boundaries and stable APIs while compute stays inside Explore ML.
+推荐、视觉、RAG、语音、图像、视频等能力耦在一起时，一改全动、交付风险高。兄弟产品只需稳定契约，不必触碰模型内部。期望各能力边界清晰、对外只暴露稳定接口，运算留在 ML 内。 / When recommendation, vision, RAG, speech, image, and video are tangled, one change ripples everywhere and raises delivery risk. Sibling products need stable contracts, not model internals. Each capability should have clear boundaries and stable APIs while compute stays inside ML.
 
 ### US-01 按能力分模块的清晰结构 / Clear per-capability module structure
 
@@ -69,7 +69,7 @@ journey
 #### 验收标准 | Acceptance Criteria
 
 1. **Scenario** 各模块遵循统一分层约定 / Each module follows the same layering contract  
-   **GIVEN** Explore ML 服务代码库已就绪 / the Explore ML service codebase is available  
+   **GIVEN** ML 服务代码库已就绪 / the ML service codebase is available  
    **WHEN** 我审查任一业务能力模块的目录结构 / I review any business capability module's layout  
    **THEN** 接口、编排、领域与基础设施职责分离清晰 / API, orchestration, domain, and infrastructure responsibilities are clearly separated  
    **AND** 领域模型不依赖外层实现细节 / domain models do not depend on outer-layer implementation details  

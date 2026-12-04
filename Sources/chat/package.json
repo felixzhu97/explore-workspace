@@ -1,5 +1,5 @@
 {
-  "name": "explore-chat",
+  "name": "chat",
   "private": true,
   "workspaces": [
     "packages/*",
@@ -10,7 +10,7 @@
   "author": "felix zhu <z1434866867@gmail.com>",
   "license": "Apache-2.0",
   "keywords": [
-    "explore-chat",
+    "chat",
     "instagram",
     "chat"
   ],

@@ -1,6 +1,6 @@
 # Guideline
 
-`explore-iam` 为 Explore 产品与任意依赖方提供身份与访问：标准协议发令牌，按岗位最小授权，结果可审计。用 Spring Boot、Spring Security、Spring Authorization Server 实现控制面——禁止各应用自建登录栈。
+`iam` 为 Explore 产品与任意依赖方提供身份与访问：标准协议发令牌，按岗位最小授权，结果可审计。用 Spring Boot、Spring Security、Spring Authorization Server 实现控制面——禁止各应用自建登录栈。
 
 ## Introduction
 
@@ -285,7 +285,7 @@ flowchart LR
 **Let the enterprise IdP own the joiner–mover–leaver lifecycle and propagate it
 over SCIM 2.0.** IAM is the hub: Okta / Entra ID call `/scim/v2` with a
 `client_credentials` token scoped `write:iam_scim`; IAM pushes users to
-downstream products such as Explore AI with its own `write:ai_scim` client.
+downstream products such as AI with its own `write:ai_scim` client.
 Keep pushes idempotent (`externalId` = IAM user id, version check), send ids
 only in events, deactivate on unassignment, and propagate deletes so the
 target can erase data. Deleted or disabled users must not receive new tokens.

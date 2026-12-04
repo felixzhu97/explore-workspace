@@ -3,8 +3,8 @@ import { createRoot } from "react-dom/client";
 import {
   createConsoleTransport,
   createHttpTransport,
-} from "@explore/portfolio-analytics";
-import { AnalyticsProvider, GrowthBookProvider } from "@explore/portfolio-analytics/react";
+} from "@lab/portfolio-analytics";
+import { AnalyticsProvider, GrowthBookProvider } from "@lab/portfolio-analytics/react";
 import App from "./App";
 import "./index.css";
 

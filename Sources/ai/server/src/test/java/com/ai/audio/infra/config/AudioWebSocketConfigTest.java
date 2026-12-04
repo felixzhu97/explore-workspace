@@ -39,7 +39,7 @@ class AudioWebSocketConfigTest {
   void shouldAllowConfiguredProductionOriginsWhenRegisteringAudioTranscriptionSocket() {
     corsProperties.setAllowedOriginPatterns(
         List.of(
-            " https://explore-ai-git-*-felixzhu97s-projects.vercel.app ",
+            " https://ai-git-*-felixzhu97s-projects.vercel.app ",
             "https://www.felixzhu.chat",
             "https://felixzhu.chat"));
     when(registry.addHandler(transcriptionHandler, "/ws/audio/transcribe"))
@@ -49,7 +49,7 @@ class AudioWebSocketConfigTest {
 
     verify(registration)
         .setAllowedOriginPatterns(
-            "https://explore-ai-git-*-felixzhu97s-projects.vercel.app",
+            "https://ai-git-*-felixzhu97s-projects.vercel.app",
             "https://www.felixzhu.chat",
             "https://felixzhu.chat");
   }

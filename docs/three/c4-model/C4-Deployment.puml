@@ -3,7 +3,7 @@
 !include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Deployment.puml
 !include ../../c4-model/style-c4.puml
 LAYOUT_WITH_LEGEND()
-title 部署图 — Explore Three
+title 部署图 — Three
 
 Deployment_Node(local, "Developer Machine", "macOS / Linux") {
     Deployment_Node(ng_node, "Angular CLI", "pnpm start") {
@@ -12,7 +12,7 @@ Deployment_Node(local, "Developer Machine", "macOS / Linux") {
 }
 
 Deployment_Node(vercel_cloud, "Vercel", "CDN") {
-    Container(prod_spa, "Globe App (prod)", "Static dist/explore-three/browser", "SPA rewrite")
+    Container(prod_spa, "Globe App (prod)", "Static dist/three/browser", "SPA rewrite")
 }
 
 Rel(dev_spa, prod_spa, "pnpm build → deploy", "CI / Vercel")

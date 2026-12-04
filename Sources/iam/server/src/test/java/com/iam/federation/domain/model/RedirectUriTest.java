@@ -21,10 +21,10 @@ class RedirectUriTest {
   @Test
   @DisplayName("should accept reverse-DNS custom schemes for native apps")
   void shouldAcceptReverseDnsCustomSchemesForNativeApps() {
-    assertThat(new RedirectUri("com.explore.ai://oauth/callback").value())
-        .isEqualTo("com.explore.ai://oauth/callback");
-    assertThat(new RedirectUri("com.explore.chat://oauth/callback").value())
-        .isEqualTo("com.explore.chat://oauth/callback");
+    assertThat(new RedirectUri("com.lab.ai://oauth/callback").value())
+        .isEqualTo("com.lab.ai://oauth/callback");
+    assertThat(new RedirectUri("com.lab.chat://oauth/callback").value())
+        .isEqualTo("com.lab.chat://oauth/callback");
   }
 
   @Test

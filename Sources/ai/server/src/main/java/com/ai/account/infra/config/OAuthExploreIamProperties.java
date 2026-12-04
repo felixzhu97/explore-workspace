@@ -4,20 +4,20 @@ import lombok.Getter;
 import lombok.Setter;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
-/** Configuration properties for Explore IAM OIDC login. */
-@ConfigurationProperties(prefix = "app.oauth.explore-iam")
+/** Configuration properties for IAM OIDC login. */
+@ConfigurationProperties(prefix = "app.oauth.iam")
 @Getter
 @Setter
 public class OAuthExploreIamProperties {
 
-  /** When true and credentials + issuer are set, Explore IAM OIDC login is offered. */
+  /** When true and credentials + issuer are set, IAM OIDC login is offered. */
   private boolean enabled = false;
 
   private String clientId = "";
 
   private String clientSecret = "";
 
-  /** Issuer URL of Explore IAM for OIDC login (e.g. http://localhost:9100). */
+  /** Issuer URL of IAM for OIDC login (e.g. http://localhost:9100). */
   private String issuerUri = "";
 
   /**
@@ -26,7 +26,7 @@ public class OAuthExploreIamProperties {
    */
   private String redirectUri = "";
 
-  /** Tells whether Explore IAM login is enabled and fully configured. */
+  /** Tells whether IAM login is enabled and fully configured. */
   public boolean isReady() {
     return enabled
         && clientId != null

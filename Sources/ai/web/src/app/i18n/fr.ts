@@ -67,7 +67,7 @@ export const fr: Translations = {
     loginDialogDescription: 'Connectez-vous pour conserver votre compte. Le mode invité reste disponible.',
     continueWithGoogle: 'Continuer avec Google',
     continueWithGithub: 'Continuer avec GitHub',
-    continueWithExploreIam: 'Continuer avec Explore IAM',
+    continueWithExploreIam: 'Continuer avec IAM',
     logoutDialogTitle: 'Voulez-vous vraiment vous déconnecter ?',
     logoutConfirm: 'Se déconnecter',
     logoutCancel: 'Annuler',

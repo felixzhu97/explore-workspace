@@ -1,6 +1,6 @@
 # C4 模型
 
-Explore ML 的架构视图。源文件为 `.puml`；有 PlantUML 时再生成 PNG。术语见 [Glossary](../../Glossary.md)；产品状态见 [User Story Map](../../User-Story-Map.md)。
+ML 的架构视图。源文件为 `.puml`；有 PlantUML 时再生成 PNG。术语见 [Glossary](../../Glossary.md)；产品状态见 [User Story Map](../../User-Story-Map.md)。
 
 
 ---

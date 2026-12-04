@@ -58,53 +58,53 @@ class PermissionBootstrapConfig implements ApplicationRunner {
             "ai",
             "ai:Invoke",
             "arn:ai:::chat/*",
-            "Explore AI chat text and privacy"),
+            "AI chat text and privacy"),
         new Seed(
-            "write:ai_audio", "ai", "ai:Invoke", "arn:ai:::audio/*", "Explore AI ASR and TTS"),
-        new Seed("write:ai_rag", "ai", "ai:Invoke", "arn:ai:::rag/*", "Explore AI RAG"),
+            "write:ai_audio", "ai", "ai:Invoke", "arn:ai:::audio/*", "AI ASR and TTS"),
+        new Seed("write:ai_rag", "ai", "ai:Invoke", "arn:ai:::rag/*", "AI RAG"),
         new Seed(
             "write:ai_media",
             "ai",
             "ai:Invoke",
             "arn:ai:::media/*",
-            "Explore AI image and vision"),
+            "AI image and vision"),
         new Seed(
             "write:ai_agent",
             "ai",
             "ai:Invoke",
             "arn:ai:::agent/*",
-            "Explore AI Gallery agents, A2A tasks, pipelines, workflows, automations, skills"),
+            "AI Gallery agents, A2A tasks, pipelines, workflows, automations, skills"),
         new Seed(
             "write:ai_tools",
             "ai",
             "ai:Invoke",
             "arn:ai:::tools/*",
-            "Explore AI mcp tools and eval"),
+            "AI mcp tools and eval"),
         new Seed(
             "write:ai_scim",
             "ai",
             "ai:Provision",
             "arn:ai:::scim/*",
-            "Explore AI SCIM user provisioning"),
+            "AI SCIM user provisioning"),
         new Seed(
             "write:iam_scim",
             "iam",
             "iam:Provision",
             "arn:iam:::scim/*",
-            "Explore IAM SCIM user and group provisioning"),
+            "IAM SCIM user and group provisioning"),
         new Seed(
             "write:chat_messaging",
             "chat",
             "chat:Invoke",
             "arn:chat:::messaging/*",
-            "Explore Chat messaging calls media notifications"),
+            "Chat messaging calls media notifications"),
         new Seed(
             "write:chat_social",
             "chat",
             "chat:Invoke",
             "arn:chat:::social/*",
-            "Explore Chat social feed follow groups"),
-        new Seed("admin:chat", "chat", "chat:Admin", "arn:chat:::admin/*", "Explore Chat admin"));
+            "Chat social feed follow groups"),
+        new Seed("admin:chat", "chat", "chat:Admin", "arn:chat:::admin/*", "Chat admin"));
   }
 
   private record Seed(

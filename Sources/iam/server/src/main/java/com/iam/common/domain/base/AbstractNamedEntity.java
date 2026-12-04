@@ -1,7 +1,7 @@
 package com.iam.common.domain.base;
 
-import com.explore.kernel.AbstractEmbeddable;
-import com.explore.kernel.AbstractEntity;
+import com.lab.kernel.AbstractEmbeddable;
+import com.lab.kernel.AbstractEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.MappedSuperclass;
 import jakarta.validation.constraints.NotBlank;

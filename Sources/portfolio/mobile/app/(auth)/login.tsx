@@ -11,8 +11,8 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
 import styled from "@emotion/native";
-import { LOGIN } from "@explore/portfolio-analytics";
-import { useAnalytics } from "@explore/portfolio-analytics/react";
+import { LOGIN } from "@lab/portfolio-analytics";
+import { useAnalytics } from "@lab/portfolio-analytics/react";
 import { useTheme } from "@/src/theme";
 import { useTranslation } from "@/src/lib/i18n";
 import { withTheme } from "@/src/theme/primitives";

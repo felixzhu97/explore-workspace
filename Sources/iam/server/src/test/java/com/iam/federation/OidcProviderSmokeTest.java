@@ -36,14 +36,14 @@ class OidcProviderSmokeTest {
 
   @Test
   @DisplayName("should register explore ai client when properties are loaded")
-  void shouldRegisterExploreAiClientWhenPropertiesAreLoaded() {
-    RegisteredClient client = registeredClientRepository.findByClientId("explore-ai");
+  void shouldRegisterAiUpstreamClientWhenPropertiesAreLoaded() {
+    RegisteredClient client = registeredClientRepository.findByClientId("ai");
 
     assertThat(client).isNotNull();
     assertThat(client.getRedirectUris())
         .contains(
-            "http://localhost:4200/login/oauth2/code/explore-iam",
-            "http://localhost:9000/login/oauth2/code/explore-iam");
+            "http://localhost:4200/login/oauth2/code/iam",
+            "http://localhost:9000/login/oauth2/code/iam");
     assertThat(client.getScopes()).contains("openid", "profile", "email");
   }
 }

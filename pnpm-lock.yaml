@@ -46,7 +46,7 @@ importers:
       '@eslint/js':
         specifier: 'catalog:'
         version: 10.0.1(eslint@10.15.0(jiti@2.7.0)(supports-color@8.1.1))
-      '@explore/plugin':
+      '@lab/plugin':
         specifier: workspace:*
         version: link:scripts/plugin
       '@nx/eslint':
@@ -2188,10 +2188,10 @@ importers:
       '@emotion/styled':
         specifier: ^11.11.0
         version: 11.14.1(@emotion/react@11.14.0(@types/react@19.2.18)(react@19.2.0))(@types/react@19.2.18)(react@19.2.0)
-      '@explore/portfolio-analytics':
+      '@lab/portfolio-analytics':
         specifier: workspace:*
         version: link:../packages/analytics
-      '@explore/portfolio-utils':
+      '@lab/portfolio-utils':
         specifier: workspace:*
         version: link:../packages/utils
       ag-grid-community:
@@ -2270,18 +2270,18 @@ importers:
       '@emotion/react':
         specifier: ^11.11.0
         version: 11.14.0(@types/react@19.2.18)(react@19.2.0)
-      '@explore/portfolio-analytics':
-        specifier: workspace:*
-        version: link:../packages/analytics
-      '@explore/portfolio-utils':
-        specifier: workspace:*
-        version: link:../packages/utils
       '@expo/metro-runtime':
         specifier: ^55.0.6
         version: 55.0.6(@expo/dom-webview@55.0.6)(expo@55.0.0-preview.12)(react-dom@19.2.0(react@19.2.0))(react-native@0.83.1(@babel/core@7.29.13)(@react-native-community/cli@18.0.1(typescript@5.9.3))(@types/react@19.2.18)(react@19.2.0))(react@19.2.0)
       '@expo/vector-icons':
         specifier: ^15.0.3
         version: 15.1.1(expo-font@14.0.12)(react-native@0.83.1(@babel/core@7.29.13)(@react-native-community/cli@18.0.1(typescript@5.9.3))(@types/react@19.2.18)(react@19.2.0))(react@19.2.0)
+      '@lab/portfolio-analytics':
+        specifier: workspace:*
+        version: link:../packages/analytics
+      '@lab/portfolio-utils':
+        specifier: workspace:*
+        version: link:../packages/utils
       '@react-native-async-storage/async-storage':
         specifier: ^2.2.0
         version: 2.2.0(react-native@0.83.1(@babel/core@7.29.13)(@react-native-community/cli@18.0.1(typescript@5.9.3))(@types/react@19.2.18)(react@19.2.0))
@@ -2467,7 +2467,7 @@ importers:
 
   Sources/portfolio/packages/ui:
     dependencies:
-      '@explore/portfolio-utils':
+      '@lab/portfolio-utils':
         specifier: workspace:*
         version: link:../utils
       '@radix-ui/react-avatar':
@@ -2574,13 +2574,13 @@ importers:
       '@emotion/styled':
         specifier: ^11.11.0
         version: 11.14.1(@emotion/react@11.14.0(@types/react@19.2.18)(react@19.2.0))(@types/react@19.2.18)(react@19.2.0)
-      '@explore/portfolio-analytics':
+      '@lab/portfolio-analytics':
         specifier: workspace:*
         version: link:../packages/analytics
-      '@explore/portfolio-ui':
+      '@lab/portfolio-ui':
         specifier: workspace:*
         version: link:../packages/ui
-      '@explore/portfolio-utils':
+      '@lab/portfolio-utils':
         specifier: workspace:*
         version: link:../packages/utils
       react:
@@ -22279,7 +22279,7 @@ snapshots:
   '@angular/compiler-cli@21.2.26(@angular/compiler@21.2.26)(typescript@5.9.3)':
     dependencies:
       '@angular/compiler': 21.2.26
-      '@babel/core': 7.29.7(supports-color@8.1.1)
+      '@babel/core': 7.29.7
       '@jridgewell/sourcemap-codec': 1.6.0
       chokidar: 5.0.0
       convert-source-map: 1.9.0
@@ -22849,12 +22849,32 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@babel/core@7.29.7(supports-color@8.1.1)':
+  '@babel/core@7.29.7':
     dependencies:
       '@babel/code-frame': 7.29.7
       '@babel/generator': 7.29.14
       '@babel/helper-compilation-targets': 7.29.13
       '@babel/helper-module-transforms': 7.29.14(@babel/core@7.29.7)
+      '@babel/helpers': 7.29.14
+      '@babel/parser': 7.29.14
+      '@babel/template': 7.29.7
+      '@babel/traverse': 7.29.14
+      '@babel/types': 7.29.14
+      '@jridgewell/remapping': 2.3.5
+      convert-source-map: 2.0.0
+      debug: 4.4.3(supports-color@8.1.1)
+      gensync: 1.0.0-beta.2
+      json5: 2.2.3
+      semver: 6.3.2
+    transitivePeerDependencies:
+      - supports-color
+
+  '@babel/core@7.29.7(supports-color@8.1.1)':
+    dependencies:
+      '@babel/code-frame': 7.29.7
+      '@babel/generator': 7.29.14
+      '@babel/helper-compilation-targets': 7.29.13
+      '@babel/helper-module-transforms': 7.29.14(@babel/core@7.29.7(supports-color@8.1.1))
       '@babel/helpers': 7.29.14
       '@babel/parser': 7.29.14
       '@babel/template': 7.29.7
@@ -23015,9 +23035,18 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@babel/helper-module-transforms@7.29.14(@babel/core@7.29.7)':
+  '@babel/helper-module-transforms@7.29.14(@babel/core@7.29.7(supports-color@8.1.1))':
     dependencies:
       '@babel/core': 7.29.7(supports-color@8.1.1)
+      '@babel/helper-module-imports': 7.29.7
+      '@babel/helper-validator-identifier': 7.29.7
+      '@babel/traverse': 7.29.14
+    transitivePeerDependencies:
+      - supports-color
+
+  '@babel/helper-module-transforms@7.29.14(@babel/core@7.29.7)':
+    dependencies:
+      '@babel/core': 7.29.7
       '@babel/helper-module-imports': 7.29.7
       '@babel/helper-validator-identifier': 7.29.7
       '@babel/traverse': 7.29.14

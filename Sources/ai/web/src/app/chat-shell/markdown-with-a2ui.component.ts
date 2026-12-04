@@ -15,7 +15,7 @@ import {
   splitMarkdownAndMermaid,
   type MermaidSegment,
 } from './mermaid-fence';
-import { EXPLORE_CHAT_CATALOG_ID } from './a2ui-catalog.constants';
+import { CHAT_CATALOG_ID } from './a2ui-catalog.constants';
 import { I18nService } from '../i18n';
 
 export type DisplaySegment =
@@ -118,7 +118,7 @@ export class MarkdownWithA2uiComponent {
                 ...message,
                 createSurface: {
                   ...message.createSurface,
-                  catalogId: EXPLORE_CHAT_CATALOG_ID,
+                  catalogId: CHAT_CATALOG_ID,
                 },
               };
             }

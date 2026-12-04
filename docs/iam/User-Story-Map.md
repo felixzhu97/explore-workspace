@@ -1,4 +1,4 @@
-# 用户故事地图 | User Story Map — Explore IAM
+# 用户故事地图 | User Story Map — IAM
 > Jeff Patton 用户故事地图；正文与验收标准合并于本文（单一文档）。  
 > Jeff Patton user-story map; epics and GWT acceptance criteria live in this single document.  
 > 格式 / Format：Background → `As a` / `I want` / `So that` → Scenario GIVEN-WHEN-THEN（双语 / bilingual）。
@@ -7,7 +7,7 @@
 
 | 角色 / Role | 说明 / Description |
 |------|------|
-| 终端用户 / End User | 经 SSO 登录业务应用（Explore AI 等） / Signs into business apps via SSO (Explore AI, etc.) |
+| 终端用户 / End User | 经 SSO 登录业务应用（AI 等） / Signs into business apps via SSO (AI, etc.) |
 | IAM 管理员 / IAM Admin | 在 Console 管理用户、组、角色、策略与客户端 |
 | 应用开发者 / Application Developer | 注册 Relying Party、集成 OIDC 与鉴权 / Registers relying parties and integrates OIDC/authz |
 | 合规审计员 / Compliance Auditor | 查询管理事件与鉴权决策日志 / Queries admin events and authz decision logs |
@@ -53,7 +53,7 @@ journey
         IdP 开通用户与组: 5: 企业IdP
         停用或删除即时生效: 5: 合规审计员
     section 出站
-        推送分配组用户到 Explore AI: 4: IAM管理员
+        推送分配组用户到 AI: 4: IAM管理员
 ```
 
 ### 控制台与审计
@@ -94,7 +94,7 @@ journey
 | SCIM 开通 | 活文档与架构 |
 |-----------|--------------|
 | [US-18](#us-18-外部-idp-通过-scim-开通用户与组) IdP 开通用户与组 | [US-14](#us-14-领域模型图与代码一致) 领域图与代码一致 |
-| [US-19](#us-19-iam-推送用户到-explore-ai) 推送到 Explore AI | [US-15](#us-15-c4-图视觉风格跨仓一致) C4 视觉风格跨仓一致 |
+| [US-19](#us-19-iam-推送用户到-ai) 推送到 AI | [US-15](#us-15-c4-图视觉风格跨仓一致) C4 视觉风格跨仓一致 |
 | [US-20](#us-20-删除与停用即时生效) 删除与停用即时生效 | [US-21](#us-21-模块间以领域事件解耦) 领域事件解耦 |
 
 ### 规划中
@@ -382,13 +382,13 @@ journey
 
 ### 背景 | Background
 
-用户需要在多个 Explore 产品间使用同一身份。IAM 作为 OIDC 提供方支撑业务单点登录，并可接入外部身份源。 / Users need one identity across Explore products. IAM is the OIDC provider for SSO with optional external IdPs.
+用户需要在多个 Explore 产品间使用同一身份。IAM 作为 OIDC 提供方支撑业务单点登录，并可接入外部身份源。 / Users need one identity across Lab products. IAM is the OIDC provider for SSO with optional external IdPs.
 
 ### US-08 通过 OIDC 登录业务应用 / Sign In to Business Apps via OIDC
 
 **As a** 终端用户 / End User  
 **I want** 从业务应用跳转至 IAM 完成登录后回到应用 / Redirect to IAM to sign in and return to my app  
-**So that** 我可以用一套账号顺畅使用多个 Explore 产品 / I use one account across Explore products
+**So that** 我可以用一套账号顺畅使用多个 Explore 产品 / I use one account across Lab products
 
 #### 验收标准 | Acceptance Criteria
 
@@ -504,7 +504,7 @@ journey
 
 **As a** 应用开发者 / Application Developer  
 **I want** 注册应用的客户端标识、回调地址与授权范围 / Register client ID, redirect URIs, and authorization scopes  
-**So that** 我的应用可作为受信依赖方安全接入 Explore IAM / My app connects securely to Explore IAM as a relying party
+**So that** 我的应用可作为受信依赖方安全接入 IAM / My app connects securely to IAM as a relying party
 
 #### 验收标准 | Acceptance Criteria
 
@@ -543,7 +543,7 @@ journey
 2. **Scenario** 未登录重定向至登录 / Redirect when signed out  
    **GIVEN** 管理员尚未登录 / Administrator is not signed in  
    **WHEN** 访问受保护的控制台页面 / They open a protected console route  
-   **THEN** 重定向至 Explore IAM 登录 / Redirected to Explore IAM sign-in  
+   **THEN** 重定向至 IAM 登录 / Redirected to IAM sign-in  
    **AND** 登录成功后返回原目标（如支持） / Returned to intended page after sign-in when supported  
 
 #### 状态 | Status
@@ -749,18 +749,18 @@ journey
 
 ---
 
-### US-19 将授权用户自动开通到 Explore AI / Auto-Provision Users to Explore AI
+### US-19 将授权用户自动开通到 AI / Auto-Provision Users to AI
 
 **As a** IAM 管理员 / IAM Administrator  
-**I want** IAM 将分配组内用户的变更自动推送到 Explore AI / IAM pushes eligible user changes to Explore AI automatically  
-**So that** 员工首次打开 Explore AI 前账号已就绪，离组或停用后及时失效 / Accounts are ready before first use and deactivated promptly on exit
+**I want** IAM 将分配组内用户的变更自动推送到 AI / IAM pushes eligible user changes to AI automatically  
+**So that** 员工首次打开 AI 前账号已就绪，离组或停用后及时失效 / Accounts are ready before first use and deactivated promptly on exit
 
 #### 验收标准 | Acceptance Criteria
 
 1. **Scenario** 新用户与资料变更触发推送 / Push on create or profile change  
-   **GIVEN** Explore AI 开通目标已启用且用户属于分配组 / Explore AI target enabled and user in assigned group  
+   **GIVEN** AI 开通目标已启用且用户属于分配组 / AI target enabled and user in assigned group  
    **WHEN** IAM 用户被创建或资料更新 / IAM user is created or updated  
-   **THEN** 事务提交后异步调用 Explore AI SCIM 接口 / After commit, async SCIM call to Explore AI  
+   **THEN** 事务提交后异步调用 AI SCIM 接口 / After commit, async SCIM call to AI  
    **AND** 记录外部标识与已同步版本以便追踪 / External ID and synced version are tracked  
 
 2. **Scenario** 重复事件不重复开通 / Idempotent on duplicate events  
@@ -769,12 +769,12 @@ journey
    **THEN** 不再发起多余的 SCIM 调用 / No redundant SCIM call is made  
 
 3. **Scenario** 离组或停用下游失效 / Deprovision on exit  
-   **GIVEN** 用户已在 Explore AI 开通 / User provisioned in Explore AI  
+   **GIVEN** 用户已在 AI 开通 / User provisioned in AI  
    **WHEN** 用户离组或在 IAM 停用 / User leaves group or is deactivated in IAM  
-   **THEN** Explore AI 账号被停用且无法登录 / Explore AI account deactivated  
+   **THEN** AI 账号被停用且无法登录 / AI account deactivated  
 
 4. **Scenario** 目标暂不可用时重试 / Retry when target unavailable  
-   **GIVEN** Explore AI 暂时返回服务错误 / Explore AI returns 5xx  
+   **GIVEN** AI 暂时返回服务错误 / AI returns 5xx  
    **WHEN** 重试次数耗尽 / Retries are exhausted  
    **THEN** 事件保持未完成状态供后续补发 / Event stays pending for scheduled redelivery  
 
@@ -802,8 +802,8 @@ journey
    **WHEN** 攻击者使用旧会话或刷新令牌 / Old session or refresh token is used  
    **THEN** 按当前用户标识解析并拒绝请求 / Request resolved to current user ID and denied  
 
-3. **Scenario** 删除传播至 Explore AI / Delete propagates downstream  
-   **GIVEN** 用户在 Explore AI 有已开通账号 / User has provisioned Explore AI account  
+3. **Scenario** 删除传播至 AI / Delete propagates downstream  
+   **GIVEN** 用户在 AI 有已开通账号 / User has provisioned AI account  
    **WHEN** 用户在 IAM 被删除 / User deleted in IAM  
    **THEN** IAM 调用下游 SCIM 删除并擦除账号数据 / IAM SCIM DELETE removes downstream account data  
 

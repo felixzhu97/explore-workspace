@@ -23,7 +23,7 @@ Deployment_Node(cloud, "容器平台（计划）", "Render / Railway / 自建 Do
   ContainerDb(redis_prod, "Redis", "托管 Redis", "会话与缓存")
 }
 
-System_Ext(explore_ai_prod, "Explore AI", "已部署 Render", "可选 BFF：EXPLORE_AI_BASE_URL + SERVICE_KEY")
+System_Ext(explore_ai_prod, "AI", "已部署 Render", "可选 BFF：AI_BASE_URL + SERVICE_KEY")
 
 Rel(web_prod, api_prod, "HTTPS / WSS")
 Rel(api_prod, pg_prod, "DATABASE_URL")

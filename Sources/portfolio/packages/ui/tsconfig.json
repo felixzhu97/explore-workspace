@@ -13,7 +13,7 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "paths": {
-      "@explore/portfolio-utils": ["../utils/src"]
+      "@lab/portfolio-utils": ["../utils/src"]
     }
   },
   "include": ["src/**/*"],

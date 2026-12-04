@@ -1,7 +1,7 @@
 package com.ai.common.controller.filter;
 
 import com.ai.common.controller.BearerAuthorization;
-import com.explore.errors.Problems;
+import com.lab.errors.Problems;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;

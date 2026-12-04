@@ -1,11 +1,11 @@
 @startuml C4-Code-Domain-Model-Integration
 !include ../../c4-model/style.puml
 
-title 系统对接 — Explore Three
+title 系统对接 — Three
 
 !include ../../c4-model/legend-stereotype-integration.puml
 
-package "探索 Three\nExplore Three" {
+package "探索 Three\nThree" {
   package "Core Domain\n核心领域" {
     class SpherePoint as "SpherePoint\n球面点" <<Entity>> {
       + 标识 (id)

@@ -17,7 +17,7 @@ PlantUML 绘制的 C4 架构模型，描述 AI Chat & Agent Platform 完整架�
 
 | 文件 | 层级 | 说明 |
 | --- | --- | --- |
-| `C1-Context.puml` | C1 | 系统上下文（含 Explore IAM OIDC + SCIM、AI iOS、LaunchDarkly、Datadog） |
+| `C1-Context.puml` | C1 | 系统上下文（含 IAM OIDC + SCIM、AI iOS、LaunchDarkly、Datadog） |
 | `C2-Container.puml` | C2 | 容器图（13 限界上下文 + SCIM Provisioning + AI iOS + IAM） |
 | `C3-Component.puml` | C3 | **单图**：Web + iOS + Backend；Boot 资源服务器、`ScimSecurityConfig` |
 | `C4-Code-Domain-Model.puml` | **Code** | 领域模型（Entity 行为 + VO / Repository；按业务域分 package：Domain Kernel、Common、Chat、RAG…） |
@@ -26,7 +26,7 @@ PlantUML 绘制的 C4 架构模型，描述 AI Chat & Agent Platform 完整架�
 | `C4-Dynamic-Rag-Ask.puml` | Dynamic | RAG SSE 问答 |
 | `C4-Dynamic-Chat-Tools.puml` | Dynamic | Chat 工具 SSE + A2UI 图表 |
 | `C4-Dynamic-Iam-Native-Sign-In.puml` | Dynamic | AI iOS PKCE → IAM → Bearer `/api/account/me` → Home |
-| `C4-Dynamic-Scim-Provisioning.puml` | Dynamic | Explore IAM → `/scim/v2/Users`（`write:ai_scim`）→ Account 生命周期 + 删除擦除 |
+| `C4-Dynamic-Scim-Provisioning.puml` | Dynamic | IAM → `/scim/v2/Users`（`write:ai_scim`）→ Account 生命周期 + 删除擦除 |
 | `C4-Dynamic-A2A-Message.puml` | Dynamic | A2A Client → Agent Card → `message:send` / `stream` → AgentService → Worker |
 
 > **Code vs Deployment**：C4 官方第 4 层是 **Code**（类与关系）。本仓 `C4-Deployment.puml` 是部署视图；领域类型总览见 `C4-Code-Domain-Model.puml`。图中 stereotype 表示约定，**没有**共享 Java `Entity`/`AggregateRoot` 基类。
@@ -83,7 +83,7 @@ PlantUML 绘制的 C4 架构模型，描述 AI Chat & Agent Platform 完整架�
 | [C4-Dynamic-Rag-Ask.puml](C4-Dynamic-Rag-Ask.puml) | RAG 提问 → 检索 → SSE 流式回答 |
 | [C4-Dynamic-Chat-Tools.puml](C4-Dynamic-Chat-Tools.puml) | Chat 工具调用 → SSE → A2UI 图表 |
 | [C4-Dynamic-Iam-Native-Sign-In.puml](C4-Dynamic-Iam-Native-Sign-In.puml) | AI iOS IAM PKCE 登录 → Bearer me → Home |
-| [C4-Dynamic-Scim-Provisioning.puml](C4-Dynamic-Scim-Provisioning.puml) | Explore IAM SCIM 推送 → `write:ai_scim` → 创建 / 替换 / 停用 / 删除并擦除 Account |
+| [C4-Dynamic-Scim-Provisioning.puml](C4-Dynamic-Scim-Provisioning.puml) | IAM SCIM 推送 → `write:ai_scim` → 创建 / 替换 / 停用 / 删除并擦除 Account |
 | [C4-Dynamic-A2A-Message.puml](C4-Dynamic-A2A-Message.puml) | A2A Agent Card 发现 → IAM Bearer → Task → baseline Agent |
 
 [C4-Dynamic-Rag-Ask.puml](C4-Dynamic-Rag-Ask.puml)
@@ -105,7 +105,7 @@ PlantUML 绘制的 C4 架构模型，描述 AI Chat & Agent Platform 完整架�
 - **功能开关**: LaunchDarkly（`ModuleAccessFilter` + `FeatureFlagService`）
 - **可观测性**: Datadog RUM（前端，可选）；APM javaagent 可选（Render Starter 512MB 默认关闭）
 - **外部服务 (cloud)**: DeepSeek API (LLM) / OpenAI API (DALL-E + TTS) / Serper.dev (Web 搜索) / Resend (Automations 邮件)
-- **本地服务 (dev / prod 默认关闭)**: Ollama / explore-ml speech / Tesseract / ONNX Image Analysis
+- **本地服务 (dev / prod 默认关闭)**: Ollama / ml speech / Tesseract / ONNX Image Analysis
 
 ### Pipeline（工作流）限界上下文
 
@@ -182,7 +182,7 @@ RAG 检索经 `H2SpringAiVectorStore`（Spring AI `VectorStore` SPI）+ `VectorS
 - **对话壳**: `app/chat-shell/`（message-pane / sender-bar / bubble-list / welcome + markdown、mermaid、`a2ui-*`），供 Chat / RAG / Pipelines 共用
 - **实现目录**: 每个限界上下文一个扁平文件夹 `app/<context>/`（page、service、component、`<context>.routes.ts` 平铺；文件夹、路由、i18n 区段与导航 key 同名）；跨上下文代码放在 `app/layout`、`app/http`、`app/i18n`、`app/feature-flags`、`app/ui`（zard 组件库，按组件分文件夹）和 `app/chat-shell`；禁止 `core` / `shared` / `*.model.ts`；类型内联在 service 或使用处
 - **API 服务**: 每个上下文的 `<context>.service.ts`（`ChatService` / `RagService` / `ImageService` / `TtsService` / `VisionService` / `SpeechToTextService` / `PipelinesService` / `AgentsService` / `MetricsService`）+ `http/sse-client.ts` + `metrics/` 下的 ECharts 面板
-- **浏览器存储**: 键名统一为 `explore-ai.<area>.<key>`（`app/storage-keys.ts`），启动时一次性迁移旧键 `language` / `ea_oauth_return` / `explore-ai-privacy-consent`
+- **浏览器存储**: 键名统一为 `ai.<area>.<key>`（`app/storage-keys.ts`），启动时一次性迁移旧键 `language` / `ea_oauth_return` / `ai-privacy-consent`
 - **功能开关**: `FeatureFlagService` + `moduleEnabledGuard`（LaunchDarkly Client SDK）
 - **可观测性**: `privacy/datadog-rum.config.ts`
 - **端口**: dev 4200 (proxy `/api` → `:9000`) / prod Vercel 静态托管
@@ -205,15 +205,15 @@ RAG 检索经 `H2SpringAiVectorStore`（Spring AI `VectorStore` SPI）+ `VectorS
 
 ```
 Browser :4200 → Angular Dev Server → proxy /api/* → Spring Boot :9000
-                                              ↘ H2 ./data/explore-ai
-                                              ↘ Ollama :11434 / explore-ml :8000 / Tesseract
+                                              ↘ H2 ./data/ai
+                                              ↘ Ollama :11434 / ml :8000 / Tesseract
                                               ↘ DeepSeek / OpenAI / Serper / Resend
 ```
 
 ### 生产 (cloud-minimal)
 
 ```
-Browser → Vercel (Angular static) → Render Starter explore-ai (:8080 + H2 ephemeral)
+Browser → Vercel (Angular static) → Render Starter ai (:8080 + H2 ephemeral)
         ↘ Datadog RUM (us5, 可选)        ↘ 无 APM sidecar（Starter 512MB，不启 javaagent）
         ↘ LaunchDarkly Client            ↘ LaunchDarkly Server
                                          → DeepSeek / OpenAI / Serper / Resend
@@ -222,7 +222,7 @@ Browser → Vercel (Angular static) → Render Starter explore-ai (:8080 + H2 ep
 **Prod frontend**: `https://www.felixzhu.chat` (Vercel)  
 **Prod API (browser)**: same-origin `/api` → Vercel rewrite → Render  
 **Prod OAuth (browser)**: same-origin `/oauth2/*` + `/login/oauth2/*` → Vercel rewrite → Render  
-**Prod API (direct)**: `https://explore-ai-3krr.onrender.com/api`  
+**Prod API (direct)**: `https://ai-3krr.onrender.com/api`  
 **Google OAuth redirect URI**: `https://www.felixzhu.chat/login/oauth2/code/google`  
 **GitHub OAuth redirect URI**: `https://www.felixzhu.chat/login/oauth2/code/github`
 
@@ -238,12 +238,12 @@ Browser → Vercel (Angular static) → Render Starter explore-ai (:8080 + H2 ep
 | Spring Boot Backend (prod) | **8080** |
 | H2 Embedded | 内嵌 (dev `./data` / prod `/app/data` volume) |
 | Ollama (Embedding/RAG Vision) | 11434 [local] |
-| explore-ml (speech: Qwen3 ASR/TTS) | 8000 [local] |
+| ml (speech: Qwen3 ASR/TTS) | 8000 [local] |
 | Tesseract OCR | 系统安装 (JNA) [local] |
 | Image Analysis ONNX Models | `models/` 本地文件 [local] |
 | Angular Dev Server | 4200 |
 | Vercel (prod frontend) | HTTPS |
-| Render explore-ai (prod backend) | HTTPS → :8080（Starter：always-on / 无持久盘） |
+| Render ai (prod backend) | HTTPS → :8080（Starter：always-on / 无持久盘） |
 | DeepSeek / OpenAI / Serper / Resend | HTTPS |
 | LaunchDarkly / Datadog us5 | HTTPS |
 
@@ -272,9 +272,9 @@ Browser → Vercel (Angular static) → Render Starter explore-ai (:8080 + H2 ep
 | Caption | BLIP base ONNX | ONNX Runtime 本地 |
 | Detect | YOLOv8n ONNX | COCO 80 类 |
 | OCR | eng + chi_sim | Tesseract tessdata |
-| ASR | Qwen3-ASR-1.7B | explore-ml speech `:8000` |
+| ASR | Qwen3-ASR-1.7B | ml speech `:8000` |
 | Image Gen | dall-e-3 | OpenAI API |
-| TTS | Qwen3-TTS (default) / gpt-4o-mini-tts | explore-ml speech `:8000` / OpenAI |
+| TTS | Qwen3-TTS (default) / gpt-4o-mini-tts | ml speech `:8000` / OpenAI |
 
 ---
 

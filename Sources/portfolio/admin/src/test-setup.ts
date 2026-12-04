@@ -1,13 +1,13 @@
 import '@testing-library/jest-dom';
 
-// Mock @explore/portfolio-analytics
-vi.mock('@explore/portfolio-analytics', () => ({
+// Mock @lab/portfolio-analytics
+vi.mock('@lab/portfolio-analytics', () => ({
   SIDEBAR_TOGGLE: 'sidebar_toggle',
   PAGE_VIEW: 'page_view',
   SEARCH: 'search',
 }));
 
-vi.mock('@explore/portfolio-analytics/react', () => ({
+vi.mock('@lab/portfolio-analytics/react', () => ({
   useAnalytics: () => ({
     track: vi.fn(),
   }),

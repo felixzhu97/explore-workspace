@@ -1,6 +1,6 @@
 # References
 
-Explore Three — 三维可视化。总册 [../References.md](../References.md)。
+Three — 三维可视化。总册 [../References.md](../References.md)。
 
 ## 目录
 

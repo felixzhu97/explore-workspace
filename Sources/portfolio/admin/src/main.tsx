@@ -1,8 +1,8 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
-import { createConsoleTransport, createHttpTransport } from '@explore/portfolio-analytics'
-import { AnalyticsProvider } from '@explore/portfolio-analytics/react'
+import { createConsoleTransport, createHttpTransport } from '@lab/portfolio-analytics'
+import { AnalyticsProvider } from '@lab/portfolio-analytics/react'
 import App from './App'
 import './styles.css'
 

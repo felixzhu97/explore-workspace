@@ -45,7 +45,7 @@ note right of iam
   MFA: PASSWORD + anyOf(OTT, WEBAUTHN, TOTP)
   Demo: demo / demo-password
   Discovery: /.well-known/openid-configuration
-  Native seeds: explore-ai-ios, explore-chat-ios
+  Native seeds: ai-ios, chat-ios
   Custom-scheme redirects allowed (RFC 8252)
 end note
 

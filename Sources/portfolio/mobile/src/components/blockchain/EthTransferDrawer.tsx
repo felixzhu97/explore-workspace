@@ -32,8 +32,8 @@ import {
   DrawerSubmitButtonText,
   DrawerErrorText,
 } from "@/src/theme/primitives";
-import { TRANSFER_SUBMIT } from "@explore/portfolio-analytics";
-import { useAnalytics } from "@explore/portfolio-analytics/react";
+import { TRANSFER_SUBMIT } from "@lab/portfolio-analytics";
+import { useAnalytics } from "@lab/portfolio-analytics/react";
 import { useWeb3, SEPOLIA_CHAIN_ID } from "@/src/hooks";
 import { useTheme } from "@/src/theme";
 import { useTranslation } from "@/src/lib/i18n";

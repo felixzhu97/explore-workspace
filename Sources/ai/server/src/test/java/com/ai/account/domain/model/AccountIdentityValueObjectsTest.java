@@ -22,7 +22,7 @@ class AccountIdentityValueObjectsTest {
   @Test
   @DisplayName("should use the explore iam provider when the identity comes from an IAM token")
   void shouldUseTheExploreIamProviderWhenTheIdentityComesFromAnIamToken() {
-    assertThat(ExternalIdentity.createIamIdentity("sub").getProvider()).isEqualTo("explore-iam");
+    assertThat(ExternalIdentity.createIamIdentity("sub").getProvider()).isEqualTo("iam");
   }
 
   @ParameterizedTest

@@ -10,7 +10,7 @@ describe('a2ui-fence', () => {
   describe('parseA2uiNdjson', () => {
     it('should parse valid ndjson lines and skip invalid', () => {
       const raw = [
-        '{"version":"v0.9","createSurface":{"surfaceId":"s1","catalogId":"https://explore-ai.local/catalogs/chat-v0.9"}}',
+        '{"version":"v0.9","createSurface":{"surfaceId":"s1","catalogId":"https://ai.local/catalogs/chat-v0.9"}}',
         'not-json',
         '// comment',
         '{"version":"v0.9.1","updateComponents":{"surfaceId":"s1","components":[]}}',
@@ -30,7 +30,7 @@ describe('a2ui-fence', () => {
         'Here is a chart:',
         '',
         '```a2ui',
-        '{"version":"v0.9","createSurface":{"surfaceId":"chart-1","catalogId":"https://explore-ai.local/catalogs/chat-v0.9"}}',
+        '{"version":"v0.9","createSurface":{"surfaceId":"chart-1","catalogId":"https://ai.local/catalogs/chat-v0.9"}}',
         '```',
         '',
         'Done.',
