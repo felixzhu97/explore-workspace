@@ -22,7 +22,7 @@
     ]
   },
   "plugins": [
-    "./tools/plugin/compose.js",
+    "./scripts/plugin/compose.js",
     "@nx/gradle",
     {
       "plugin": "@nx/eslint/plugin",
@@ -30,10 +30,10 @@
         "targetName": "lint"
       },
       "exclude": [
-        "portfolio/**",
-        "lowcode/**",
-        "three/**",
-        "commerce/**"
+        "Sources/portfolio/**",
+        "Sources/lowcode/**",
+        "Sources/three/**",
+        "Sources/commerce/**"
       ]
     }
   ],

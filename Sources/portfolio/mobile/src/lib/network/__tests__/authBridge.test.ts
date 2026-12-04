@@ -27,7 +27,8 @@ describe("authBridge", () => {
     });
 
     it("should handle JWT-like tokens", () => {
-      const jwtToken = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dozjgNryP4J3jVmNHr0z5Y";
+      // Deliberately not a real JWT shape so secret scanners ignore the fixture.
+      const jwtToken = "test-jwt-header.test-jwt-payload.test-jwt-signature";
       setAuthToken(jwtToken);
       expect(getAuthToken()).toBe(jwtToken);
     });

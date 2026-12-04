@@ -1,0 +1,25 @@
+# Used with `docker build -f Sources/ai/server/Dockerfile .` (workspace root as context).
+.git
+**/.gradle
+**/build
+**/node_modules
+**/.angular
+**/.env
+**/.env.*
+!**/.env.example
+**/application-local*.yml
+**/data
+**/*.log
+.idea
+*.iml
+.nx
+**/.cursor
+**/.claude
+Sources/ai/docs
+Sources/ai/ios
+Sources/ai/web
+Sources/ai/server/models
+Sources/iam/console
+Sources/iam/docs
+Sources/iam/ios
+Sources/iam/server/src

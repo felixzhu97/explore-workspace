@@ -240,7 +240,7 @@ class TestClickHouseAnalyticsClient:
                 "CLICKHOUSE_PORT": "8124",
                 "CLICKHOUSE_DATABASE": "env-db",
                 "CLICKHOUSE_USER": "env-user",
-                "CLICKHOUSE_PASSWORD": "env-pass",
+                "CLICKHOUSE_PASSWORD": "test-clickhouse-password-fixture",
             },
         ):
             with patch(

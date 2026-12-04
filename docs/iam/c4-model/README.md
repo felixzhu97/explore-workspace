@@ -90,7 +90,7 @@ PLANTUML_LIMIT_SIZE=16384 plantuml -tpng -o png C4-Code-Domain-Model.puml
 - [Glossary](../../Glossary.md)
 - [Guideline](../../Guideline.md)
 - [User Story Map](../../User-Story-Map.md)
-- [README](../../../../iam/README.md)
+- [README](../../../Sources/iam/README.md)
 
 ---
 

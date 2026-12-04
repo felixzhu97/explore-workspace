@@ -4,10 +4,10 @@ on:
   push:
     branches: [main]
     paths: &paths
-      - "iam/server/**"
-      - "iam/console/**"
-      - "iam/server/Dockerfile*"
-      - "shared/**"
+      - "Sources/iam/server/**"
+      - "Sources/iam/console/**"
+      - "Sources/iam/server/Dockerfile*"
+      - "Sources/shared/**"
       - "build-logic/**"
       - "gradle/**"
       - "*.gradle.kts"
@@ -26,4 +26,4 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Build the deploy image
-        run: docker build -f iam/server/Dockerfile -t explore-iam .
+        run: docker build -f Sources/iam/server/Dockerfile -t explore-iam .

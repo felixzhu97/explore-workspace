@@ -35,7 +35,7 @@ export default [
     },
   },
   {
-    files: ['tools/plugin/**/*.js'],
+    files: ['scripts/plugin/**/*.js'],
     languageOptions: { sourceType: 'commonjs' },
     rules: { '@typescript-eslint/no-require-imports': 'off' },
   },

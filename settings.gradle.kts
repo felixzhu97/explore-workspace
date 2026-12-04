@@ -15,18 +15,18 @@ dependencyResolutionManagement {
 rootProject.name = "explore-workspace"
 
 include(":ai-server")
-project(":ai-server").projectDir = file("ai/server")
+project(":ai-server").projectDir = file("Sources/ai/server")
 
 include(":iam-server")
-project(":iam-server").projectDir = file("iam/server")
+project(":iam-server").projectDir = file("Sources/iam/server")
 
 include(":chat-server")
-project(":chat-server").projectDir = file("chat/server")
+project(":chat-server").projectDir = file("Sources/chat/server")
 
 include(":portfolio-server")
-project(":portfolio-server").projectDir = file("portfolio/server")
+project(":portfolio-server").projectDir = file("Sources/portfolio/server")
 
 listOf("architecture", "errors", "identity", "kernel", "provisioning").forEach { library ->
     include(":shared-$library")
-    project(":shared-$library").projectDir = file("shared/$library")
+    project(":shared-$library").projectDir = file("Sources/shared/$library")
 }

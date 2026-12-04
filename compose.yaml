@@ -7,4 +7,4 @@ include:
   - infrastructure/redis/compose.yaml
   - infrastructure/minio/compose.yaml
   - infrastructure/mongodb/compose.yaml
-  - portfolio/compose.yaml
+  - Sources/portfolio/compose.yaml

@@ -1,18 +1,19 @@
 packages:
-  - "*/*"
-  # chat analytics SDK lives one level deeper than */*
-  - "chat/packages/*"
-  - "commerce/packages/*"
-  - "commerce/services/*"
-  - "commerce/apps/*"
-  - "commerce/scripts"
-  - "commerce/server"
-  - "portfolio/packages/*"
-  - "portfolio/admin"
-  - "portfolio/portal"
-  - "portfolio/mobile"
-  - "lowcode/web"
-  - "three/web"
+  - "Sources/*/*"
+  - "scripts/plugin"
+  # chat analytics SDK lives one level deeper than Sources/*/*
+  - "Sources/chat/packages/*"
+  - "Sources/commerce/packages/*"
+  - "Sources/commerce/services/*"
+  - "Sources/commerce/apps/*"
+  - "Sources/commerce/scripts"
+  - "Sources/commerce/server"
+  - "Sources/portfolio/packages/*"
+  - "Sources/portfolio/admin"
+  - "Sources/portfolio/portal"
+  - "Sources/portfolio/mobile"
+  - "Sources/lowcode/web"
+  - "Sources/three/web"
 
 catalog:
   "@eslint/js": 10.0.1

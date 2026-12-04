@@ -1,9 +1,9 @@
 # Explore Workspace
 
 Explore Workspace is the single repository for the Explore products.
-Each product lives in its own top-level directory, shared libraries live
-in `shared/`, and one command starts a product together with the
-services it needs.
+Product code lives under `Sources/`, shared tooling under `scripts/`,
+local infrastructure under `infrastructure/`, and documentation under
+`docs/`. One command starts a product together with the services it needs.
 
 You clone once, install once, and run only what you are working on.
 
@@ -36,7 +36,7 @@ pnpm dev ai
 
 This starts Explore AI (API on port 9000, web on port 4200) and the
 local services it needs. For API keys, Ollama embeddings, and
-troubleshooting, see [`ai/README.md`](ai/README.md).
+troubleshooting, see [`Sources/ai/README.md`](Sources/ai/README.md).
 
 Start another product in the same command when you need it:
 
@@ -60,21 +60,21 @@ pnpm dev ai iam
 Expo mobile apps stay out of `pnpm dev`. Start them with:
 
 ```bash
-pnpm --dir portfolio/mobile start
-pnpm --dir commerce/apps/mobile start
+pnpm --dir Sources/portfolio/mobile start
+pnpm --dir Sources/commerce/apps/mobile start
 ```
 
 ## Next steps
 
 - Read a product README for deep setup:
-  - [ai](ai/README.md) · [docs](docs/ai/)
-  - [iam](iam/README.md) · [docs](docs/iam/)
-  - [chat](chat/README.md) · [docs](docs/chat/)
-  - [ml](ml/README.md) · [docs](docs/ml/)
-  - [portfolio](portfolio/README.md) · [docs](docs/portfolio/)
-  - [commerce](commerce/README.md) · [docs](docs/commerce/)
-  - [lowcode](lowcode/README.md) · [docs](docs/lowcode/)
-  - [three](three/README.md) · [docs](docs/three/)
+  - [ai](Sources/ai/README.md) · [docs](docs/ai/)
+  - [iam](Sources/iam/README.md) · [docs](docs/iam/)
+  - [chat](Sources/chat/README.md) · [docs](docs/chat/)
+  - [ml](Sources/ml/README.md) · [docs](docs/ml/)
+  - [portfolio](Sources/portfolio/README.md) · [docs](docs/portfolio/)
+  - [commerce](Sources/commerce/README.md) · [docs](docs/commerce/)
+  - [lowcode](Sources/lowcode/README.md) · [docs](docs/lowcode/)
+  - [three](Sources/three/README.md) · [docs](docs/three/)
 - Open an issue or discussion when you want to propose a change;
   see [Contributing](#contributing)
 - For historical monorepo context, see the meta-repo
