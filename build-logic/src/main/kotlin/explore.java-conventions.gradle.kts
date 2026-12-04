@@ -30,6 +30,8 @@ tasks.withType<Checkstyle>().configureEach {
 
 tasks.withType<Test>().configureEach {
     useJUnitPlatform()
+    // Boot 4.x + Spring contexts exceed Gradle's default 512m worker heap in CI.
+    maxHeapSize = "1g"
 }
 
 jacoco {
