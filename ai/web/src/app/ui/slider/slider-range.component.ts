@@ -33,6 +33,5 @@ export class ZardSliderRangeComponent {
   protected readonly classes = computed(() => mergeClasses(
     sliderRangeVariants({ zOrientation: this.orientation() }),
     this.class(),
-  ),
-  );
+  ));
 }

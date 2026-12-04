@@ -94,8 +94,7 @@ export class AgentsPageComponent implements OnInit {
       description: agent.description,
       tools: [...agent.tools],
       source: 'builtin' as const,
-    })),
-  );
+    })));
 
   readonly library = computed((): GalleryAgent[] => this.customAgents().map(agent => ({
     type: agent.agentType,
@@ -104,8 +103,7 @@ export class AgentsPageComponent implements OnInit {
     tools: [...agent.tools],
     source: 'custom' as const,
     custom: agent,
-  })),
-  );
+  })));
 
   readonly selected = signal<GalleryAgent | null>(null);
   readonly composer = signal('');
@@ -134,8 +132,7 @@ export class AgentsPageComponent implements OnInit {
       next: (card) => {
         this.partnerReady.set(true);
         this.partnerSkills.set(
-          (card.skills ?? []).map(skill => skill.name !== '' ? skill.name : skill.id,
-          ),
+          (card.skills ?? []).map(skill => skill.name !== '' ? skill.name : skill.id),
         );
       },
       error: () => this.partnerReady.set(false),

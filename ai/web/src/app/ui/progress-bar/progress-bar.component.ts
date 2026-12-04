@@ -64,8 +64,7 @@ export class ZardProgressBarComponent {
       zShape: this.zShape(),
     }),
     this.class(),
-  ),
-  );
+  ));
 
   protected readonly barClasses = computed(() => mergeClasses(
     progressBarVariants({
@@ -74,6 +73,5 @@ export class ZardProgressBarComponent {
       zShape: this.zShape(),
     }),
     this.barClass(),
-  ),
-  );
+  ));
 }

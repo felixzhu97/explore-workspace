@@ -5,8 +5,7 @@ export function appendPipelineStage(
   stages: ToolStep[],
   agentType: string,
 ): ToolStep[] {
-  const completed = stages.map(step => step.status === 'running' ? { ...step, status: 'success' as const } : step,
-  );
+  const completed = stages.map(step => step.status === 'running' ? { ...step, status: 'success' as const } : step);
   return [
     ...completed,
     {
@@ -22,8 +21,7 @@ export function finalizePipelineStages(
   stages: ToolStep[],
   status: 'success' | 'error',
 ): ToolStep[] {
-  return stages.map(step => step.status === 'running' ? { ...step, status } : step,
-  );
+  return stages.map(step => step.status === 'running' ? { ...step, status } : step);
 }
 
 /** Prefer pipeline stages first, then DSML-derived tool steps. */

@@ -335,8 +335,7 @@ export function buildChartOption(input: ChartBuildInput): EChartsCoreOption | nu
             },
             data: input.points.map(point => hasText(point.label)
               ? { value: [point.x, point.y], name: point.label }
-              : [point.x, point.y],
-            ),
+              : [point.x, point.y]),
           },
         ],
       };

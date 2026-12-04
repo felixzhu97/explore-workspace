@@ -37,8 +37,7 @@ export class ZardSliderTrackComponent {
   protected readonly classes = computed(() => mergeClasses(
     sliderTrackVariants({ zOrientation: this.orientation() }),
     this.class(),
-  ),
-  );
+  ));
 
   private readonly trackEl = viewChild.required<ElementRef<HTMLElement>>('track');
 

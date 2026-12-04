@@ -418,8 +418,7 @@ export class PipelinesCanvasComponent implements OnInit {
       return position !== undefined
         ? { ...node, position: { x: position.x, y: position.y } }
         : node;
-    }),
-    );
+    }));
     this.#emitGraph();
     this.#cdr.markForCheck();
   }

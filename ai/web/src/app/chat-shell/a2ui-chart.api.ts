@@ -46,8 +46,7 @@ const TreeNodeSchema: z.ZodType<ChartTreeNode> = z.lazy(() => z.object({
   name: z.string(),
   value: z.number().optional(),
   children: z.array(TreeNodeSchema).optional(),
-}),
-);
+}));
 
 const NamedNodeSchema = z.object({
   name: z.string(),

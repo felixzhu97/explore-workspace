@@ -35,6 +35,5 @@ export class ZardMenuLabelComponent {
       inset: this.inset(),
     }),
     this.class(),
-  ),
-  );
+  ));
 }

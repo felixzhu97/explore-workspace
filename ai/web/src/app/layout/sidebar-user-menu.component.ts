@@ -267,8 +267,7 @@ export class SidebarUserMenuComponent {
   /** Override default h-8 / py-1.5 so hover background has real vertical padding. */
   readonly userTriggerClass = computed(() => this.isCollapsed()
     ? 'h-auto min-h-0 !size-10 !justify-center !p-1.5'
-    : 'h-auto min-h-0 !h-auto !px-2.5 !py-2',
-  );
+    : 'h-auto min-h-0 !h-auto !px-2.5 !py-2');
 
   readonly account = this.#accountService.account;
 

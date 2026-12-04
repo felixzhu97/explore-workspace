@@ -26,8 +26,7 @@ describe('PipelinesPageComponent httpResource', () => {
   it('should load agents via http resource when mounted', async () => {
     const agents = runInInjectionContext(injector, () => {
       const resource = httpResource<AgentInfoResponse[]>(() => `${API_BASE_URL}/pipelines/agent-types`);
-      const agentsSignal = computed(() => resource.hasValue() ? resource.value() : [],
-      );
+      const agentsSignal = computed(() => resource.hasValue() ? resource.value() : []);
       return { resource, agentsSignal };
     });
 
@@ -49,8 +48,7 @@ describe('PipelinesPageComponent httpResource', () => {
   });
 
   it('should expose error when agents request fails', async () => {
-    const resource = runInInjectionContext(injector, () => httpResource<AgentInfoResponse[]>(() => `${API_BASE_URL}/pipelines/agent-types`),
-    );
+    const resource = runInInjectionContext(injector, () => httpResource<AgentInfoResponse[]>(() => `${API_BASE_URL}/pipelines/agent-types`));
 
     TestBed.tick();
     http.expectOne(`${API_BASE_URL}/pipelines/agent-types`).error(new ProgressEvent('error'));
