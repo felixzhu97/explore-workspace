@@ -24,7 +24,7 @@ exports.createNodes = [
       const port = hostPort(definition);
       const serve = {
         continuous: true,
-        command: `node tools/plugin/compose-serve.js ${service} ${port ?? ''}`.trim(),
+        command: `node scripts/plugin/compose-serve.js ${service} ${port ?? ''}`.trim(),
         options: { cwd: '{workspaceRoot}' },
       };
       if (port !== undefined) {

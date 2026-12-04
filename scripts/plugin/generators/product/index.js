@@ -5,15 +5,16 @@
  * @see https://nx.dev/docs/extending-nx/local-generators
  */
 module.exports = async function productGenerator(tree, { name, roles = ['server', 'web'] }) {
-  if (tree.exists(name)) {
-    throw new Error(`${name}/ already exists.`);
+  const productRoot = `Sources/${name}`;
+  if (tree.exists(productRoot)) {
+    throw new Error(`${productRoot}/ already exists.`);
   }
   const tags = [`scope:${name}`];
 
-  tree.write(`${name}/README.md`, `# ${name}\n\nRoles: ${roles.map((role) => `\`${role}\``).join(', ')}.\n`);
+  tree.write(`${productRoot}/README.md`, `# ${name}\n\nRoles: ${roles.map((role) => `\`${role}\``).join(', ')}.\n`);
 
   for (const role of roles) {
-    const root = `${name}/${role}`;
+    const root = `${productRoot}/${role}`;
     const project = `${name}-${role}`;
     if (role === 'server') {
       tree.write(`${root}/build.gradle.kts`, 'plugins {\n    id("explore.java-conventions")\n}\n');

@@ -4,8 +4,8 @@ on:
   push:
     branches: [main]
     paths: &paths
-      - "iam/ios/**"
-      - "!iam/ios/**/*.md"
+      - "Sources/iam/ios/**"
+      - "!Sources/iam/ios/**/*.md"
       - ".github/workflows/iam-ios.yml"
   pull_request:
     paths: *paths
@@ -22,7 +22,7 @@ jobs:
     runs-on: macos-15
     defaults:
       run:
-        working-directory: iam/ios
+        working-directory: Sources/iam/ios
     steps:
       - uses: actions/checkout@v7
       - name: Build and test

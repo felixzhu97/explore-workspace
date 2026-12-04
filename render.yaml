@@ -5,15 +5,15 @@ services:
     name: explore-ai
     runtime: docker
     dockerContext: .
-    dockerfilePath: ./ai/server/Dockerfile
+    dockerfilePath: ./Sources/ai/server/Dockerfile
     plan: starter
     region: oregon
     healthCheckPath: /actuator/health
     autoDeployTrigger: commit
     buildFilter:
       paths:
-        - ai/server/**
-        - shared/**
+        - Sources/ai/server/**
+        - Sources/shared/**
         - build-logic/**
         - gradle/**
         - gradlew
@@ -87,15 +87,15 @@ services:
     name: explore-iam
     runtime: docker
     dockerContext: .
-    dockerfilePath: ./iam/server/Dockerfile
+    dockerfilePath: ./Sources/iam/server/Dockerfile
     plan: starter
     region: oregon
     healthCheckPath: /actuator/health
     autoDeployTrigger: commit
     buildFilter:
       paths:
-        - iam/server/**
-        - shared/**
+        - Sources/iam/server/**
+        - Sources/shared/**
         - build-logic/**
         - gradle/**
         - gradlew

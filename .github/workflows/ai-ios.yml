@@ -4,8 +4,8 @@ on:
   push:
     branches: [main]
     paths: &paths
-      - "ai/ios/**"
-      - "!ai/ios/**/*.md"
+      - "Sources/ai/ios/**"
+      - "!Sources/ai/ios/**/*.md"
       - ".github/workflows/ai-ios.yml"
   pull_request:
     paths: *paths
@@ -22,7 +22,7 @@ jobs:
     runs-on: macos-15
     defaults:
       run:
-        working-directory: ai/ios
+        working-directory: Sources/ai/ios
     steps:
       - uses: actions/checkout@v7
       - name: Build and test
