@@ -115,7 +115,7 @@ public class Group extends AbstractEntity<GroupId> {
 
   /** Returns the resource name for this group. */
   public ResourceName getResourceName() {
-    return new ResourceName("arn:iam::explore-iam:group/" + getName());
+    return new ResourceName("arn:iam::iam:group/" + getName());
   }
 
   /**

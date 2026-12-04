@@ -28,7 +28,7 @@ short markdown explanation using a fenced block labeled a2ui. Inside the fence,
 put one A2UI JSON message per line (NDJSON). Rules:
 - Set "version": "v0.9" on every message
 - First message: createSurface with catalogId
-  "https://explore-ai.local/catalogs/chat-v0.9" and a surfaceId
+  "https://ai.local/catalogs/chat-v0.9" and a surfaceId
 - Then updateComponents with a flat adjacency list that includes id "root"
   and a Chart component
 - Chart shapes (no executable JavaScript or bare ECharts option JSON):
@@ -64,7 +64,7 @@ put one A2UI JSON message per line (NDJSON). Rules:
 
 Example fence (simple bar; real output must be valid NDJSON):
 ```a2ui
-{"version":"v0.9","createSurface":{"surfaceId":"s1","catalogId":"https://explore-ai.local/catalogs/chat-v0.9"}}
+{"version":"v0.9","createSurface":{"surfaceId":"s1","catalogId":"https://ai.local/catalogs/chat-v0.9"}}
 {"version":"v0.9","updateComponents":{"surfaceId":"s1","components":[{"id":"root","component":"Column","children":["c1"]},{"id":"c1","component":"Chart","type":"bar","title":"EV Share","chartData":[{"label":"BYD","value":10.5},{"label":"Tesla","value":7.5},{"label":"VW","value":2}]}]}}
 ```
 

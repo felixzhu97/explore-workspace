@@ -106,7 +106,7 @@ public class ChatSocketGateway {
       Claims claims = jwtTokenService.parseAccess(token);
       return claims.getSubject();
     } catch (RuntimeException ignored) {
-      // Fall through to Explore IAM JWT.
+      // Fall through to IAM JWT.
     }
     JwtDecoder decoder = iamJwtDecoder.getIfAvailable();
     IamUserProvisioner provisioner = iamUserProvisioner.getIfAvailable();

@@ -50,7 +50,7 @@ struct LoginView: View {
             Task { await loginWithIam() }
           }
           .disabled(busy && !isIamLoading)
-          .accessibilityHint("Opens an in-app sign-in sheet for Explore IAM")
+          .accessibilityHint("Opens an in-app sign-in sheet for IAM")
 
           Button("Forgot password?") {}
             .font(.system(size: 13))

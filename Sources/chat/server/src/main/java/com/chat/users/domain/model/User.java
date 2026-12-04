@@ -78,7 +78,7 @@ public class User extends AbstractEntity {
   }
 
   /**
-   * Creates a user provisioned from Explore IAM (no password login until they set one).
+   * Creates a user provisioned from IAM (no password login until they set one).
    *
    * @param username unique username (often derived from IAM subject)
    * @param email unique email from the IAM ID token / userinfo

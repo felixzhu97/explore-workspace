@@ -22,7 +22,7 @@ class ClasspathGoldenSuiteLoaderTest {
   @DisplayName("should parse string input and ideal when openai evals shape")
   void shouldParseStringInputAndIdealWhenOpenaiEvalsShape() throws Exception {
     String jsonl =
-        "{\"id\":\"c1\",\"input\":\"What is Explore AI?\","
+        "{\"id\":\"c1\",\"input\":\"What is AI?\","
             + "\"ideal\":\"A demo platform.\","
             + "\"metadata\":{\"category\":\"CHAT\",\"tools_enabled\":false}}\n";
     List<GoldenEvalCase> cases = loader.readResource(resource(jsonl));
@@ -31,7 +31,7 @@ class ClasspathGoldenSuiteLoaderTest {
     GoldenEvalCase evalCase = cases.getFirst();
     assertThat(evalCase.getId()).isEqualTo("c1");
     assertThat(evalCase.getCategory()).isEqualTo(GoldenEvalCategory.CHAT);
-    assertThat(evalCase.getUserText()).isEqualTo("What is Explore AI?");
+    assertThat(evalCase.getUserText()).isEqualTo("What is AI?");
     assertThat(evalCase.getIdeal()).containsExactly("A demo platform.");
     assertThat(evalCase.isToolsEnabled()).isFalse();
   }

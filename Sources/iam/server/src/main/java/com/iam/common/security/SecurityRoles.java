@@ -1,6 +1,6 @@
 package com.iam.common.security;
 
-/** Spring Security role constants for Explore IAM RBAC. */
+/** Spring Security role constants for IAM RBAC. */
 public final class SecurityRoles {
 
   public static final String IAM_ADMIN = "ROLE_IAM_ADMIN";

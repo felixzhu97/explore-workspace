@@ -3,7 +3,7 @@ import AuthenticationServices
 import CryptoKit
 import UIKit
 
-/// In-app Explore IAM Sign in (Authorization Code + PKCE).
+/// In-app IAM Sign in (Authorization Code + PKCE).
 ///
 /// Uses `ASWebAuthenticationSession` — the same system auth sheet pattern as
 /// Sign in with Google / Apple OAuth — so login stays attached to the app

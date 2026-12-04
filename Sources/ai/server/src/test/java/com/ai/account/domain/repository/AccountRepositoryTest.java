@@ -61,14 +61,14 @@ class AccountRepositoryTest extends AbstractDataJpaTest {
     save("github", "gh-7", "dev7@example.com");
     flushAndClear();
 
-    assertThat(repository.findByProviderAndUserName(ExternalIdentity.EXPLORE_IAM, "alice"))
+    assertThat(repository.findByProviderAndUserName(ExternalIdentity.IAM, "alice"))
         .get()
         .extracting(Account::getSubject)
         .isEqualTo("iam-7");
     assertThat(
             repository
                 .findByProviderOrderByCreatedAtAsc(
-                    ExternalIdentity.EXPLORE_IAM, PageRequest.of(0, 10))
+                    ExternalIdentity.IAM, PageRequest.of(0, 10))
                 .getContent())
         .extracting(Account::getUserName)
         .containsExactly("alice");

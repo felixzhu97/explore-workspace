@@ -18,11 +18,11 @@ import org.springframework.security.web.access.intercept.AuthorizationFilter;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 /**
- * Chat API security: public auth endpoints; Explore IAM Bearer tokens via OAuth2
+ * Chat API security: public auth endpoints; IAM Bearer tokens via OAuth2
  * resource server with GitHub-style module scopes; Chat HS JWT login via {@link
  * JwtAuthenticationFilter}.
  *
- * <p>Verify IAM: set {@code CHAT_IAM_ISSUER_URI} to a running Explore IAM issuer, obtain an access
+ * <p>Verify IAM: set {@code CHAT_IAM_ISSUER_URI} to a running IAM issuer, obtain an access
  * token with {@code write:chat_messaging} or {@code write:chat_social}, then {@code curl -H
  * "Authorization: Bearer $TOKEN" http://localhost:9001/api/v1/chats}.
  *

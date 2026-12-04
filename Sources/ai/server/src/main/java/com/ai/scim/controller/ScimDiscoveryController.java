@@ -85,7 +85,7 @@ public class ScimDiscoveryController {
 
   private static ResourceTypeResource userType() {
     return new ResourceTypeResource(
-        "User", "User", "Explore AI account", URI.create("/Users"), URI.create(USER_SCHEMA), null);
+        "User", "User", "AI account", URI.create("/Users"), URI.create(USER_SCHEMA), null);
   }
 
   private static SchemaResource userSchema() throws ScimException {

@@ -29,7 +29,7 @@ describe('McpService', () => {
     expect(request.request.method).toBe('GET');
     request.flush({
       status: 'UP',
-      server: 'explore-ai-mcp-server',
+      server: 'ai-mcp-server',
       version: '1.0.0',
       protocol: 'MCP 1.0',
     });

@@ -4,7 +4,7 @@ PostgreSQL schema and seed data for the fintech data model (see [C4 docs](../../
 
 ## Prerequisites
 
-- PostgreSQL 14+ (or use the workspace Postgres: `docker compose up postgres` from explore-workspace root).
+- PostgreSQL 14+ (or use the workspace Postgres: `docker compose up postgres` from lab root).
 - Create a database (e.g. `fintech`) if you want a dedicated DB; otherwise run against an existing DB such as `portfolio`.
 
 ## Create database (optional)

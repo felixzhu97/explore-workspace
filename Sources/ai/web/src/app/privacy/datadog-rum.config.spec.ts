@@ -13,7 +13,7 @@ const envState = vi.hoisted(() => ({
     applicationId: '',
     clientToken: '',
     site: 'us5.datadoghq.com',
-    service: 'explore-ai-web',
+    service: 'ai-web',
     env: 'development',
     version: '0.0.1',
   },

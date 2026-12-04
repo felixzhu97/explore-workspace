@@ -26,7 +26,7 @@ const ROUND_TRIP = '往返';
     <div class="mx-auto flex max-w-page flex-col gap-6 px-6 py-12">
       <header class="flex flex-wrap items-end justify-between gap-4">
         <div class="flex flex-col gap-2">
-          <h1 class="m-0 font-display text-display-lg font-semibold">Explore ML</h1>
+          <h1 class="m-0 font-display text-display-lg font-semibold">ML</h1>
           <p class="m-0 text-muted">
             {{ upCount() }} /
             {{ helpers.length }} 个模块在线。每个模块一个页面，可直接测试全部接口。

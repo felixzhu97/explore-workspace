@@ -24,7 +24,7 @@ public final class ContinueUrlAuthenticationSuccessHandler
     extends SavedRequestAwareAuthenticationSuccessHandler {
 
   /** Session key for a safe relative continue path across MFA steps. */
-  public static final String MFA_CONTINUE_ATTR = "explore-iam.mfa-continue";
+  public static final String MFA_CONTINUE_ATTR = "iam.mfa-continue";
 
   private static final String FACTOR_TOTP =
       FactorGrantedAuthority.fromFactor("TOTP").getAuthority();

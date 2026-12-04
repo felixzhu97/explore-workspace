@@ -10,7 +10,7 @@ import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Finds or creates the account behind an Explore IAM access token. */
+/** Finds or creates the account behind an IAM access token. */
 @Service
 @RequiredArgsConstructor
 public class IamAccountService {

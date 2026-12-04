@@ -3,7 +3,7 @@
 Local loopback speech recognition and synthesis, named after Apple
 [Speech](https://developer.apple.com/documentation/speech) and
 [AVSpeechSynthesizer](https://developer.apple.com/documentation/avfaudio/avspeechsynthesizer).
-Package `speech` in the single Explore ML app (port 8000): `module.py` /
+Package `speech` in the single ML app (port 8000): `module.py` /
 `config.py` / `controller/` / `service/` / `domain/` / `infra/` / `tests/` /
 `training/`.
 

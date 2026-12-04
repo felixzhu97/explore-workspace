@@ -22,10 +22,10 @@
 	<array>
 		<dict>
 			<key>CFBundleURLName</key>
-			<string>explore-ai-iam</string>
+			<string>ai-iam</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>com.explore.ai</string>
+				<string>com.lab.ai</string>
 			</array>
 		</dict>
 	</array>
@@ -37,9 +37,9 @@
 		<true/>
 	</dict>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Explore AI talks to your Mac’s local explore-ai and explore-iam services on the LAN.</string>
+	<string>AI talks to your Mac’s local ai and iam services on the LAN.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Explore AI needs the microphone for voice chat with Qwen ASR.</string>
+	<string>AI needs the microphone for voice chat with Qwen ASR.</string>
 	<key>UILaunchScreen</key>
 	<dict/>
 	<key>UISupportedInterfaceOrientations</key>

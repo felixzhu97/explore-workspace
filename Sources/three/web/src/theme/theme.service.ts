@@ -23,7 +23,7 @@ export interface ThemeAppearance {
   readonly sourceUrl: string;
 }
 
-const REPO_URL = 'https://github.com/felixzhu97/explore-three';
+const REPO_URL = 'https://github.com/felixzhu97/lab';
 
 const LIGHT_THEME: ThemeAppearance = {
   type: 'light',

@@ -26,7 +26,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-/** SCIM 2.0 {@code /Users} endpoint for Explore IAM (RFC 7644 §3). */
+/** SCIM 2.0 {@code /Users} endpoint for IAM (RFC 7644 §3). */
 @RestController
 @RequiredArgsConstructor
 @RequestMapping(

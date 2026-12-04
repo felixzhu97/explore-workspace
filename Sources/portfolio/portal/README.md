@@ -7,8 +7,8 @@ React (Vite) portal application with Robinhood-style UI. Part of the FinPulse mo
 - **React 19** + **TypeScript**
 - **Vite 6** – dev server and build
 - **Emotion** (@emotion/react, @emotion/styled) – Robinhood-style styling
-- **@explore/portfolio-ui** – shared UI components (Radix-based)
-- **@explore/portfolio-utils** – shared utilities
+- **@lab/portfolio-ui** – shared UI components (Radix-based)
+- **@lab/portfolio-utils** – shared utilities
 
 ## Scripts
 

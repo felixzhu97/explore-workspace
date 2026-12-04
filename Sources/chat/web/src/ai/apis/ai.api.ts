@@ -9,7 +9,7 @@ export interface AiChatResponse {
   content: string;
 }
 
-export interface ExploreAgentSummary {
+export interface AgentSummary {
   type: string;
   name: string;
   description?: string;
@@ -17,7 +17,7 @@ export interface ExploreAgentSummary {
   tools?: string[];
 }
 
-export interface ExploreAgentInvokeResponse {
+export interface AgentInvokeResponse {
   type: string;
   message: string;
   reply: string;
@@ -36,21 +36,21 @@ export class AiApi {
     });
   }
 
-  /** Lists Explore AI Gallery agents via Chat BFF. */
-  async listExploreAgents(lang?: string): Promise<ExploreAgentSummary[]> {
+  /** Lists AI Gallery agents via Chat BFF. */
+  async listAgents(lang?: string): Promise<AgentSummary[]> {
     const query = lang != null && lang !== "" ? `?lang=${encodeURIComponent(lang)}` : "";
-    return this.apiClient.get<ExploreAgentSummary[]>(`/ai/explore/agents${query}`);
+    return this.apiClient.get<AgentSummary[]>(`/ai/agents${query}`);
   }
 
-  /** Invokes one Explore AI Gallery agent via Chat BFF. */
-  async invokeExploreAgent(
+  /** Invokes one AI Gallery agent via Chat BFF. */
+  async invokeAgent(
     agentType: string,
     message: string,
     lang?: string,
-  ): Promise<ExploreAgentInvokeResponse> {
+  ): Promise<AgentInvokeResponse> {
     const query = lang != null && lang !== "" ? `?lang=${encodeURIComponent(lang)}` : "";
-    return this.apiClient.post<ExploreAgentInvokeResponse>(
-      `/ai/explore/agents/${encodeURIComponent(agentType)}/invoke${query}`,
+    return this.apiClient.post<AgentInvokeResponse>(
+      `/ai/agents/${encodeURIComponent(agentType)}/invoke${query}`,
       { message },
     );
   }
@@ -71,7 +71,7 @@ export class AiApi {
     modelOrOpts?: string | { model?: string; provider?: string; sessionId?: string },
   ): Promise<void> {
     if (typeof modelOrOpts === "object" && modelOrOpts !== null) {
-      const res = await this.apiClient.postStream("/ai/explore/chat/stream", {
+      const res = await this.apiClient.postStream("/ai/chat/stream", {
         messages,
         ...(modelOrOpts.model != null && { model: modelOrOpts.model }),
         ...(modelOrOpts.provider != null && { provider: modelOrOpts.provider }),

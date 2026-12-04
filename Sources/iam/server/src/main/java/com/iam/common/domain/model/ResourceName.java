@@ -41,23 +41,23 @@ public class ResourceName extends AbstractEmbeddable {
   }
 
   /**
-   * Builds a user ARN for the Explore IAM namespace.
+   * Builds a user ARN for the IAM namespace.
    *
    * @param username login name
    * @return user ARN
    */
   public static ResourceName createUserResourceName(String username) {
-    return new ResourceName("arn:iam::explore-iam:user/" + username);
+    return new ResourceName("arn:iam::iam:user/" + username);
   }
 
   /**
-   * Builds a role ARN for the Explore IAM namespace.
+   * Builds a role ARN for the IAM namespace.
    *
    * @param roleName role name slug
    * @return role ARN
    */
   public static ResourceName createRoleResourceName(String roleName) {
-    return new ResourceName("arn:iam::explore-iam:role/" + roleName);
+    return new ResourceName("arn:iam::iam:role/" + roleName);
   }
 
   /** Returns the ARN string value. */

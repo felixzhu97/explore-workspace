@@ -90,7 +90,7 @@ struct ChatConversationView: View {
   private var emptyState: some View {
     VStack(spacing: 8) {
       Spacer(minLength: 80)
-      Text("Ask Explore AI")
+      Text("Ask AI")
         .font(.title2.weight(.semibold))
         .foregroundStyle(AppTheme.ink)
       Text("Type a message, or use the mic / voice mode.")
@@ -157,7 +157,7 @@ struct ChatConversationView: View {
       .accessibilityLabel("Add")
 
       HStack(spacing: 8) {
-        TextField("Ask Explore AI", text: $model.draft, axis: .vertical)
+        TextField("Ask AI", text: $model.draft, axis: .vertical)
           .lineLimit(1...5)
           .focused($composerFocused)
           .submitLabel(.send)

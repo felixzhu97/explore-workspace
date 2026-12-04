@@ -29,7 +29,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Serves SCIM {@code /Users} for Explore IAM. Only accounts of the {@code explore-iam} provider are
+ * Serves SCIM {@code /Users} for IAM. Only accounts of the {@code iam} provider are
  * visible; Google and GitHub accounts never leave through SCIM.
  */
 @Slf4j
@@ -40,7 +40,7 @@ public class ScimAccountService {
   /** Default and maximum page size. */
   public static final int MAX_RESULTS = 200;
 
-  private static final String PROVIDER = ExternalIdentity.EXPLORE_IAM;
+  private static final String PROVIDER = ExternalIdentity.IAM;
 
   private final AccountRepository accountRepository;
   private final OwnerErasureService ownerErasureService;
@@ -73,7 +73,7 @@ public class ScimAccountService {
     return mapper.toResource(requireAccount(id), locations.users());
   }
 
-  /** Creates a Provisioned Account; the identity is {@code explore-iam} + {@code externalId}. */
+  /** Creates a Provisioned Account; the identity is {@code iam} + {@code externalId}. */
   @Transactional
   public UserResource createUser(UserResource body, ScimLocations locations) throws ScimException {
     ScimAccountProfile profile = mapper.toProfile(body);

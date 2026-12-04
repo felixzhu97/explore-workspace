@@ -27,7 +27,7 @@ class WebCorsConfigTest {
   void shouldAllowConfiguredProductionOriginsWhenRegisteringApiCorsMappings() {
     corsProperties.setAllowedOriginPatterns(
         List.of(
-            " https://explore-ai-git-*-felixzhu97s-projects.vercel.app ",
+            " https://ai-git-*-felixzhu97s-projects.vercel.app ",
             "https://www.felixzhu.chat",
             "https://felixzhu.chat"));
 
@@ -37,7 +37,7 @@ class WebCorsConfigTest {
     CorsConfiguration apiCorsConfiguration = corsConfigurations.get("/api/**");
     assertThat(apiCorsConfiguration.getAllowedOriginPatterns())
         .containsExactly(
-            "https://explore-ai-git-*-felixzhu97s-projects.vercel.app",
+            "https://ai-git-*-felixzhu97s-projects.vercel.app",
             "https://www.felixzhu.chat",
             "https://felixzhu.chat");
     assertThat(apiCorsConfiguration.getAllowedMethods())

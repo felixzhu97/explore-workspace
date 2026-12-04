@@ -33,7 +33,7 @@ class AgentCardControllerTest {
                 List.of(A2aSkill.createSkill("research", "Research", "facts"))));
 
     var json = assertThat(mvc.get().uri("/.well-known/agent-card.json")).hasStatusOk().bodyJson();
-    json.extractingPath("$.name").isEqualTo("Explore AI");
+    json.extractingPath("$.name").isEqualTo("AI");
     json.extractingPath("$.skills[0].id").isEqualTo("research");
     json.extractingPath("$.supportedInterfaces[0].protocolBinding").isEqualTo("HTTP+JSON");
   }

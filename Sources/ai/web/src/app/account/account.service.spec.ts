@@ -101,7 +101,7 @@ describe('AccountService', () => {
 
   it('should assign explore iam authorization when start oauth login explore iam', () => {
     const assign = vi.fn();
-    service.startOAuthLogin('explore-iam', assign);
-    expect(assign).toHaveBeenCalledWith('/oauth2/authorization/explore-iam');
+    service.startOAuthLogin('iam', assign);
+    expect(assign).toHaveBeenCalledWith('/oauth2/authorization/iam');
   });
 });

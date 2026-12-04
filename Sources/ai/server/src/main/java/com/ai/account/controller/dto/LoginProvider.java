@@ -6,7 +6,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 public enum LoginProvider {
   GOOGLE("google"),
   GITHUB("github"),
-  EXPLORE_IAM("explore-iam");
+  IAM("iam");
 
   private final String value;
 

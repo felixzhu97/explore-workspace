@@ -7,7 +7,7 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * OIDC Relying Party registered with Explore IAM (maps to Spring Authorization Server {@code
+ * OIDC Relying Party registered with IAM (maps to Spring Authorization Server {@code
  * RegisteredClient}).
  */
 public class OAuthClient {

@@ -3,12 +3,12 @@ package com.iam;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
-/** Spring Boot entry point for Explore IAM. */
+/** Spring Boot entry point for IAM. */
 @SpringBootApplication
 public class IamSpringApplication {
 
   /**
-   * Starts the Explore IAM application.
+   * Starts the IAM application.
    *
    * @param args command-line arguments
    */

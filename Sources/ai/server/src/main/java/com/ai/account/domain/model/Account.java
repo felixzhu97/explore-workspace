@@ -72,7 +72,7 @@ public class Account extends AbstractEntity<AccountId> {
   }
 
   /**
-   * Creates an account that Explore IAM provisioned over SCIM before the person signs in. The
+   * Creates an account that IAM provisioned over SCIM before the person signs in. The
    * identity is the one the person will sign in with, so the first sign-in reuses this account.
    */
   public static Account createProvisionedAccount(
@@ -101,7 +101,7 @@ public class Account extends AbstractEntity<AccountId> {
   }
 
   /**
-   * Replaces the provisioned profile with the values Explore IAM sent; values left out are cleared,
+   * Replaces the provisioned profile with the values IAM sent; values left out are cleared,
    * as SCIM replace requires.
    */
   public void replaceProfile(String userName, ContactEmail email, String displayName) {

@@ -6,9 +6,9 @@ export const test = base.extend<{ pageErrors: string[] }>({
       const errors: string[] = [];
       page.on('pageerror', error => errors.push(error.message));
       await page.addInitScript(() => {
-        localStorage.setItem('explore-ai.i18n.language', 'en');
+        localStorage.setItem('ai.i18n.language', 'en');
         localStorage.setItem(
-          'explore-ai.privacy.consent',
+          'ai.privacy.consent',
           JSON.stringify({ decided: true, analytics: false, contactEmail: '' }),
         );
       });

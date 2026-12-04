@@ -1,4 +1,4 @@
-/* Login brand panel — multi-orb aurora glow (explore-ai neutrals + soft blue) */
+/* Login brand panel — multi-orb aurora glow (ai neutrals + soft blue) */
 @property --login-glow-x {
   syntax: "<percentage>";
   inherits: false;

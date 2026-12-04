@@ -12,7 +12,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: 'Explore Commerce',
+  title: 'Commerce',
   description: 'A simple shopping system demo',
 };
 

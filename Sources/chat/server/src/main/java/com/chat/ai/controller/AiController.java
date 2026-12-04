@@ -52,22 +52,22 @@ public class AiController {
     return aiProxyService.chatOllama(body);
   }
 
-  /** Lists Explore AI Gallery agents (BFF; browser must not call Explore AI directly). */
-  @GetMapping("ai/explore/agents")
-  public List<Map<String, Object>> listExploreAgents(
+  /** Lists AI Gallery agents (BFF; browser must not call AI directly). */
+  @GetMapping("ai/agents")
+  public List<Map<String, Object>> listAgents(
       @RequestParam(value = "lang", required = false) String lang, Authentication authentication) {
-    return aiProxyService.listExploreAgents(clientId(authentication), lang);
+    return aiProxyService.listAgents(clientId(authentication), lang);
   }
 
-  /** Invokes one Explore AI Gallery agent via the Chat BFF. */
-  @PostMapping("ai/explore/agents/{agentType}/invoke")
-  public Map<String, Object> invokeExploreAgent(
+  /** Invokes one AI Gallery agent via the Chat BFF. */
+  @PostMapping("ai/agents/{agentType}/invoke")
+  public Map<String, Object> invokeAgent(
       @PathVariable String agentType,
       @RequestBody Map<String, Object> body,
       @RequestParam(value = "lang", required = false) String lang,
       Authentication authentication) {
     Object message = body == null ? null : body.get("message");
-    return aiProxyService.invokeExploreAgent(
+    return aiProxyService.invokeAgent(
         agentType, message == null ? "" : String.valueOf(message), clientId(authentication), lang);
   }
 

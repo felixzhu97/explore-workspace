@@ -17,7 +17,7 @@ import org.springframework.web.socket.client.standard.StandardWebSocketClient;
 import org.springframework.web.socket.handler.TextWebSocketHandler;
 
 /**
- * Proxies product {@code /ws/audio/transcribe} frames to explore-ml speech {@code
+ * Proxies product {@code /ws/audio/transcribe} frames to ml speech {@code
  * /ws/v1/audios:transcribe} (Qwen3-ASR).
  */
 @Component
@@ -32,7 +32,7 @@ public class SpeechStreamingTranscriptionClient implements StreamingTranscriptio
   private final Map<String, WebSocketSession> upstreamByClient = new ConcurrentHashMap<>();
 
   public SpeechStreamingTranscriptionClient(
-      @Value("${app.asr.speech.base-url:${EXPLORE_ML_API_URL:http://localhost:8000}}")
+      @Value("${app.asr.speech.base-url:${ML_API_URL:http://localhost:8000}}")
           String baseUrl,
       @Value("${app.asr.speech.connect-timeout:5s}") Duration connectTimeout,
       ObjectMapper objectMapper) {

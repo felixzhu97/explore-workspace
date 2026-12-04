@@ -89,7 +89,7 @@ public class OAuthClientConfig {
   private static ClientRegistration buildExploreIamRegistration(
       OAuthExploreIamProperties properties) {
     return ClientRegistrations.fromIssuerLocation(properties.getIssuerUri())
-        .registrationId("explore-iam")
+        .registrationId("iam")
         .clientId(properties.getClientId())
         .clientSecret(properties.getClientSecret())
         .clientAuthenticationMethod(ClientAuthenticationMethod.CLIENT_SECRET_BASIC)
@@ -106,7 +106,7 @@ public class OAuthClientConfig {
             "write:ai_agent",
             "write:ai_tools")
         .userNameAttributeName(IdTokenClaimNames.SUB)
-        .clientName("Explore IAM")
+        .clientName("IAM")
         .build();
   }
 

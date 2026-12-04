@@ -3,17 +3,17 @@ server:
 
 spring:
   application:
-    name: explore-chat
+    name: chat
   security:
     oauth2:
       resourceserver:
         jwt:
-          # Explore IAM access tokens (native Sign in with IAM). Blank CHAT_IAM_ISSUER_URI turns off validation.
+          # IAM access tokens (native Sign in with IAM). Blank CHAT_IAM_ISSUER_URI turns off validation.
           issuer-uri: ${CHAT_IAM_ISSUER_URI:}
           authorities-claim-name: scope
           authority-prefix: SCOPE_
   datasource:
-    url: jdbc:h2:file:./data/explore-chat;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
+    url: jdbc:h2:file:./data/chat;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
     driver-class-name: org.h2.Driver
     username: sa
     password:
@@ -55,8 +55,8 @@ chat:
     topic-feed-fanout: ${KAFKA_TOPIC_FEED_FANOUT:feed.fanout}
     topic-comment-created: ${KAFKA_TOPIC_COMMENT_CREATED:comment.created}
     topic-analytics-events: ${KAFKA_TOPIC_ANALYTICS_EVENTS:analytics.events}
-    client-id: explore-chat-server
-    consumer-group: explore-chat
+    client-id: chat-server
+    consumer-group: chat
   socketio:
     host: 0.0.0.0
     port: 9002
@@ -65,7 +65,7 @@ chat:
     upload-dir: uploads
     public-base-url: http://localhost:9001/uploads
   upstreams:
-    explore-ml: ${EXPLORE_ML_API_URL:http://localhost:8000}
+    ml: ${ML_API_URL:http://localhost:8000}
     ollama: http://localhost:11434
-    explore-ai: ${EXPLORE_AI_BASE_URL:http://127.0.0.1:9000}
-    explore-ai-service-key: ${EXPLORE_AI_SERVICE_KEY:}
+    ai: ${AI_BASE_URL:http://127.0.0.1:9000}
+    ai-service-key: ${AI_SERVICE_KEY:}

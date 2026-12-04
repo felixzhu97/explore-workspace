@@ -9,7 +9,7 @@ import { I18nService } from '../i18n';
 import { NotificationService } from '../ui/notification.service';
 import { hasText, textOr } from '../shared/presence';
 
-export type LoginProvider = 'google' | 'github' | 'explore-iam';
+export type LoginProvider = 'google' | 'github' | 'iam';
 export type AccountMode = 'anonymous' | 'authenticated';
 export type AccountPlan = 'free' | 'pro';
 

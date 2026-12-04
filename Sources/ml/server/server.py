@@ -1,4 +1,4 @@
-"""Builds the Explore ML app from module packages.
+"""Builds the ML app from module packages.
 
 Each module exposes `router` and `health()`, and optionally `lifespan()`.
 """
@@ -19,7 +19,7 @@ def build_app(modules: dict[str, ModuleType]) -> FastAPI:
                     await stack.enter_async_context(module.lifespan())
             yield
 
-    app = FastAPI(title="Explore ML", lifespan=lifespan)
+    app = FastAPI(title="ML", lifespan=lifespan)
 
     @app.get("/health")
     async def health() -> dict:

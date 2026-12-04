@@ -70,7 +70,7 @@ class ScimTargetClientTest {
   @Autowired private MockRestServiceServer server;
 
   private final ProvisioningTarget target =
-      ProvisioningTarget.createProvisioningTarget("explore-ai", BASE, "iam-scim-outbound", null);
+      ProvisioningTarget.createProvisioningTarget("ai", BASE, "iam-scim-outbound", null);
 
   private final User user =
       User.provisionUser("alice", "alice@example.com", "Alice", new ExternalId("okta-1"));
