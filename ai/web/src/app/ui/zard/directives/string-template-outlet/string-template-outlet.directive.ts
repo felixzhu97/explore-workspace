@@ -154,6 +154,7 @@ export class ZardStringTemplateOutletDirective<T = unknown> implements OnDestroy
   }
 
   static ngTemplateContextGuard<T>(
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     _dir: ZardStringTemplateOutletDirective<T>,
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     _ctx: unknown,

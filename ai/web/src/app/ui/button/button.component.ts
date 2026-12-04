@@ -118,8 +118,7 @@ export class ZardButtonComponent implements OnDestroy {
       zDisabled: this.zDisabled(),
     }),
     this.class(),
-  ),
-  );
+  ));
 
   protected readonly isNotInsideOfButtonOrLink = computed(() => {
     // Evaluated once; assumes component parent doesn't change after mount

@@ -433,7 +433,7 @@ export class RagService {
     formData.append('file', file);
     formData.append('title', title ?? file.name);
     return this.#http.post<UploadDocumentResponse>(`${API_BASE_URL}/rag/documents/upload`, formData, {
-      reportProgress: true,
+      reportUploadProgress: true,
       observe: 'events',
     });
   }

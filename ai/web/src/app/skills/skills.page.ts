@@ -95,8 +95,7 @@ export class SkillsPageComponent implements OnInit {
     const aliases = [template.name, ...template.nameAliases]
       .map(name => name.trim().toLowerCase())
       .filter(Boolean);
-    return aliases.some(alias => owned.has(alias) || [...owned].some(ownedName => ownedName.startsWith(`${alias} (`)),
-    );
+    return aliases.some(alias => owned.has(alias) || [...owned].some(ownedName => ownedName.startsWith(`${alias} (`)));
   }
 
   /** Adds a template to the library. */

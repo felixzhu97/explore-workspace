@@ -192,8 +192,7 @@ export class ZardSelectComponent implements ControlValueAccessor, OnDestroy {
     selectTriggerVariants({
       zSize: this.zSize(),
     }),
-  ),
-  );
+  ));
 
   ngOnDestroy() {
     this.destroyOverlay();

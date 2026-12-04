@@ -437,8 +437,7 @@ export class ChatService {
             return message;
           }
           return { ...message, content: displayContent };
-        }),
-        );
+        }));
       },
       () => {
         // Drop empty placeholder before clearing streaming to avoid a blank-bubble flash.
@@ -466,8 +465,7 @@ export class ChatService {
             return message;
           }
           return { ...message, content: error.message };
-        }),
-        );
+        }));
         this.isLoading.set(false);
         this.streamingMessageId.set(null);
         this.#streamAbort = null;

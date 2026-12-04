@@ -65,8 +65,7 @@ export class ZardInputDirective implements ControlValueAccessor {
       zBorderless: this.zBorderless(),
     }),
     this.class(),
-  ),
-  );
+  ));
 
   constructor() {
     effect(() => {

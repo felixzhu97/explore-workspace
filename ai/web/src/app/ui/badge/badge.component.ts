@@ -27,6 +27,5 @@ export class ZardBadgeComponent {
   protected readonly classes = computed(() => mergeClasses(
     badgeVariants({ zType: this.zType(), zShape: this.zShape() }),
     this.class(),
-  ),
-  );
+  ));
 }

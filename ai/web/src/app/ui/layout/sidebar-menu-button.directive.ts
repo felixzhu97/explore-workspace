@@ -29,6 +29,5 @@ export class ZardSidebarMenuButtonDirective {
       zFull: this.zFull(),
     }),
     this.class(),
-  ),
-  );
+  ));
 }

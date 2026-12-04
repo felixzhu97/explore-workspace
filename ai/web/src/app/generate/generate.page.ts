@@ -45,8 +45,7 @@ export class GeneratePageComponent {
     { initialValue: this.#router.url },
   );
 
-  readonly activeTab = computed<GenerateTab>(() => this.#currentPath().includes('/tts') ? 'tts' : 'image',
-  );
+  readonly activeTab = computed<GenerateTab>(() => this.#currentPath().includes('/tts') ? 'tts' : 'image');
 
   readonly #selectedTab = linkedSignal(() => this.activeTab());
   protected readonly tabField = form(this.#selectedTab);

@@ -44,6 +44,5 @@ export class ZardToastComponent {
   readonly toastOptions = input<Record<string, unknown>>({});
   readonly dir = input<'ltr' | 'rtl' | 'auto'>('auto');
 
-  protected readonly classes = computed(() => mergeClasses('toaster group', toastVariants({ variant: this.variant() }), this.class()),
-  );
+  protected readonly classes = computed(() => mergeClasses('toaster group', toastVariants({ variant: this.variant() }), this.class()));
 }

@@ -59,6 +59,5 @@ export class ZardDropdownItemComponent {
       inset: this.inset(),
     }),
     this.class(),
-  ),
-  );
+  ));
 }

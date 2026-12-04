@@ -102,8 +102,7 @@ implements ControlValueAccessor, AfterViewInit, OnChanges, OnDestroy {
   protected readonly classes = computed(() => mergeClasses(
     sliderVariants({ orientation: this.zOrientation() }),
     this.class(),
-  ),
-  );
+  ));
 
   protected readonly disabled = linkedSignal(() => this.zDisabled());
 
@@ -159,8 +158,7 @@ implements ControlValueAccessor, AfterViewInit, OnChanges, OnDestroy {
             const coord = this.zOrientation() === 'vertical' ? event.clientY : event.clientX;
             return this.calculatePercentage(coord);
           }),
-        ),
-        ),
+        )),
         takeUntil(this.destroy$),
       )
       .subscribe((percentage) => {
