@@ -38,8 +38,8 @@ System_Boundary(chat, "Chat") {
 
   Container_Boundary(ios_app, "iOS 应用 (src/main/ios)") {
     Component(ios_root, "App / RootView / Tabs", "SwiftUI", "鉴权门禁、主 Tab、Call 覆盖层")
-    Component(ios_features, "Features", "SwiftUI", "Auth Feed Reels Explore Chat Profile Calls")
-    Component(ios_iam, "IamAuthService", "Swift", "PKCE · ASWebAuthenticationSession · explore-chat-ios")
+    Component(ios_features, "Features", "SwiftUI", "Auth Feed Reels Chat Profile Calls")
+    Component(ios_iam, "IamAuthService", "Swift", "PKCE · ASWebAuthenticationSession · chat-ios")
     Component(ios_api, "APIClient", "URLSession", "REST /api/v1 + RpcStatus · Bearer")
     Component(ios_socket, "ChatSocketClient", "Socket.IO", "消息与通话信令")
     Component(ios_rtc, "WebRTCSession", "AVFoundation", "offer / answer / ICE")
@@ -61,8 +61,8 @@ System_Boundary(chat, "Chat") {
 }
 
 Container_Ext(admin_app, "管理端", "Next.js", ":4001")
-Container_Ext(explore_iam, "Explore IAM", "OIDC / JWKS", ":9100")
-Container_Ext(explore_ml, "Explore ML", "explore-ml", ":8000 可选；EXPLORE_ML_API_URL")
+Container_Ext(explore_iam, "IAM", "OIDC / JWKS", ":9100")
+Container_Ext(explore_ml, "ML", "ml", ":8000 可选；ML_API_URL")
 Container_Ext(ollama, "Ollama", "LLM", ":11434 可选")
 
 Rel(user_web, pages, "使用", "HTTPS")

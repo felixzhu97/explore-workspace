@@ -1,11 +1,11 @@
 @startuml C4-Code-Domain-Model-Integration
 !include ../../c4-model/style.puml
 
-title 系统对接 — Explore Commerce
+title 系统对接 — Commerce
 
 !include ../../c4-model/legend-stereotype-integration.puml
 
-package "探索 Commerce\nExplore Commerce" {
+package "探索 Commerce\nCommerce" {
   package "Core Domain\n核心领域" {
     class Order as "Order\n订单" <<Entity>> {
       + 标识 (id)

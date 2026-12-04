@@ -1,6 +1,6 @@
 # Goals
 
-Explore IAM — 目标态。总册 [../../Goals.md](../../Goals.md)。
+IAM — 目标态。总册 [../../Goals.md](../../Goals.md)。
 
 ## 目录
 

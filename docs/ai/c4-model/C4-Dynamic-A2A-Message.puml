@@ -11,7 +11,7 @@ participant "A2aMessageController\n/a2a/v1" as a2a <<java>>
 participant "A2aService" as svc <<java>>
 participant "AgentService" as agent <<java>>
 participant "PipelineService\nWorkerAgentInvoker" as pipe <<java>>
-participant "Explore IAM" as iam <<java>>
+participant "IAM" as iam <<java>>
 
 client -> card: GET /.well-known/agent-card.json
 card -> svc: buildAgentCard(baseUrl)

@@ -1,11 +1,11 @@
 @startuml C4-Code-Domain-Model-Integration
 !include ../../c4-model/style.puml
 
-title 系统对接 — Explore ML
+title 系统对接 — ML
 
 !include ../../c4-model/legend-stereotype-integration.puml
 
-package "探索 ML\nExplore ML" {
+package "探索 ML\nML" {
   package "Core Domain\n核心领域" {
     class ModelArtifact as "ModelArtifact\n模型制品" <<Entity>> {
       + 标识 (id)
@@ -33,8 +33,8 @@ package "探索 ML\nExplore ML" {
   }
 }
 
-package "Sibling Explore API" {
-  class sibling_api_Facade as "Sibling Explore API\n对接门面" <<Aggregate Root>> {
+package "Sibling API" {
+  class sibling_api_Facade as "Sibling API\n对接门面" <<Aggregate Root>> {
     + 系统名 (systemName)
     + 协议 (protocol)
     --

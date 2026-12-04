@@ -3,11 +3,11 @@
 hide stereotype
 hide circle
 
-title 系统对接 — Explore IAM
+title 系统对接 — IAM
 
 !include ../../c4-model/legend-stereotype-integration.puml
 
-package "探索 IAM\nExplore IAM" {
+package "探索 IAM\nIAM" {
   package "Core Domain\n核心领域" {
     class AbstractImmutableEntity as "AbstractImmutableEntity\n不可变实体基类" <<Entity>> {
       + 标识 (id)
@@ -71,8 +71,8 @@ package "Enterprise IdP" {
   }
 }
 
-package "Explore AI" {
-  class explore_ai_Facade as "Explore AI\n对接门面" <<Aggregate Root>> {
+package "AI" {
+  class explore_ai_Facade as "AI\n对接门面" <<Aggregate Root>> {
     + 系统名 (systemName)
     + 协议 (protocol)
     --
@@ -80,8 +80,8 @@ package "Explore AI" {
   }
 }
 
-package "Explore Chat" {
-  class explore_chat_Facade as "Explore Chat\n对接门面" <<Aggregate Root>> {
+package "Chat" {
+  class explore_chat_Facade as "Chat\n对接门面" <<Aggregate Root>> {
     + 系统名 (systemName)
     + 协议 (protocol)
     --

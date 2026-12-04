@@ -1,7 +1,7 @@
 @startuml C4-Code-Domain-Model
 !include ../../c4-model/style.puml
 
-title 领域模型 — Explore Commerce
+title 领域模型 — Commerce
 
 !include ../../c4-model/legend-stereotype.puml
 

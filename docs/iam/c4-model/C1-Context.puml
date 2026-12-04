@@ -3,21 +3,21 @@
 !include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
 !include ../../c4-model/style-c4.puml
 
-title 系统上下文 — Explore IAM
+title 系统上下文 — IAM
 
 Person(end_user, "End User", "Uses business apps via SSO (web or native)")
 Person(developer, "App Developer", "Registers Relying Parties; integrates OIDC")
 Person(admin, "IAM Administrator", "Manages users, groups, roles, policies, audit")
 
-System_Boundary(explore_iam, "Explore IAM") {
-    System(iam_platform, "Explore IAM Platform", "Identity, Policy, STS, OIDC Provider, Audit (AWS IAM–style)")
+System_Boundary(explore_iam, "IAM") {
+    System(iam_platform, "IAM Platform", "Identity, Policy, STS, OIDC Provider, Audit (AWS IAM–style)")
 }
 
 System_Ext(google_idp, "Google IdP", "External OIDC / OAuth federation")
 System_Ext(github_idp, "GitHub IdP", "External OAuth federation")
 System_Ext(enterprise_idp, "Enterprise IdP", "Okta / Microsoft Entra ID — SCIM 2.0 client")
-System_Ext(explore_ai, "Explore AI", "Relying Party — web OAuth Login + native public client explore-ai-ios\nSCIM 2.0 Provisioning Target")
-System_Ext(explore_chat, "Explore Chat", "Relying Party — password JWT + native public client explore-chat-ios")
+System_Ext(explore_ai, "AI", "Relying Party — web OAuth Login + native public client ai-ios\nSCIM 2.0 Provisioning Target")
+System_Ext(explore_chat, "Chat", "Relying Party — password JWT + native public client chat-ios")
 System_Ext(shopping, "Shopping System", "Relying Party")
 System_Ext(low_code, "Low Code Platform", "Relying Party")
 

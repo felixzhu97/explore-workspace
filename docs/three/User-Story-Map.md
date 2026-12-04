@@ -1,4 +1,4 @@
-# 用户故事地图 | User Story Map — Explore Three
+# 用户故事地图 | User Story Map — Three
 > Jeff Patton 用户故事地图；正文与验收标准合并于本文（单一文档）。  
 > Jeff Patton user-story map; epics and GWT acceptance criteria live in this single document.  
 > 格式 / Format：Background → `As a` / `I want` / `So that` → Scenario GIVEN-WHEN-THEN（双语 / bilingual）。

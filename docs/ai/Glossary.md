@@ -1,4 +1,4 @@
-# Glossary | Explore AI
+# Glossary | AI
 
 > 统一语言。列仅为 **名称 / Name**、**定义 / Definition**。  
 > 名称：中文在前、英文在后。定义：中文在上、英文换行；定义含举例。

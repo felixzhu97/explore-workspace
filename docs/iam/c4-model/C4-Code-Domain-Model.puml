@@ -4,7 +4,7 @@ hide stereotype
 hide circle
 
 
-title 领域模型 — Explore IAM
+title 领域模型 — IAM
 hide empty members
 
 !include ../../c4-model/legend-stereotype.puml
@@ -405,14 +405,14 @@ package "Federation\n联邦" as pkg_federation {
     +客户端 ID (clientId): String
   }
   note right of OAuthClient
-    公共客户端（explore-ai-ios / explore-chat-ios）：
+    公共客户端（ai-ios / chat-ios）：
     须 PKCE；允许自定义 scheme 的 RedirectUri
-    （com.explore.*://oauth/callback）。
+    （com.lab.*://oauth/callback）。
     范围经 SAS oauth2_registered_client.scopes 持久化。
     --
-    Public clients (explore-ai-ios / explore-chat-ios):
+    Public clients (ai-ios / chat-ios):
     requireProofKey; custom-scheme RedirectUri
-    (com.explore.*://oauth/callback) allowed.
+    (com.lab.*://oauth/callback) allowed.
     Scopes persist via SAS oauth2_registered_client.scopes.
   end note
 }

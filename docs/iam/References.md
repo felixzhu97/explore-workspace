@@ -1,6 +1,6 @@
 # References
 
-Explore IAM — 身份与访问。总册 [../References.md](../References.md)。
+IAM — 身份与访问。总册 [../References.md](../References.md)。
 
 ## 目录
 

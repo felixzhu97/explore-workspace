@@ -1,6 +1,6 @@
 # Guideline
 
-`explore-ml` 为兄弟 Explore 产品提供 Feed 排序、媒体审核、文档 grounding，以及图像 / 视频 / 语音生成——结果必须可度量。用它增强产品 API，禁止把不可测的模型栈塞进每个服务。
+`ml` 为兄弟产品提供 Feed 排序、媒体审核、文档 grounding，以及图像 / 视频 / 语音生成——结果必须可度量。用它增强产品 API，禁止把不可测的模型栈塞进每个服务。
 
 ## Introduction
 
@@ -13,7 +13,7 @@ flowchart LR
     Client[HTTP_client_timeouts]
     Contract[OpenAPI_/api/v1]
   end
-  subgraph app [Explore ML app :8000]
+  subgraph app [ML app :8000]
     Rec[Recommendation]
     Vis[Vision]
     Rag[RAG]

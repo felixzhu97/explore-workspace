@@ -1,6 +1,6 @@
 # References
 
-Explore Chat — 社交与即时通讯。总册 [../References.md](../References.md)；身份 [../iam/References.md](../iam/References.md)。
+Chat — 社交与即时通讯。总册 [../References.md](../References.md)；身份 [../iam/References.md](../iam/References.md)。
 
 ## 目录
 

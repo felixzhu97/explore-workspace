@@ -1,11 +1,11 @@
 @startuml C4-Code-Domain-Model-Integration
 !include ../../c4-model/style.puml
 
-title 系统对接 — Explore Lowcode
+title 系统对接 — Lowcode
 
 !include ../../c4-model/legend-stereotype-integration.puml
 
-package "探索 Lowcode\nExplore Lowcode" {
+package "探索 Lowcode\nLowcode" {
   package "Core Domain\n核心领域" {
     class Page as "Page\n页面" <<Entity>> {
       + 标识 (id)

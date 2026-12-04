@@ -3,12 +3,12 @@
 !include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
 !include ../../c4-model/style-c4.puml
 LAYOUT_WITH_LEGEND()
-title 系统上下文 — Explore Three
+title 系统上下文 — Three
 
 Person(user, "Browser User", "浏览交互式地球仪")
 
-System_Boundary(boundary, "Explore Three") {
-    System(globe_app, "explore-three", "Angular SPA\nThree.js 地球仪与飞线")
+System_Boundary(boundary, "Three") {
+    System(globe_app, "three", "Angular SPA\nThree.js 地球仪与飞线")
 }
 
 System_Ext(vercel, "Vercel", "静态托管与 CDN")

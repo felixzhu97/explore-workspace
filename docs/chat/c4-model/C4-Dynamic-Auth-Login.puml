@@ -7,7 +7,7 @@ participant "Web / Mobile / iOS" as ui <<ui>>
 participant "AuthController" as authCtrl <<java>>
 participant "AuthService" as authSvc <<java>>
 participant "UsersService" as usersSvc <<java>>
-participant "Explore IAM\n:9100" as iam <<java>>
+participant "IAM\n:9100" as iam <<java>>
 participant "JwtAuthenticationFilter\n+ IamUserProvisioner" as jwt <<java>>
 database "H2 / Postgres\nJPA" as db <<db>>
 
@@ -24,7 +24,7 @@ alt Password login (Chat HS JWT)
   ui --> user : 进入主站 / Feed
 else IAM Sign in (native PKCE + Bearer)
   user -> ui : Sign in with IAM
-  ui -> iam : authorize + PKCE\n(explore-chat-ios)
+  ui -> iam : authorize + PKCE\n(chat-ios)
   user -> iam : demo / demo-password
   iam --> ui : code → access_token
   ui -> authCtrl : GET /api/v1/auth/me\nAuthorization: Bearer (IAM)
