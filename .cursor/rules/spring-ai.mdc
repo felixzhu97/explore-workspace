@@ -1,0 +1,28 @@
+---
+description: Spring AI / LLM integration constraints for lab (shared modules, domain purity, demo tools).
+globs: Sources/ai/**,Sources/shared/**,Tests/ai-server/**
+alwaysApply: false
+---
+
+# Spring AI (monorepo)
+
+Use the single skill [`skills/spring-ai/SKILL.md`](../../skills/spring-ai/SKILL.md)
+for ChatClient, RAG, tools, embeddings, vector store, and MCP. Do **not**
+add product-local Spring AI skill or agent copies under `Sources/*/`.
+
+## Placement
+
+- Orchestration and Spring AI types live in `service/` / `infra/` — **never in `domain/`**
+- Cross-product primitives prefer `:shared-llm`, `:shared-tools`, `:shared-mcp`, `:shared-agent`
+- Product code keeps prompts, product-specific tools, and wiring only
+
+## Demo tools
+
+Weather / DateTime (and similar demos) stay behind
+`app.tools.demo.enabled` (off in prod). Do not treat them as dead code.
+
+## Secrets & privacy
+
+- No API keys in source; env / secret store only
+- Do not log prompts, tool payloads, or owner identifiers in clear text
+  beyond existing redaction helpers

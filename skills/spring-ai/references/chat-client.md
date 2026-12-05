@@ -162,11 +162,9 @@ The `ChatClient` fluent API allows you to create a prompt in three distinct ways
 
 ### 2.1 Prompt Initiation Methods
 
-| Method | Description |
-|--------|-------------|
-| `prompt()` | Start with no arguments, build up user, system, and other parts |
-| `prompt(Prompt prompt)` | Accept an existing `Prompt` instance |
-| `prompt(String content)` | Convenience method with user text content |
+- `prompt()` — Start with no arguments, build up user, system, and other parts
+- `prompt(Prompt prompt)` — Accept an existing `Prompt` instance
+- `prompt(String content)` — Convenience method with user text content
 
 ### 2.2 Basic Usage
 
@@ -188,14 +186,12 @@ chatClient.prompt(customPrompt).call().content();
 
 ### 2.3 Message Methods
 
-| Method | Description |
-|--------|-------------|
-| `.user(String/Consumer)` | Add user message(s) |
-| `.system(String/Consumer)` | Add system message(s) |
-| `.messages(List<Message>)` | Add multiple messages |
-| `.options(ChatOptions)` | Set model options |
-| `.tools(Object...)` | Register tools for the call |
-| `.advisors(Advisor/Consumer)` | Add advisors |
+- `.user(String/Consumer)` — Add user message(s)
+- `.system(String/Consumer)` — Add system message(s)
+- `.messages(List<Message>)` — Add multiple messages
+- `.options(ChatOptions)` — Set model options
+- `.tools(Object...)` — Register tools for the call
+- `.advisors(Advisor/Consumer)` — Add advisors
 
 ### 2.4 call() vs stream()
 
@@ -320,16 +316,14 @@ Flux<ChatResponse> chatResponse = chatClient.prompt()
 
 ### 3.7 Summary of call() Return Methods
 
-| Method | Return Type |
-|--------|-------------|
-| `content()` | `String` |
-| `chatResponse()` | `ChatResponse` |
-| `chatClientResponse()` | `ChatClientResponse` |
-| `entity(Class)` | `T` |
-| `entity(ParameterizedTypeReference)` | `T` |
-| `entity(Class, Consumer)` | `T` |
-| `responseEntity(Class)` | `ResponseEntity<T>` |
-| `responseEntity(ParameterizedTypeReference)` | `ResponseEntity<T>` |
+- `content()` — `String`
+- `chatResponse()` — `ChatResponse`
+- `chatClientResponse()` — `ChatClientResponse`
+- `entity(Class)` — `T`
+- `entity(ParameterizedTypeReference)` — `T`
+- `entity(Class, Consumer)` — `T`
+- `responseEntity(Class)` — `ResponseEntity<T>`
+- `responseEntity(ParameterizedTypeReference)` — `ResponseEntity<T>`
 
 ---
 
@@ -483,15 +477,13 @@ class AIController {
 
 ### 5.3 Other Default Configuration
 
-| Method | Description |
-|--------|-------------|
-| `defaultSystem(String/Resource/Consumer)` | Default system message |
-| `defaultUser(String/Resource/Consumer)` | Default user message |
-| `defaultOptions(ChatOptions)` | Default model options |
-| `defaultTools(Object...)` | Default tools available to every request |
-| `defaultToolContext(Map)` | Default context for tool executions |
-| `defaultTemplateRenderer(TemplateRenderer)` | Default template renderer |
-| `defaultAdvisors(Advisor...)` | Default advisors |
+- `defaultSystem(String/Resource/Consumer)` — Default system message
+- `defaultUser(String/Resource/Consumer)` — Default user message
+- `defaultOptions(ChatOptions)` — Default model options
+- `defaultTools(Object...)` — Default tools available to every request
+- `defaultToolContext(Map)` — Default context for tool executions
+- `defaultTemplateRenderer(TemplateRenderer)` — Default template renderer
+- `defaultAdvisors(Advisor...)` — Default advisors
 
 ### 5.4 Runtime Override
 
@@ -642,13 +634,11 @@ ChatMemory chatMemory = MessageWindowChatMemory.builder()
 
 ### 7.3 Other Repository Implementations
 
-| Implementation | Description |
-|----------------|-------------|
-| `JdbcChatMemoryRepository` | JDBC-based persistence |
-| `CassandraChatMemoryRepository` | Apache Cassandra storage |
-| `Neo4jChatMemoryRepository` | Neo4j graph database |
-| `MongoChatMemoryRepository` | MongoDB storage |
-| `RedisChatMemoryRepository` | Redis cache storage |
+- `JdbcChatMemoryRepository` — JDBC-based persistence
+- `CassandraChatMemoryRepository` — Apache Cassandra storage
+- `Neo4jChatMemoryRepository` — Neo4j graph database
+- `MongoChatMemoryRepository` — MongoDB storage
+- `RedisChatMemoryRepository` — Redis cache storage
 
 ### 7.4 Complete Chat Memory Example
 

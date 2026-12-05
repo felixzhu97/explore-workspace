@@ -39,10 +39,8 @@ Tool Calling (also known as **Function Calling**) is a pattern that allows AI mo
 
 ### Two Primary Use Cases
 
-| Category | Description | Examples |
-|----------|-------------|----------|
-| **Information Retrieval** | Augment model knowledge with real-time data | Weather, stock prices, database queries |
-| **Taking Action** | Execute operations in external systems | Send email, create records, trigger workflows |
+- **Information Retrieval** — Description: Augment model knowledge with real-time data; Examples: Weather, stock prices, database queries
+- **Taking Action** — Description: Execute operations in external systems; Examples: Send email, create records, trigger workflows
 
 ### Spring AI 2.0 Key Changes
 
@@ -86,12 +84,10 @@ class DateTimeTools {
 
 ### @Tool Attributes
 
-| Attribute | Description | Default |
-|-----------|-------------|---------|
-| `name` | Tool name (used by model to identify) | Method name |
-| `description` | Human-readable description for the model | Method name |
-| `returnDirect` | Return result directly to client, bypass model | `false` |
-| `resultConverter` | Custom `ToolCallResultConverter` class | `DefaultToolCallResultConverter` |
+- `name` — Description: Tool name (used by model to identify); Default: Method name
+- `description` — Description: Human-readable description for the model; Default: Method name
+- `returnDirect` — Description: Return result directly to client, bypass model; Default: `false`
+- `resultConverter` — Description: Custom `ToolCallResultConverter` class; Default: `DefaultToolCallResultConverter`
 
 ### Tool Parameters with @ToolParam
 
@@ -112,11 +108,9 @@ class WeatherTools {
 
 ### Parameter Annotations
 
-| Annotation | Purpose |
-|------------|---------|
-| `@ToolParam(description = "...")` | Describe the parameter for the model |
-| `@ToolParam(required = false)` | Mark parameter as optional |
-| `@Nullable` | Auto-mark as optional |
+- `@ToolParam(description = "...")` — Describe the parameter for the model
+- `@ToolParam(required = false)` — Mark parameter as optional
+- `@Nullable` — Auto-mark as optional
 
 ### Using Jackson Annotations
 
@@ -626,13 +620,11 @@ System.out.println(chatResponse.getResult().getOutput().getText());
 
 ### Comparison
 
-| Aspect | Auto (Advisor) | User-Controlled |
-|--------|----------------|-----------------|
-| Ease of use | Simple, auto-handled | Manual loop required |
-| Integration | Advisor chain aware | Independent execution |
-| Memory | Built-in support | Manual integration |
-| Customization | Limited | Full control |
-| Use case | Most applications | Advanced scenarios |
+- Ease of use — Auto (Advisor): Simple, auto-handled; User-Controlled: Manual loop required
+- Integration — Auto (Advisor): Advisor chain aware; User-Controlled: Independent execution
+- Memory — Auto (Advisor): Built-in support; User-Controlled: Manual integration
+- Customization — Auto (Advisor): Limited; User-Controlled: Full control
+- Use case — Auto (Advisor): Most applications; User-Controlled: Advanced scenarios
 
 ---
 
@@ -782,10 +774,8 @@ public interface ToolExecutionExceptionProcessor {
 spring.ai.tools.throw-exception-on-error=false
 ```
 
-| Setting | Behavior |
-|---------|----------|
-| `false` (default) | Send error message to model, let it retry/adapt |
-| `true` | Throw exception to caller for handling |
+- `false` (default) — Send error message to model, let it retry/adapt
+- `true` — Throw exception to caller for handling
 
 ### Custom Exception Handler
 
@@ -1141,15 +1131,13 @@ class WeatherTools {
 
 ### Key Interfaces Summary
 
-| Interface | Purpose |
-|-----------|---------|
-| `ToolCallback` | Define tool definition and execution |
-| `ToolDefinition` | Tool name, description, input schema |
-| `ToolMetadata` | Return direct, result converter |
-| `ToolCallingManager` | Execute tool calls, manage lifecycle |
-| `ToolCallingAdvisor` | Advisor-chain tool execution |
-| `ToolContext` | Pass contextual data to tools |
-| `ToolExecutionExceptionProcessor` | Handle execution errors |
+- `ToolCallback` — Define tool definition and execution
+- `ToolDefinition` — Tool name, description, input schema
+- `ToolMetadata` — Return direct, result converter
+- `ToolCallingManager` — Execute tool calls, manage lifecycle
+- `ToolCallingAdvisor` — Advisor-chain tool execution
+- `ToolContext` — Pass contextual data to tools
+- `ToolExecutionExceptionProcessor` — Handle execution errors
 
 ### Property Reference
 

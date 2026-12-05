@@ -16,13 +16,11 @@ Text → "Hello, world!" → [0.123, -0.456, 0.789, ..., 0.234] (1536 dimensions
 
 ### Why Are Embeddings Important?
 
-| Use Case | Description |
-|----------|-------------|
-| **Semantic Search** | Find similar content based on meaning, not just keywords |
-| **Similarity Matching** | Compare documents, products, or user profiles |
-| **Clustering** | Group similar items together in vector space |
-| **RAG (Retrieval-Augmented Generation)** | Ground LLM responses with relevant context |
-| **Recommendation Systems** | Suggest items based on embedding similarity |
+- **Semantic Search** — Find similar content based on meaning, not just keywords
+- **Similarity Matching** — Compare documents, products, or user profiles
+- **Clustering** — Group similar items together in vector space
+- **RAG (Retrieval-Augmented Generation)** — Ground LLM responses with relevant context
+- **Recommendation Systems** — Suggest items based on embedding similarity
 
 ### How Embeddings Work
 
@@ -324,12 +322,10 @@ spring:
 ```
 
 **Supported Models:**
-| Model | Dimensions | Description |
-|-------|------------|-------------|
-| `nomic-embed-text` | 768 | High-quality general-purpose embeddings |
-| `qwen3-embedding:0.6b` | 1024 | Qwen3 Embedding (default local) |
-| `qwen3-embedding:4b` / `:8b` | 2560 / up to 4096 | Larger Qwen3 Embedding variants |
-| `all-minilm` | 384 | Lightweight, fast embeddings |
+- `nomic-embed-text` — Dimensions: 768; Description: High-quality general-purpose embeddings
+- `qwen3-embedding:0.6b` — Dimensions: 1024; Description: Qwen3 Embedding (default local)
+- `qwen3-embedding:4b` / `:8b` — Dimensions: 2560 / up to 4096; Description: Larger Qwen3 Embedding variants
+- `all-minilm` — Dimensions: 384; Description: Lightweight, fast embeddings
 
 **Usage:**
 ```java
@@ -426,11 +422,9 @@ public class EmbeddingConfiguration {
 
 ### Environment Variables
 
-| Variable | Description | Example |
-|----------|-------------|---------|
-| `OPENAI_API_KEY` | OpenAI API key | `sk-...` |
-| `OLLAMA_BASE_URL` | Ollama server URL | `http://localhost:11434` |
-| `AZURE_OPENAI_API_KEY` | Azure OpenAI key | `...` |
+- `OPENAI_API_KEY` — Description: OpenAI API key; Example: `sk-...`
+- `OLLAMA_BASE_URL` — Description: Ollama server URL; Example: `http://localhost:11434`
+- `AZURE_OPENAI_API_KEY` — Description: Azure OpenAI key; Example: `...`
 
 ---
 
@@ -440,13 +434,11 @@ public class EmbeddingConfiguration {
 
 Embedding dimensions represent the length of the vector produced by the embedding model. Different models produce different dimensionalities:
 
-| Model | Dimensions | Use Case |
-|-------|------------|----------|
-| `text-embedding-ada-002` | 1536 | Legacy, general use |
-| `text-embedding-3-small` | 1536 (1536) | Good quality, cost-effective |
-| `text-embedding-3-large` | 3072 (256-3072) | Best quality, higher cost |
-| `nomic-embed-text` | 768 | Local, good quality |
-| `all-minilm-l6-v2` | 384 | Fast, lightweight |
+- `text-embedding-ada-002` — Dimensions: 1536; Use Case: Legacy, general use
+- `text-embedding-3-small` — Dimensions: 1536 (1536); Use Case: Good quality, cost-effective
+- `text-embedding-3-large` — Dimensions: 3072 (256-3072); Use Case: Best quality, higher cost
+- `nomic-embed-text` — Dimensions: 768; Use Case: Local, good quality
+- `all-minilm-l6-v2` — Dimensions: 384; Use Case: Fast, lightweight
 
 ### Dimension Reduction
 
@@ -737,12 +729,10 @@ Flux<EmbeddingResult> stream = reactiveEmbeddingModel.stream(List.of("text"));
 
 ### Provider Selection Guide
 
-| Provider | Best For | Limitations |
-|----------|----------|-------------|
-| **OpenAI** | Production, high quality | Cost, API dependency |
-| **Ollama** | Privacy, local deployment | Slower, requires GPU |
-| **Azure OpenAI** | Enterprise, compliance | Complex setup |
-| **Bedrock** | AWS integration | AWS dependency |
+- **OpenAI** — Best For: Production, high quality; Limitations: Cost, API dependency
+- **Ollama** — Best For: Privacy, local deployment; Limitations: Slower, requires GPU
+- **Azure OpenAI** — Best For: Enterprise, compliance; Limitations: Complex setup
+- **Bedrock** — Best For: AWS integration; Limitations: AWS dependency
 
 ---
 

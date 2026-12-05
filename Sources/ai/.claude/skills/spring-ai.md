@@ -1,1 +1,0 @@
-../../../skills/spring-ai/SKILL.md

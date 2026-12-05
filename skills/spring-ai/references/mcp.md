@@ -50,26 +50,22 @@ The **Model Context Protocol (MCP)** is a standardized protocol that enables AI 
 
 ### Key Components
 
-| Layer | Component | Purpose |
-|-------|-----------|---------|
-| Client/Server | `McpClient` | Manages client-side operations and server connections |
-| Client/Server | `McpServer` | Handles server-side protocol operations and client requests |
-| Session | `McpSession` | Core session management interface |
-| Session | `McpClientSession` | Client-specific session implementation |
-| Session | `McpServerSession` | Server-specific session implementation |
-| Transport | `McpTransport` | JSON-RPC message serialization and deserialization |
+- Client/Server — Component: `McpClient`; Purpose: Manages client-side operations and server connections
+- Client/Server — Component: `McpServer`; Purpose: Handles server-side protocol operations and client requests
+- Session — Component: `McpSession`; Purpose: Core session management interface
+- Session — Component: `McpClientSession`; Purpose: Client-specific session implementation
+- Session — Component: `McpServerSession`; Purpose: Server-specific session implementation
+- Transport — Component: `McpTransport`; Purpose: JSON-RPC message serialization and deserialization
 
 ### MCP Capabilities
 
-| Capability | Description |
-|------------|-------------|
-| **Tools** | Servers expose tools that can be invoked by language models |
-| **Resources** | Standardized way for servers to expose resources to clients |
-| **Prompts** | Standardized way for servers to expose prompt templates |
-| **Completion** | Auto-completion suggestions for prompts and resource URIs |
-| **Logging** | Structured log messages from servers to clients |
-| **Progress** | Progress tracking for long-running operations |
-| **Sampling** | Server-initiated LLM sampling requests |
+- **Tools** — Servers expose tools that can be invoked by language models
+- **Resources** — Standardized way for servers to expose resources to clients
+- **Prompts** — Standardized way for servers to expose prompt templates
+- **Completion** — Auto-completion suggestions for prompts and resource URIs
+- **Logging** — Structured log messages from servers to clients
+- **Progress** — Progress tracking for long-running operations
+- **Sampling** — Server-initiated LLM sampling requests
 
 ---
 
@@ -79,10 +75,8 @@ The **Model Context Protocol (MCP)** is a standardized protocol that enables AI 
 
 Starting with **Spring AI 2.0**, Spring-specific MCP transport implementations have moved from the MCP Java SDK to Spring AI itself.
 
-| Artifact | Old Group ID | New Group ID |
-|----------|--------------|--------------|
-| `mcp-spring-webflux` | `io.modelcontextprotocol.sdk` | `org.springframework.ai` |
-| `mcp-spring-webmvc` | `io.modelcontextprotocol.sdk` | `org.springframework.ai` |
+- `mcp-spring-webflux` — Old Group ID: `io.modelcontextprotocol.sdk`; New Group ID: `org.springframework.ai`
+- `mcp-spring-webmvc` — Old Group ID: `io.modelcontextprotocol.sdk`; New Group ID: `org.springframework.ai`
 
 **Before (Spring AI < 2.0):**
 
@@ -104,29 +98,23 @@ Starting with **Spring AI 2.0**, Spring-specific MCP transport implementations h
 
 ### Package Relocation
 
-| Class | Old Package | New Package |
-|-------|-------------|-------------|
-| `WebFluxSseServerTransportProvider` | `io.modelcontextprotocol.server.transport` | `org.springframework.ai.mcp.server.webflux.transport` |
-| `WebMvcSseServerTransportProvider` | `io.modelcontextprotocol.server.transport` | `org.springframework.ai.mcp.server.webmvc.transport` |
-| `WebFluxSseClientTransport` | `io.modelcontextprotocol.client.transport` | `org.springframework.ai.mcp.client.webflux.transport` |
-| `WebClientStreamableHttpTransport` | `io.modelcontextprotocol.client.transport` | `org.springframework.ai.mcp.client.webflux.transport` |
+- `WebFluxSseServerTransportProvider` — Old Package: `io.modelcontextprotocol.server.transport`; New Package: `org.springframework.ai.mcp.server.webflux.transport`
+- `WebMvcSseServerTransportProvider` — Old Package: `io.modelcontextprotocol.server.transport`; New Package: `org.springframework.ai.mcp.server.webmvc.transport`
+- `WebFluxSseClientTransport` — Old Package: `io.modelcontextprotocol.client.transport`; New Package: `org.springframework.ai.mcp.client.webflux.transport`
+- `WebClientStreamableHttpTransport` — Old Package: `io.modelcontextprotocol.client.transport`; New Package: `org.springframework.ai.mcp.client.webflux.transport`
 
 ### Available Starters
 
 #### Client Starters
 
-| Starter | Transport | Use Case |
-|--------|-----------|----------|
-| `spring-ai-starter-mcp-client` | STDIO, SSE, Streamable-HTTP | Standard servlet-based client |
-| `spring-ai-starter-mcp-client-webflux` | SSE, Streamable-HTTP | Reactive (WebFlux) client for production |
+- `spring-ai-starter-mcp-client` — Transport: STDIO, SSE, Streamable-HTTP; Use Case: Standard servlet-based client
+- `spring-ai-starter-mcp-client-webflux` — Transport: SSE, Streamable-HTTP; Use Case: Reactive (WebFlux) client for production
 
 #### Server Starters
 
-| Starter | Protocol | Type |
-|---------|----------|------|
-| `spring-ai-starter-mcp-server` | STDIO | Synchronous |
-| `spring-ai-starter-mcp-server-webmvc` | SSE, Streamable-HTTP, Stateless | Synchronous |
-| `spring-ai-starter-mcp-server-webflux` | SSE, Streamable-HTTP, Stateless | Reactive (Async) |
+- `spring-ai-starter-mcp-server` — Protocol: STDIO; Type: Synchronous
+- `spring-ai-starter-mcp-server-webmvc` — Protocol: SSE, Streamable-HTTP, Stateless; Type: Synchronous
+- `spring-ai-starter-mcp-server-webflux` — Protocol: SSE, Streamable-HTTP, Stateless; Type: Reactive (Async)
 
 ---
 
@@ -154,11 +142,9 @@ The MCP Client allows Spring AI applications to consume MCP servers. It establis
 
 ### Server Protocols
 
-| Protocol | Description | Property |
-|----------|-------------|----------|
-| **STDIO** | In-process communication via stdin/stdout | `spring.ai.mcp.client.stdio` |
-| **Streamable-HTTP** | HTTP with optional SSE streaming | `spring.ai.mcp.client.streamable-http` |
-| **SSE** | Server-Sent Events for real-time updates | `spring.ai.mcp.client.sse` |
+- **STDIO** — Description: In-process communication via stdin/stdout; Property: `spring.ai.mcp.client.stdio`
+- **Streamable-HTTP** — Description: HTTP with optional SSE streaming; Property: `spring.ai.mcp.client.streamable-http`
+- **SSE** — Description: Server-Sent Events for real-time updates; Property: `spring.ai.mcp.client.sse`
 
 ### Configuration Examples
 
@@ -266,14 +252,12 @@ The MCP Client supports annotation-based handlers for various notifications:
 
 #### Available Client Annotations
 
-| Annotation | Purpose |
-|------------|---------|
-| `@McpLogging` | Handle logging messages from servers |
-| `@McpSampling` | Handle sampling requests (LLM generation) |
-| `@McpProgress` | Handle progress notifications |
-| `@McpElicitation` | Handle user elicitation requests |
-| `@McpToolListChanged` | Handle tool list changes |
-| `@McpResourceListChanged` | Handle resource list changes |
+- `@McpLogging` — Handle logging messages from servers
+- `@McpSampling` — Handle sampling requests (LLM generation)
+- `@McpProgress` — Handle progress notifications
+- `@McpElicitation` — Handle user elicitation requests
+- `@McpToolListChanged` — Handle tool list changes
+- `@McpResourceListChanged` — Handle resource list changes
 
 #### Complete Client Handler Example
 
@@ -407,16 +391,14 @@ public class MultiModelMcpClientHandlers {
 
 ### Client Properties Reference
 
-| Property | Description | Default |
-|----------|-------------|---------|
-| `spring.ai.mcp.client.enabled` | Enable/disable MCP client | `true` |
-| `spring.ai.mcp.client.name` | Client instance name | `spring-ai-mcp-client` |
-| `spring.ai.mcp.client.version` | Client version | `1.0.0` |
-| `spring.ai.mcp.client.type` | SYNC or ASYNC | `SYNC` |
-| `spring.ai.mcp.client.initialized` | Auto-initialize on creation | `true` |
-| `spring.ai.mcp.client.request-timeout` | Request timeout | `20s` |
-| `spring.ai.mcp.client.toolcallback.enabled` | Tool callback integration | `true` |
-| `spring.ai.mcp.client.annotation-scanner.enabled` | Enable annotation scanning | `true` |
+- `spring.ai.mcp.client.enabled` — Description: Enable/disable MCP client; Default: `true`
+- `spring.ai.mcp.client.name` — Description: Client instance name; Default: `spring-ai-mcp-client`
+- `spring.ai.mcp.client.version` — Description: Client version; Default: `1.0.0`
+- `spring.ai.mcp.client.type` — Description: SYNC or ASYNC; Default: `SYNC`
+- `spring.ai.mcp.client.initialized` — Description: Auto-initialize on creation; Default: `true`
+- `spring.ai.mcp.client.request-timeout` — Description: Request timeout; Default: `20s`
+- `spring.ai.mcp.client.toolcallback.enabled` — Description: Tool callback integration; Default: `true`
+- `spring.ai.mcp.client.annotation-scanner.enabled` — Description: Enable annotation scanning; Default: `true`
 
 ---
 
@@ -450,40 +432,32 @@ MCP Servers expose specific capabilities (tools, resources, prompts) to AI clien
 
 ### Server Protocols
 
-| Protocol | Description | Property |
-|----------|-------------|----------|
-| **STDIO** | In-process communication | `spring.ai.mcp.server.stdio=true` |
-| **Streamable-HTTP** | HTTP with optional SSE streaming (replaces SSE) | `spring.ai.mcp.server.protocol=STREAMABLE` |
-| **Stateless** | No session state, ideal for microservices | `spring.ai.mcp.server.protocol=STATELESS` |
-| **SSE** | Server-Sent Events (deprecated, use STREAMABLE) | `spring.ai.mcp.server.protocol=SSE` |
+- **STDIO** — Description: In-process communication; Property: `spring.ai.mcp.server.stdio=true`
+- **Streamable-HTTP** — Description: HTTP with optional SSE streaming (replaces SSE); Property: `spring.ai.mcp.server.protocol=STREAMABLE`
+- **Stateless** — Description: No session state, ideal for microservices; Property: `spring.ai.mcp.server.protocol=STATELESS`
+- **SSE** — Description: Server-Sent Events (deprecated, use STREAMABLE); Property: `spring.ai.mcp.server.protocol=SSE`
 
 ### Server Types
 
-| Type | Description | Property |
-|------|-------------|----------|
-| **SYNC** | Synchronous request-response patterns | `spring.ai.mcp.server.type=SYNC` |
-| **ASYNC** | Non-blocking operations with Reactor | `spring.ai.mcp.server.type=ASYNC` |
+- **SYNC** — Description: Synchronous request-response patterns; Property: `spring.ai.mcp.server.type=SYNC`
+- **ASYNC** — Description: Non-blocking operations with Reactor; Property: `spring.ai.mcp.server.type=ASYNC`
 
 ### Server Annotations
 
-| Annotation | Purpose |
-|------------|---------|
-| `@McpTool` | Mark methods as MCP tools with auto JSON schema generation |
-| `@McpResource` | Provide access to resources via URI templates |
-| `@McpPrompt` | Generate prompt messages for AI interactions |
-| `@McpComplete` | Provide auto-completion for prompts |
-| `@McpToolCallback` | Custom tool callback implementation |
-| `@McpSampling` | Handle sampling requests from clients |
+- `@McpTool` — Mark methods as MCP tools with auto JSON schema generation
+- `@McpResource` — Provide access to resources via URI templates
+- `@McpPrompt` — Generate prompt messages for AI interactions
+- `@McpComplete` — Provide auto-completion for prompts
+- `@McpToolCallback` — Custom tool callback implementation
+- `@McpSampling` — Handle sampling requests from clients
 
 ### Special Parameters
 
-| Parameter | Description |
-|-----------|-------------|
-| `McpSyncRequestContext` / `McpAsyncRequestContext` | Full server context for operations |
-| `McpTransportContext` | Lightweight context for stateless operations |
-| `McpMeta` | Access metadata from MCP requests |
-| `CallToolRequest` | Raw tool request for dynamic schemas |
-| `@McpProgressToken` | Receive progress tokens for long operations |
+- `McpSyncRequestContext` / `McpAsyncRequestContext` — Full server context for operations
+- `McpTransportContext` — Lightweight context for stateless operations
+- `McpMeta` — Access metadata from MCP requests
+- `CallToolRequest` — Raw tool request for dynamic schemas
+- `@McpProgressToken` — Receive progress tokens for long operations
 
 ### Basic Server Example
 
@@ -726,18 +700,16 @@ public class AsyncDataProcessor {
 
 ### Server Properties Reference
 
-| Property | Description | Default |
-|----------|-------------|---------|
-| `spring.ai.mcp.server.name` | Server name | - |
-| `spring.ai.mcp.server.version` | Server version | - |
-| `spring.ai.mcp.server.type` | SYNC or ASYNC | `SYNC` |
-| `spring.ai.mcp.server.protocol` | STREAMABLE, STATELESS, SSE | - |
-| `spring.ai.mcp.server.stdio` | Enable STDIO transport | `false` |
-| `spring.ai.mcp.server.capabilities.tools` | Enable tools | `true` |
-| `spring.ai.mcp.server.capabilities.resources` | Enable resources | `true` |
-| `spring.ai.mcp.server.capabilities.prompts` | Enable prompts | `true` |
-| `spring.ai.mcp.server.capabilities.completion` | Enable completion | `true` |
-| `spring.ai.mcp.server.annotation-scanner.enabled` | Enable annotation scanning | `true` |
+- `spring.ai.mcp.server.name` — Description: Server name; Default: -
+- `spring.ai.mcp.server.version` — Description: Server version; Default: -
+- `spring.ai.mcp.server.type` — Description: SYNC or ASYNC; Default: `SYNC`
+- `spring.ai.mcp.server.protocol` — Description: STREAMABLE, STATELESS, SSE; Default: -
+- `spring.ai.mcp.server.stdio` — Description: Enable STDIO transport; Default: `false`
+- `spring.ai.mcp.server.capabilities.tools` — Description: Enable tools; Default: `true`
+- `spring.ai.mcp.server.capabilities.resources` — Description: Enable resources; Default: `true`
+- `spring.ai.mcp.server.capabilities.prompts` — Description: Enable prompts; Default: `true`
+- `spring.ai.mcp.server.capabilities.completion` — Description: Enable completion; Default: `true`
+- `spring.ai.mcp.server.annotation-scanner.enabled` — Description: Enable annotation scanning; Default: `true`
 
 ---
 
@@ -1480,27 +1452,23 @@ class McpServerIntegrationTest {
 
 ### Server Annotations
 
-| Annotation | Target | Attributes |
-|------------|--------|------------|
-| `@McpTool` | Method | `name`, `description` |
-| `@McpToolParam` | Parameter | `name`, `description`, `required` |
-| `@McpResource` | Method | `uri`, `name`, `description` |
-| `@McpPrompt` | Method | `name`, `description` |
-| `@McpArg` | Parameter | `name`, `required` |
-| `@McpComplete` | Method | `prompt` |
-| `@McpProgressToken` | Parameter | - |
+- `@McpTool` — Target: Method; Attributes: `name`, `description`
+- `@McpToolParam` — Target: Parameter; Attributes: `name`, `description`, `required`
+- `@McpResource` — Target: Method; Attributes: `uri`, `name`, `description`
+- `@McpPrompt` — Target: Method; Attributes: `name`, `description`
+- `@McpArg` — Target: Parameter; Attributes: `name`, `required`
+- `@McpComplete` — Target: Method; Attributes: `prompt`
+- `@McpProgressToken` — Target: Parameter; Attributes: -
 
 ### Client Annotations
 
-| Annotation | Target | Attributes |
-|------------|--------|------------|
-| `@McpLogging` | Method | `clients` |
-| `@McpSampling` | Method | `clients` |
-| `@McpProgress` | Method | `clients` |
-| `@McpElicitation` | Method | `clients` |
-| `@McpToolListChanged` | Method | `clients` |
-| `@McpResourceListChanged` | Method | `clients` |
-| `@McpSampling` | Method | `clients` |
+- `@McpLogging` — Target: Method; Attributes: `clients`
+- `@McpSampling` — Target: Method; Attributes: `clients`
+- `@McpProgress` — Target: Method; Attributes: `clients`
+- `@McpElicitation` — Target: Method; Attributes: `clients`
+- `@McpToolListChanged` — Target: Method; Attributes: `clients`
+- `@McpResourceListChanged` — Target: Method; Attributes: `clients`
+- `@McpSampling` — Target: Method; Attributes: `clients`
 
 ---
 
@@ -1508,19 +1476,15 @@ class McpServerIntegrationTest {
 
 ### Server Transports
 
-| Class | Package | Protocol |
-|-------|---------|----------|
-| `WebMvcSseServerTransportProvider` | `org.springframework.ai.mcp.server.webmvc.transport` | SSE |
-| `WebMvcStreamableServerTransportProvider` | `org.springframework.ai.mcp.server.webmvc.transport` | Streamable-HTTP |
-| `WebMvcStatelessServerTransport` | `org.springframework.ai.mcp.server.webmvc.transport` | Stateless |
-| `WebFluxSseServerTransportProvider` | `org.springframework.ai.mcp.server.webflux.transport` | SSE |
-| `WebFluxStreamableServerTransportProvider` | `org.springframework.ai.mcp.server.webflux.transport` | Streamable-HTTP |
-| `WebFluxStatelessServerTransport` | `org.springframework.ai.mcp.server.webflux.transport` | Stateless |
+- `WebMvcSseServerTransportProvider` — Package: `org.springframework.ai.mcp.server.webmvc.transport`; Protocol: SSE
+- `WebMvcStreamableServerTransportProvider` — Package: `org.springframework.ai.mcp.server.webmvc.transport`; Protocol: Streamable-HTTP
+- `WebMvcStatelessServerTransport` — Package: `org.springframework.ai.mcp.server.webmvc.transport`; Protocol: Stateless
+- `WebFluxSseServerTransportProvider` — Package: `org.springframework.ai.mcp.server.webflux.transport`; Protocol: SSE
+- `WebFluxStreamableServerTransportProvider` — Package: `org.springframework.ai.mcp.server.webflux.transport`; Protocol: Streamable-HTTP
+- `WebFluxStatelessServerTransport` — Package: `org.springframework.ai.mcp.server.webflux.transport`; Protocol: Stateless
 
 ### Client Transports
 
-| Class | Package | Protocol |
-|-------|---------|----------|
-| `StdioClientTransport` | `org.springframework.ai.mcp.client.stdio` | STDIO |
-| `WebFluxSseClientTransport` | `org.springframework.ai.mcp.client.webflux.transport` | SSE |
-| `WebClientStreamableHttpTransport` | `org.springframework.ai.mcp.client.webflux.transport` | Streamable-HTTP |
+- `StdioClientTransport` — Package: `org.springframework.ai.mcp.client.stdio`; Protocol: STDIO
+- `WebFluxSseClientTransport` — Package: `org.springframework.ai.mcp.client.webflux.transport`; Protocol: SSE
+- `WebClientStreamableHttpTransport` — Package: `org.springframework.ai.mcp.client.webflux.transport`; Protocol: Streamable-HTTP
