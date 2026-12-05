@@ -2,9 +2,9 @@
 
 `lab` is the single repository for the products. You clone once, install
 once, and run only what you are working on. It is a pnpm and Gradle
-workspace: product code lives under `Sources/`, shared tooling under
-`scripts/`, local infrastructure under `infrastructure/`, and living
-documentation under `docs/`.
+workspace: product code lives under `Sources/`, Java tests under
+`Tests/`, shared tooling under `scripts/`, local infrastructure under
+`infrastructure/`, and living documentation under `docs/`.
 
 One command starts a product together with the services it needs. Some
 products also need a JDK, Docker Compose hosts, or API keys; follow the

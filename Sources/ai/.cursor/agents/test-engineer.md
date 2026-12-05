@@ -14,7 +14,7 @@ is_background: true
 
 ### Java 测试
 
-**位置**：`src/test/java/com/ai/{module}/`
+**位置**：`Tests/ai-server/src/test/java/com/ai/{module}/`
 
 **命名**：`{ClassName}Test.java`
 
