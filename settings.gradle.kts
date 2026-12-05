@@ -26,7 +26,7 @@ project(":chat-server").projectDir = file("Sources/chat/server")
 include(":portfolio-server")
 project(":portfolio-server").projectDir = file("Sources/portfolio/server")
 
-listOf("architecture", "errors", "identity", "kernel", "provisioning", "llm", "tools", "mcp").forEach { library ->
+listOf("architecture", "errors", "identity", "kernel", "provisioning", "llm", "tools", "mcp", "agent").forEach { library ->
     include(":shared-$library")
     project(":shared-$library").projectDir = file("Sources/shared/$library")
 }

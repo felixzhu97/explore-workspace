@@ -93,8 +93,19 @@ Container_Boundary(rag_domain, "RAG Domain") {
 Container_Boundary(tool_domain, "Tools Domain") {
     Container(tool_controller, "ToolsController", "@RestController", "/api/tools/*")
     Container(tool_service, "ToolService", "Application Service", "工具调用入口")
-    Container(weather_tool, "WeatherTools", "*Tool", "天气查询工具")
+    Container(weather_tool, "WeatherTools", "*Tool", "天气演示工具（产品内）")
     Container(web_search_tool, "SerperWebSearchTool", "*Tool", "Web 搜索 (Serper.dev)")
+    Container(system_tools, "shared-tools system", "library", "Grep/Glob/读写/Bash · app.tools.system")
+}
+
+' ============================================================
+' SHARED AGENT RUNTIME (cross-product libraries)
+' ============================================================
+Container_Boundary(shared_agent_runtime, "Shared Agent Runtime") {
+    Container(shared_llm, "shared-llm", "library", "AgentLoop · ToolEventChannel · LoopChatClientProvider")
+    Container(shared_tools_lib, "shared-tools", "library", "system tools + search SPI")
+    Container(shared_mcp, "shared-mcp", "library", "McpClientGateway port")
+    Container(shared_agent, "shared-agent", "library", "SupervisorRouter · OrchestrationCore · A2A wire")
 }
 
 ' ============================================================
@@ -261,6 +272,9 @@ Rel(jdbc_sess_repo, h2_db, "JPA")
 Rel(jdbc_chat_memory, h2_db, "JDBC")
 Rel(chat_service, deepseek_api, "LLM", "HTTPS")
 Rel(chat_service, prompt_templates, "defaultSystem")
+Rel(chat_service, shared_llm, "AgentLoop / ToolEventChannel")
+Rel(chat_service, shared_tools_lib, "systemToolCallbacks [opt-in]")
+Rel(chat_service, system_tools, "merge callbacks")
 
 Rel(pipeline_controller, pipeline_service, "调用")
 Rel(agent_controller, agent_service, "调用")
@@ -279,6 +293,8 @@ Rel(orchestration_service, worker_invoker, "Worker")
 Rel(agent_registry, prompt_templates, "Agent system prompts")
 Rel(worker_invoker, deepseek_api, "LLM", "HTTPS")
 Rel(supervisor_router, deepseek_api, "LLM", "HTTPS")
+Rel(supervisor_router, shared_agent, "shared SupervisorRouter port")
+Rel(a2a_service, shared_agent, "AgentCardWire shapes")
 
 Rel(rag_controller, rag_app_svc, "调用")
 Rel(rag_app_svc, doc_upload_svc, "上传/删除")
@@ -339,6 +355,7 @@ Rel(tts_gateway, speech_svc, "voices:synthesize", "HTTP :8000")
 Rel(mcp_controller, mcp_server_svc, "调用")
 Rel(mcp_client_controller, mcp_service, "调用")
 Rel(mcp_service, mcp_client_gateway, "MCP 连接")
+Rel(mcp_client_gateway, shared_mcp, "McpClientGateway port")
 
 Rel(module_filter, feature_flag_svc, "查询开关")
 Rel(feature_flag_svc, ld_repo, "读取")
