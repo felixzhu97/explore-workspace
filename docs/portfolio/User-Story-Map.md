@@ -53,7 +53,7 @@ journey
         See settlement status: 3: Ops
 ```
 
-### 运营（Admin）
+### 运营
 
 ```mermaid
 journey

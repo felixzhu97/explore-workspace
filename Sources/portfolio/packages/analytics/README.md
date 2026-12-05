@@ -8,6 +8,5 @@ Shared behavior analytics and A/B testing for FinPulse apps (Portal, Admin, Mobi
 - **Transports**: `createConsoleTransport()`, `createHttpTransport(baseUrl, source)` — events sent to `POST {baseUrl}/analytics/events`.
 - **Events**: Constants in `@lab/portfolio-analytics` (e.g. `PAGE_VIEW`, `LOGIN`, `ORDER_CREATE`, `SCREEN_VIEW`). Backend: `GET /api/v1/analytics/events` for listing (Admin Behavior page).
 
-## A/B (GrowthBook)
-
+## A/B（GrowthBook）
 `createGrowthBook(config)`, `GrowthBookProvider`, `useFeatureIsOn`, `useFeatureValue` from `@lab/portfolio-analytics/react`.

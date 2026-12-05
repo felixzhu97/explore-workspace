@@ -24,7 +24,6 @@
 | 横切 / Common | 跨功能共享的横切能力（如：跨域共享内核（异常、基类））。<br>Cross-functional, shared, cross-cutting capabilities. (e.g. shared cross-cutting kernel (exceptions, bases)). |
 
 ## Pipeline | 工作流（画布 Agent）
-
 | 名称 / Name | 定义 / Definition |
 | ----------- | ----------------- |
 | 技能 / Skill | 可注入对话的指令与能力包（如：/skills 指令包 summarize）。<br>Commands and capability packages that can be injected into conversations. (e.g. /skills instruction pack summarize). |

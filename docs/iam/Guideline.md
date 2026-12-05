@@ -1,6 +1,6 @@
 # Guideline
 
-`iam` 为 Explore 产品与任意依赖方提供身份与访问：标准协议发令牌，按岗位最小授权，结果可审计。用 Spring Boot、Spring Security、Spring Authorization Server 实现控制面——禁止各应用自建登录栈。
+`iam` 为 lab 产品与任意依赖方提供身份与访问：标准协议发令牌，按岗位最小授权，结果可审计。用 Spring Boot、Spring Security、Spring Authorization Server 实现控制面——禁止各应用自建登录栈。
 
 ## Introduction
 
@@ -295,8 +295,8 @@ See [RFC 7644](https://datatracker.ietf.org/doc/html/rfc7644) and
 ```mermaid
 flowchart LR
   IdP[Enterprise_IdP]
-  IAM[Explore_IAM]
-  AI[Explore_AI]
+  IAM[IAM]
+  AI[AI]
   IdP -->|"SCIM write:iam_scim"| IAM
   IAM -->|"SCIM write:ai_scim"| AI
 ```

@@ -1,10 +1,14 @@
 # ai
 
-`ai` is a full-stack platform for conversational AI. You can chat with multiple LLM providers, upload documents for RAG retrieval, call tools (weather, web search, datetime), and run Golden Eval regression checks against chat and RAG quality.
+`ai` is a full-stack platform for conversational AI. You can chat with
+multiple LLM providers, upload documents for RAG retrieval, call tools,
+and run Golden Eval regression checks against chat and RAG quality.
 
-The backend uses Java 25, Spring Boot 4.1, and Spring AI 2.0; the frontend uses Angular 22. A native SwiftUI hello-world app (**AI**) lives under `ios`. Architecture follows `web → application → domain ← infrastructure`. See the [C4 model](../docs/ai/c4-model/) and [Glossary](../docs/ai/Glossary.md) for boundaries and ubiquitous language.
-
-Optional modules—agents, MCP, vision, audio, image generation, metrics, and more—are tracked in the [User Story Map](../docs/ai/User-Story-Map.md).
+The backend uses Java 25, Spring Boot 4.1, and Spring AI 2.0; the
+frontend uses Angular 22. A native SwiftUI hello-world app (**AI**)
+lives under `ios/`. See the [C4 model](../../docs/ai/c4-model/) and
+[Glossary](../../docs/ai/Glossary.md) for boundaries and ubiquitous
+language.
 
 **Live:** [https://www.felixzhu.chat](https://www.felixzhu.chat)
 
@@ -12,21 +16,34 @@ Optional modules—agents, MCP, vision, audio, image generation, metrics, and mo
 
 ### Requirements
 
-You need JDK 25+, Node.js 20+, pnpm 8+, and Git. For local RAG embeddings, install [Ollama](https://ollama.com/) and run `ollama pull qwen3-embedding:0.6b` (re-ingest documents after changing embedding models).
+You need JDK 25+, Node.js 24+, pnpm 11+, and Git. For local RAG
+embeddings, install [Ollama](https://ollama.com/) and run
+`ollama pull qwen3-embedding:0.6b` (re-ingest documents after changing
+embedding models).
 
 ### Initial install
+
+From the lab workspace root:
 
 ```bash
 git clone https://github.com/felixzhu97/lab.git
 cd lab
-cp ai/server/.env.example ai/server/.env   # at minimum set DEEPSEEK_API_KEY
+cp Sources/ai/server/.env.example Sources/ai/server/.env
 pnpm install
-pnpm dev ai   # server http://localhost:9000, web http://localhost:4200
 ```
 
-`pnpm dev ai` also starts Ollama, or reuses one already listening on port 11434. The server reads `ai/server/.env` at startup. Run `pnpm dev ai iam` to sign in with IAM as well.
+Set at least `DEEPSEEK_API_KEY` in `Sources/ai/server/.env`.
 
-### Run your first chat
+### Run your first product
+
+```bash
+pnpm dev ai
+```
+
+This starts the API on port 9000, the web app on port 4200, and Ollama
+(or reuses one already listening on port 11434). The server reads
+`Sources/ai/server/.env` at startup. Run `pnpm dev ai iam` when you
+also need IAM sign-in.
 
 With the backend running:
 
@@ -36,46 +53,59 @@ curl -X POST http://localhost:9000/api/chat \
   -d '{"message": "Hello"}'
 ```
 
-### Stop local services
+Press `Ctrl+C` in the terminal running `pnpm dev ai` to stop. To reset
+local H2 data, remove the directory configured by `H2_URL` (default
+under `server/data/ai`).
 
-Press `Ctrl+C` in the terminal running `pnpm dev ai`. To reset local H2 data, remove the directory configured by `H2_URL` (default under `server/data/ai`).
+### Configuration
 
-## Configuration
+Environment variables override defaults in
+`server/src/main/resources/application.yml`. Do not commit real secrets.
 
-Environment variables override defaults in `server/src/main/resources/application.yml`. Do not commit real secrets.
+- `DEEPSEEK_API_KEY` — required for the default chat and eval path
+- `OPENAI_API_KEY` — optional OpenAI-compatible features
+- `SERPER_API_KEY` — optional web search tool
+- `H2_URL` — optional database URL override
+- `APP_OAUTH_IAM_ISSUER_URI` — IAM issuer (default `http://localhost:9100`)
+  for OAuth Login
+- `SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUERURI` — issuer whose
+  `Authorization: Bearer` tokens are accepted (blank by default, which
+  turns validation off; set `http://localhost:9100` locally). Also
+  enables `/scim/v2/Users` with scope `write:ai_scim`.
 
-- **`DEEPSEEK_API_KEY`** — required for the default chat and eval path
-- **`OPENAI_API_KEY`** — optional OpenAI-compatible features
-- **`SERPER_API_KEY`** — optional web search tool
-- **`H2_URL`** — optional database URL override
-- **`APP_OAUTH_IAM_ISSUER_URI`** — IAM issuer (default `http://localhost:9100`) for OAuth Login
-- **`SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUERURI`** — issuer whose `Authorization: Bearer` tokens are accepted (blank by default, which turns validation off; set `http://localhost:9100` locally). It is separate from the login issuer above, so set both when IAM moves. Set the issuer, not only a JWK set URI, or tokens skip the issuer check. Also enables `/scim/v2/Users`, where IAM provisions, deactivates, and deletes accounts with scope `write:ai_scim` (deleting erases the account's data). Without it, `/scim/v2` denies every request. See [E12 SCIM provisioning](../docs/ai/user-stories/E12-scim-provisioning.md).
-
-See [`.env.example`](.env.example) for the full list.
+See [`.env.example`](server/.env.example) for the full list.
 
 ## Next steps
 
-- Browse the [C4 model](../docs/ai/c4-model/) and [Glossary](../docs/ai/Glossary.md)
-- Browse standards in [Reference](../docs/ai/Reference.md) (workspace index: [docs/Reference.md](../docs/Reference.md))
-- Browse the AI [Guideline](../docs/ai/Guideline.md)
-- Open the native iOS skeleton: [`ios`](ios) (scheme **AI**)
-- Product capabilities on the [User Story Map](../docs/ai/User-Story-Map.md)
-- Deploy: backend on [Render](https://render.com/docs/compute-plans) via [`render.yaml`](../render.yaml); frontend on [Vercel](https://vercel.com) via [`vercel.json`](web/vercel.json) (proxies `/api/*` to Render)
+- Browse the [C4 model](../../docs/ai/c4-model/) and
+  [Glossary](../../docs/ai/Glossary.md).
+- Read standards in [References](../../docs/ai/References.md) and the
+  AI [Guideline](../../docs/ai/Guideline.md).
+- Open the native iOS skeleton under [`ios/`](ios/) (scheme **AI**).
+- Review capabilities on the
+  [User Story Map](../../docs/ai/User-Story-Map.md).
+- Deploy: backend on [Render](https://render.com/docs/compute-plans)
+  via root [`render.yaml`](../../render.yaml); frontend on
+  [Vercel](https://vercel.com) via [`web/vercel.json`](web/vercel.json).
 
-Run unit tests with `./gradlew :ai-server:test` from the workspace root. Run end-to-end tests with `pnpm e2e` in `web/`; it starts the backend on an in-memory H2 database and the web app, or reuses them if they are already running on ports 9000 and 4200.
+Run unit tests with `./gradlew :ai-server:test` from the workspace
+root. Run end-to-end tests with `pnpm e2e` in `web/`.
 
 ## Contributing
 
-See [CONTRIBUTING.md](../CONTRIBUTING.md). Open an issue or pull request on [GitHub](https://github.com/felixzhu97/lab). Keep domain and API names aligned with the [Glossary](../docs/ai/Glossary.md) when changing behavior or docs. Participation is governed by the [Code of Conduct](../CODE_OF_CONDUCT.md).
+Contributions to `ai` are welcome and encouraged. Please see
+[CONTRIBUTING.md](../../CONTRIBUTING.md). Keep domain and API names
+aligned with the [Glossary](../../docs/ai/Glossary.md). Participation
+is governed by the [Code of Conduct](../../CODE_OF_CONDUCT.md).
 
-## Security
-
-Report vulnerabilities as described in [SECURITY.md](../SECURITY.md).
+Report vulnerabilities privately as described in
+[SECURITY.md](../../SECURITY.md).
 
 ## Project status
 
-`ai` is under active development. Modules, APIs, and configuration may change before a 1.0 release.
+`ai` is under active development. Modules, APIs, and configuration may
+change before a 1.0 release.
 
 ## License
 
-[Apache-2.0](../LICENSE) © 2026 Felix Zhu
+[Apache License 2.0](../../LICENSE)

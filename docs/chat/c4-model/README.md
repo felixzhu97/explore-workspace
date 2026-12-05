@@ -8,19 +8,17 @@ Chat 架构视图。源为 `.puml`；PNG 可选。术语见 [Glossary](../../Glo
 
 ## 文件
 
-| 文件                               | 层级       | 说明                                                |
-| ---------------------------------- | ---------- | --------------------------------------------------- |
-| `C1-Context.puml`                  | C1         | 系统上下文（含 IAM）                    |
-| `C2-Container.puml`                | C2         | 容器（Web / Admin / Expo / SwiftUI iOS / Spring / IAM） |
-| `C3-Component.puml`                | C3         | 组件（Web + Expo + iOS + 双轨 JWT）             |
-| `C4-Code-Domain-Model.puml`        | Code       | 领域模型                            |
-| `C4-Code-Domain-Model-Plan.puml`   | Code       | 规划差分（少聚合根、简化命名；绿增/红删）              |
-| `C4-Deployment.puml`               | Deployment | 本地开发（IAM :9100 + Chat :9001）              |
-| `C4-Dynamic-Auth-Login.puml`       | Dynamic    | 密码 HS JWT **或** IAM Sign in（alt）           |
-| `C4-Dynamic-Iam-Sign-In.puml`        | Dynamic    | Chat iOS PKCE → IAM → Bearer `/auth/me`         |
-| `C4-Dynamic-Post-Create-Feed.puml` | Dynamic    | 发帖 → JPA → fan-out → 读帖                         |
-| `C4-Dynamic-Search-FTS.puml`       | Dynamic    | 搜索（JPA LIKE；文件名历史遗留）                    |
-| `style.puml`                       | Shared     | 结构图规范副本（内联用）                            |
+- `C1-Context.puml` — C1: 系统上下文（含 IAM）
+- `C2-Container.puml` — C2: 容器（Web / Admin / Expo / SwiftUI iOS / Spring / IAM）
+- `C3-Component.puml` — C3: 组件（Web + Expo + iOS + 双轨 JWT）
+- `C4-Code-Domain-Model.puml` — Code: 领域模型
+- `C4-Code-Domain-Model-Plan.puml` — Code: 规划差分（少聚合根、简化命名；绿增/红删）
+- `C4-Deployment.puml` — Deployment: 本地开发（IAM :9100 + Chat :9001）
+- `C4-Dynamic-Auth-Login.puml` — Dynamic: 密码 HS JWT **或** IAM Sign in（alt）
+- `C4-Dynamic-Iam-Sign-In.puml` — Dynamic: Chat iOS PKCE → IAM → Bearer `/auth/me`
+- `C4-Dynamic-Post-Create-Feed.puml` — Dynamic: 发帖 → JPA → fan-out → 读帖
+- `C4-Dynamic-Search-FTS.puml` — Dynamic: 搜索（JPA LIKE；文件名历史遗留）
+- `style.puml` — Shared: 结构图规范副本（内联用）
 
 ---
 
@@ -94,8 +92,7 @@ cd docs/c4-model && plantuml -tpng -o png C4-Code-Domain-Model-Plan.puml
 
 密码路径：`POST /api/v1/auth/login` → HS JWT。IAM 路径：native PKCE → Bearer `GET /auth/me`。
 
-### IAM Sign In (native)
-
+### IAM Sign In（native）
 [C4-Dynamic-Iam-Sign-In.puml](C4-Dynamic-Iam-Sign-In.puml)
 
 Chat iOS `IamAuthService` → IAM → Bearer `/api/v1/auth/me` → 主 Tab。
@@ -116,14 +113,12 @@ Chat iOS `IamAuthService` → IAM → Bearer `/api/v1/auth/me` → 主 Tab。
 
 ## 技术栈
 
-| 层           | 要点                                                                                   |
-| ------------ | -------------------------------------------------------------------------------------- |
-| Web / Admin  | Next.js、React、TypeScript；`:4000` / `:4001`                                          |
-| Mobile       | Expo / React Native (`src/main/mobile`)                                                        |
-| API          | Spring Boot；REST / Socket.IO；`:9001`                                         |
-| 持久化       | H2 / Postgres（JPA + Liquibase）                                                       |
-| 旁路（可选） | [ml](https://github.com/felixzhu97/lab) `python_ml/` — 单一应用 `:8000`（recommendation、vision、rag、image_playground、speech、video）；`ML_API_URL` |
-| AI           | 本地 Ollama；AI 经 Spring BFF                                                  |
+- Web / Admin — Next.js、React、TypeScript；`:4000` / `:4001`
+- Mobile — Expo / React Native (`src/main/mobile`)
+- API — Spring Boot；REST / Socket.IO；`:9001`
+- 持久化 — H2 / Postgres（JPA + Liquibase）
+- 旁路（可选） — [ml](https://github.com/felixzhu97/lab) `python_ml/` — 单一应用 `:8000`（recommendation、vision、rag、image_playground、speech、video）；`ML_API_URL`
+- AI — 本地 Ollama；AI 经 Spring BFF
 
 限界上下文（Java）：`auth` / `users` / `post` / `comments` / `chats` / `search` / `notifications` / …
 
@@ -151,13 +146,11 @@ cd docs/c4-model && docker run --rm -v "$PWD":/data plantuml/plantuml -tpng -o p
 - [Guideline](../../Guideline.md)
 - [User Story Map](../../User-Story-Map.md)
 
-## 领域模型（双语 · 必备）
+## 领域模型
 
-| 文件 | 内容 |
-|------|------|
-| `C4-Code-Domain-Model.puml` | 领域模型（字段与行为） |
-| `C4-Code-Domain-Model-Relations.puml` | 关系图（仅结构） |
-| `C4-Code-Domain-Model-Integration.puml` | 系统对接模型 |
-| `C4-Code-Domain-Model-Integration-Relations.puml` | 对接关系图（仅结构） |
+- `C4-Code-Domain-Model.puml` — 领域模型（字段与行为）
+- `C4-Code-Domain-Model-Relations.puml` — 关系图（仅结构）
+- `C4-Code-Domain-Model-Integration.puml` — 系统对接模型
+- `C4-Code-Domain-Model-Integration-Relations.puml` — 对接关系图（仅结构）
 
 文风：标准书面语、断言清晰、删冗。术语：聚合根 / 实体 / 值对象 / 领域事件 / 限界上下文。

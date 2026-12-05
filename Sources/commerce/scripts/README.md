@@ -21,16 +21,13 @@ pnpm dev:server
 
 需安装 Docker。若无 Docker，请确保本机已有 MongoDB 运行于 localhost:27017。
 
-## Seed (MongoDB)
-
+## Seed（MongoDB）
 需配置 `MONGODB_URI`（参考 `.env.example`）。先执行商品种子，再执行用户订单（订单会关联商品）。两种种子执行前会清空现有数据。
 
 默认登录账户（seed:orders-users 会自动创建）:
 
-| 角色 | 邮箱 | 密码 |
-|------|------|------|
-| 管理员 | admin@example.com | Admin123! |
-| 普通用户 | user@example.com | User123! |
+- 管理员 — admin@example.com: Admin123!
+- 普通用户 — user@example.com: User123!
 
 ```bash
 pnpm run seed:products200:dev   # 仅商品 (~200 条)

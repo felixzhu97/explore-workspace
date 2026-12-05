@@ -25,13 +25,13 @@ __test__/
 
 ## Running Tests
 
-### From the web app directory (`src/main/web/`):
+### From the web app directory :
 
 ```bash
 # Run all tests once
 pnpm test
 
-# Run tests in watch mode (default for vitest)
+# Run tests in watch mode
 pnpm test:watch
 
 # Run tests with coverage
@@ -247,7 +247,7 @@ pnpm test --inspect-brk
 # Run with verbose output
 pnpm test --reporter=verbose
 
-# Run tests in UI mode (Vitest feature)
+# Run tests in UI mode
 pnpm test --ui
 ```
 

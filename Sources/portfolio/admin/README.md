@@ -1,5 +1,4 @@
-# FinPulse Admin (React + Vite)
-
+# FinPulse Admin（React + Vite）
 React (Vite) admin analytics console for the FinPulse fintech platform.
 
 ## Prerequisites
@@ -17,7 +16,7 @@ pnpm install
 ## Development
 
 ```bash
-# Start development server (from repo root)
+# Start development server
 pnpm dev
 # or
 pnpm --filter portfolio-admin dev
@@ -29,7 +28,7 @@ pnpm --filter portfolio-admin dev
 ## Build
 
 ```bash
-# Build for production (from repo root)
+# Build for production
 pnpm build
 # or
 pnpm --filter portfolio-admin build

@@ -1,143 +1,70 @@
-# Lowcode
+# lowcode
 
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](../LICENSE)
-[![Next.js](https://img.shields.io/badge/Next.js-16-black.svg)](https://nextjs.org/)
-[![React](https://img.shields.io/badge/React-19-61DAFB.svg)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6.svg)](https://www.typescriptlang.org/)
+`lowcode` is a visual page builder for everyday product work. You can
+compose layouts on a canvas, bind data, theme tokens, and export front-end
+code without standing up a separate design toolchain.
 
-Lowcode brings visual page building into everyday product work. Our mission is to help teams design, compose, and ship interfaces faster—without sacrificing clarity or code quality.
+The Next.js App Router editor lives under `web/`. Source is organized by
+business domain under `web/src/{domain}/`. Shared UI lives in
+`web/src/components/`. See the [Glossary](../../docs/lowcode/Glossary.md)
+for ubiquitous language.
 
 **Live:** [https://low-code-platform-eta.vercel.app/](https://low-code-platform-eta.vercel.app/)
 
-## Table of Contents
+## Get started
 
-- [Features](#features)
-- [Tech Stack](#tech-stack)
-- [Prerequisites](#prerequisites)
-- [Getting Started](#getting-started)
-- [Usage](#usage)
-- [Testing](#testing)
-- [Project Structure](#project-structure)
-- [Deployment](#deployment)
-- [Documentation](#documentation)
-- [Contributing](#contributing)
-- [License](#license)
+### Requirements
 
-## Features
+You need Node.js 24+, pnpm 11+, and Git. No API keys are required for the
+local editor.
 
-| Area | Capability |
-|------|------------|
-| **Canvas** | Drag-and-drop layout, component tree, properties panel, responsive device preview |
-| **Components** | Built-in UI kit, charts, forms; custom component builder and grouping |
-| **Data** | Data sources, binding, and table / list / card style views |
-| **Theme** | Theme tokens and animation editor |
-| **Templates** | Gallery of page templates to start from |
-| **Export** | Export designed pages as front-end code |
-| **Persistence** | Local project state via browser LocalStorage; undo / redo history |
+### Initial install
 
-## Tech Stack
+From the lab workspace root:
 
-| Layer | Choice |
-|-------|--------|
-| App | Next.js 16 (App Router), React 19, TypeScript |
-| UI | Tailwind CSS, Radix UI, Lucide |
-| DnD | React DnD |
-| State | Zustand |
-| Charts | Recharts |
-| Forms | React Hook Form + Zod |
-| Tests | Vitest + Testing Library |
+```bash
+git clone https://github.com/felixzhu97/lab.git
+cd lab
+pnpm install
+```
 
-Source is organized by **business domain** under `src/{domain}/` (UI, stores, and helpers colocated). Shared UI lives in `src/components/`, shared hooks in `src/hooks/`, and shared utilities in `src/lib/`. See [Glossary](../docs/lowcode/Glossary.md) and the local skill
-[`lowcode-architecture`](~/.cursor/skills/reference/lab/lowcode-architecture.md).
-
-## Prerequisites
-
-| Tool | Version |
-|------|---------|
-| Node.js | 18+ |
-| pnpm | latest recommended |
-| Git | latest |
-
-No API keys are required for the local editor.
-
-## Getting Started
-
-**Monorepo (lab root):**
+### Run your first product
 
 ```bash
 pnpm dev lowcode
 ```
 
-Opens the editor at [http://localhost:3020](http://localhost:3020).
+This opens the editor at http://localhost:3020.
 
-**Product-only:**
+Product-only:
 
 ```bash
-cd web
+cd Sources/lowcode/web
 pnpm install
 pnpm dev
 ```
 
-## Usage
+## Next steps
 
-1. Drag a component from the left **Component Panel** onto the **Canvas**.
-2. Select the component and edit props in the right **Properties** panel.
-3. Use **Preview** (and device controls) to inspect the result.
-4. Optionally apply a **Template**, adjust **Theme**, bind **Data**, or **Export** code.
-
-## Testing
-
-```bash
-pnpm test
-pnpm test:coverage
-```
-
-## Project Structure
-
-```
-lowcode/
-├── src/
-│   ├── app/                 # Next.js App Router shell
-│   ├── canvas/              # Canvas UI, store, hooks
-│   ├── component/           # Factory, panel, renderer, stores
-│   ├── template/ theme/ data/ chart/ form/ export/ collaboration/
-│   ├── components/          # Shared UI kit + chrome
-│   ├── hooks/               # Shared hooks
-│   └── lib/                 # utils, persistence, history, store facade
-└── public/
-```
-
-## Deployment (docs only)
-
-| Setting | Value |
-|---------|-------|
-| Vercel Root Directory (monorepo) | `lowcode/web` |
-| Config | [`web/vercel.json`](web/vercel.json) |
-
-Do not change live Vercel project settings from this repo until cutover.
-
-| Target | Notes |
-|--------|--------|
-| [Vercel](https://vercel.com) | Recommended for Next.js; import the GitHub repo and deploy |
-| Self-hosted | `pnpm build` then `pnpm start` (binds to the host `PORT` when set) |
-
-## Documentation
-
-| Doc | Link |
-|-----|------|
-| C4 model | [docs/c4-model/](../docs/lowcode/c4-model/) |
-| Glossary | [docs/Glossary.md](../docs/lowcode/Glossary.md) |
-| Reference | [docs/Reference.md](../docs/lowcode/Reference.md) |
-| User story map | [docs/User-Story-Map.md](../docs/lowcode/User-Story-Map.md) |
-
-[C1-Context.puml](../docs/lowcode/c4-model/C1-Context.puml)
-
-[C2-Container.puml](../docs/lowcode/c4-model/C2-Container.puml)
+- Browse the [Glossary](../../docs/lowcode/Glossary.md),
+  [References](../../docs/lowcode/References.md), and
+  [C4 model](../../docs/lowcode/c4-model/).
+- Review the [User Story Map](../../docs/lowcode/User-Story-Map.md).
 
 ## Contributing
 
-Issues and pull requests are welcome. Use the repository [pull request template](web/.github/pull_request_template.md) (why paragraph, References, Jira link).
+Contributions to `lowcode` are welcome and encouraged. Please see
+[CONTRIBUTING.md](../../CONTRIBUTING.md). Participation is governed by
+the [Code of Conduct](../../CODE_OF_CONDUCT.md).
+
+Report vulnerabilities privately as described in
+[SECURITY.md](../../SECURITY.md).
+
+## Project status
+
+`lowcode` is under active development. Canvas features and export
+shapes may change before a 1.0 release.
 
 ## License
 
-[Apache-2.0](../LICENSE) © Felix
+[Apache License 2.0](../../LICENSE)

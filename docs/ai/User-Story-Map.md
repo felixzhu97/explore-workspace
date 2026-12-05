@@ -8,7 +8,7 @@
 | 角色 / Role | 说明 / Description |
 |------|------|
 | 最终用户 / End User | 在浏览器中使用对话、RAG、媒体与工具能力 / Uses chat, RAG, media, and tools in the browser |
-| 访客 / Guest | 未登录使用 ExploreAI；会话按浏览器隔离 / Uses ExploreAI without login; sessions isolated per browser |
+| 访客 / Guest | 未登录使用 AI；会话按浏览器隔离 / Uses AI without login; sessions isolated per browser |
 | QA 工程师 / QA Engineer | 在 Eval 页评估回答质量 / Evaluates answer quality on the Eval page |
 | 管理员 / Admin | 查看 AI 指标与域健康 / Views AI metrics and domain health |
 | 业务分析师 / Business Analyst | 使用 Multi-Agent 工作台与研判输出 / Uses the multi-agent workbench and research outputs |
@@ -98,7 +98,7 @@ journey
 | [US-03c](#us-03c-聊天中的结构图) 聊天结构图 | | | | | | | |
 | [US-03d](#us-03d-聊天中的丰富数据图) 丰富数据图 | | | | | | | |
 
-### 已实现（商业化增量）
+### 已实现
 
 | 故事 |
 |------|
@@ -118,7 +118,7 @@ journey
 | | [US-21](#us-21-tools-天气查询) Tools 天气 | |
 | | [US-22](#us-22-supervisor-自动路由) Supervisor | |
 
-### 未来（规划中）
+### 未来
 
 | 企业与 Lab |
 |------------|
@@ -686,7 +686,6 @@ journey
 ---
 
 ### US-10 文本转语音（TTS） / Text-to-speech (TTS)
-
 **As a** 最终用户 / End user  
 **I want** 将文本合成为语音并播放或下载 / synthesize speech from text and play or download it  
 **So that** 我可以用听觉方式消费 AI 输出内容 / I can consume AI output by listening
@@ -711,7 +710,6 @@ journey
 ---
 
 ### US-11 流式语音识别（ASR） / Streaming speech recognition (ASR)
-
 **As a** 最终用户 / End user  
 **I want** 通过麦克风实时将语音转写为文字 / transcribe my speech to text in real time via the microphone  
 **So that** 我可以用语音输入与 AI 交互 / I can interact with the AI using voice input
@@ -737,7 +735,6 @@ journey
 ---
 
 ### US-11b iOS 原生语音对话 / Native voice conversation (iOS)
-
 **As a** 最终用户 / End user  
 **I want** 在 AI iOS 客户端用实时语音与助手对话 / talk to the assistant hands-free on the AI iOS app  
 **So that** 我可以边说边听，无需打字 / I can speak and listen without typing

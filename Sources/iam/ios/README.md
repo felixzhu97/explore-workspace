@@ -1,40 +1,29 @@
-# IAM iOS (SwiftUI)
+# IAM iOS（SwiftUI）
+Native SwiftUI hello-world for IAM. Use it to exercise sign-in flows
+against a local Authorization Server.
 
-Native hello-world shell for IAM. Authorization Code + login for
-relying parties still run on the Authorization Server (`:9100`).
+## Get started
 
-## Requirements
+### Requirements
 
-- Xcode 16+
-- iOS 17+ simulator or device
-- Local IAM API: `./gradlew bootRun` (issuer `http://localhost:9100`)
+You need Xcode 16+ / [XcodeGen](https://github.com/yonaskolb/XcodeGen),
+iOS 17+, and local IAM on port 9100.
 
-## Open
+### Open the project
+
+From the lab workspace root:
 
 ```bash
-cd src/main/ios
+cd Sources/iam/ios
+xcodegen generate
 open IAM.xcodeproj
 ```
 
-## Demo login
+## Next steps
 
-- Username: `demo`
-- Password: `demo-password`
+- Product overview: [`../README.md`](../README.md)
+- Living docs: [`../../../docs/iam/`](../../../docs/iam/)
 
-Seeded public clients (PKCE required):
+## Contributing
 
-| client_id | redirect |
-| --- | --- |
-| `ai-ios` | `com.lab.ai://oauth/callback` |
-| `chat-ios` | `com.lab.chat://oauth/callback` |
-
-## Test
-
-```bash
-cd src/main/ios
-xcodebuild test -scheme IAM \
-  -destination 'platform=iOS Simulator,name=iPhone 16' \
-  CODE_SIGNING_ALLOWED=NO
-```
-
-Bundle ID: `com.lab.iam`
+See [CONTRIBUTING.md](../../../CONTRIBUTING.md).

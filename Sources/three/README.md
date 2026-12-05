@@ -1,67 +1,66 @@
-# Three
+# three
 
-An interactive 3D globe visualization built with Three.js and Angular, featuring
-twinkling land dots and animated flying lines between geographic coordinates.
+`three` is an interactive 3D globe you can rotate, with twinkling land
+dots and animated flying lines between geographic coordinates. It is
+built with Angular and Three.js.
 
-Package / repo: `three`.
+The app lives under `web/`. Living docs live under
+[`docs/three/`](../../docs/three/).
 
-## Features
+## Get started
 
-- **Interactive Globe**: Click and drag to rotate the globe, with dots extruding outward for a scattered effect
-- **Twinkling Dots**: Stars twinkle independently using custom shaders
-- **Flying Lines**: Animated curved paths connecting global locations with texture-based effects
-- **Land Mass Visualization**: Dots cluster to form recognizable continent shapes
+### Requirements
 
-## Tech Stack
+You need Node.js 24+ (see `web/.nvmrc`), pnpm 11+, and Git.
 
-- Angular 22 — UI, routing, services
-- Three.js — 3D rendering
-- GSAP — drag extrusion tweens
-- Tailwind CSS v4 — layout utilities
-- Custom GLSL shaders — twinkling and scatter effects
+### Initial install
 
-## Getting Started
+From the lab workspace root:
 
-Requires Node.js ≥ 22.22.3 (see `web/.nvmrc`).
+```bash
+git clone https://github.com/felixzhu97/lab.git
+cd lab
+pnpm install
+```
 
-**Monorepo (lab root):**
+### Run your first product
 
 ```bash
 pnpm dev three
 ```
 
-Opens the globe at [http://localhost:4230](http://localhost:4230).
+This opens the globe at http://localhost:4230.
 
-**Product-only:**
+Product-only:
 
 ```bash
-cd web
+cd Sources/three/web
 pnpm install
 pnpm exec ng serve --host 0.0.0.0 --port 4230
 ```
 
-## Deployment (docs only)
+## Next steps
 
-| Setting | Value |
-|---------|-------|
-| Vercel Root Directory | `three/web` |
-| Config | [`web/vercel.json`](web/vercel.json) |
+- Browse the [Glossary](../../docs/three/Glossary.md),
+  [References](../../docs/three/References.md), and
+  [C4 model](../../docs/three/c4-model/).
+- Review the [User Story Map](../../docs/three/User-Story-Map.md).
+- Open spatial goals under [`docs/three/goals/`](../../docs/three/goals/).
 
-Do not change live Vercel project settings from this repo until cutover.
+## Contributing
 
-## Docs
+Contributions to `three` are welcome and encouraged. Please see
+[CONTRIBUTING.md](../../CONTRIBUTING.md). Participation is governed by
+the [Code of Conduct](../../CODE_OF_CONDUCT.md).
 
-- [Glossary](../docs/three/Glossary.md) — ubiquitous language
-- [Reference](../docs/three/Reference.md) — standards and vendor docs
-- [C4 model](../docs/three/c4-model/) — context / container / component / domain / deployment
-- [User Story Map](../docs/three/User-Story-Map.md) — journeys and epics
-- [Contributing](../CONTRIBUTING.md) — how to develop and open PRs
-- [Code of Conduct](../CODE_OF_CONDUCT.md) — community standards
-- [Security](../SECURITY.md) — how to report vulnerabilities
-- [License](../LICENSE) — Apache-2.0
+Report vulnerabilities privately as described in
+[SECURITY.md](../../SECURITY.md).
 
-## References
+## Project status
 
-Inspired by GitHub & Stripe's WebGL globe implementations.
+`three` is under active development. Rendering paths and deploy roots
+may change before a 1.0 release.
 
-View live: [https://three-explore-xi.vercel.app/](https://three-explore-xi.vercel.app/)
+## License
+
+[Apache License 2.0](../../LICENSE)
