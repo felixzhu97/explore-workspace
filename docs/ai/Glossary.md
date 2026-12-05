@@ -42,14 +42,14 @@
 | 日程时间规则 / Schedule Timing | 调度的时间安排（如：TZ=Asia/Shanghai + Cron）。<br>Scheduling. (e.g. TZ=Asia/Shanghai + Cron). |
 | Cron 计算 / Cron Schedule | 基于 cron 的调度表达式（如：0 9 * * MON-FRI）。<br>Cron-based scheduling expression. (e.g. 0 9 * * MON-FRI). |
 | 邮件网关 / Email Gateway | 发送电子邮件的出站网关（如：Resend 发通知邮件）。<br>Outbound gateway for sending emails. (e.g. Resend sends notification email). |
-| 编排服务 / Pipeline Orchestration | 调度流水线节点执行的过程（如：编排执行画布 DAG）。<br>The process of scheduling the execution of pipeline nodes. (e.g. orchestrate canvas DAG execution). |
-| Supervisor 路由 / Supervisor Router | 监督并路由子任务的组件（如：监督者分派子任务）。<br>Components that supervise and route subtasks. (e.g. supervisor assigns subtasks). |
-| Worker 调用器 / Worker Agent Invoker | 调用工作者智能体的组件（如：执行子任务的 Worker）。<br>Components for invoking worker agents. (e.g. Worker that runs subtasks). |
+| 编排服务 / Pipeline Orchestration | 调度流水线节点执行的过程（如：编排执行画布 DAG）。产品编排入口在 `PipelineOrchestrationService`；跨产品纯编排核在 `:shared-agent` 的 `OrchestrationCore`。<br>The process of scheduling pipeline node execution (e.g. canvas DAG). Product entry is `PipelineOrchestrationService`; the Owner-free orchestration core lives in `:shared-agent` `OrchestrationCore`. |
+| Supervisor 路由 / Supervisor Router | 监督并路由子任务的组件。共享端口与启发式实现在 `:shared-agent`（`com.lab.agent`）；AI 产品的 LLM 路由仍为 `SpringAiSupervisorRouter`。<br>Components that supervise and route subtasks. Shared port and heuristic live in `:shared-agent` (`com.lab.agent`); the AI product LLM router remains `SpringAiSupervisorRouter`. |
+| Worker 调用器 / Worker Agent Invoker | 调用工作者智能体的组件（如：执行子任务的 Worker）。共享端口为 `WorkerInvoker`（id + 提示词 + 任务文本）；产品侧仍用带 `AgentDefinition` 的 `WorkerAgentInvoker`。<br>Components for invoking worker agents. Shared port is `WorkerInvoker` (id + prompt + task text); the product keeps `WorkerAgentInvoker` with `AgentDefinition`. |
 | Agent 门面服务 / Agent Service | 提供智能体能力的应用服务（如：Agent 门面/提示词）。<br>An application service that exposes agent capabilities. (e.g. Agent facade/prompts). |
 | 默认 Agent 类型 / Default Agent Type | 默认选用的智能体类型（如：research Agent 配置）。<br>The default agent type. (e.g. research Agent config). |
 | 工具标记过滤器 / Tool Call Markup Filter | 过滤工具调用标记的过滤器（如：过滤输出中的工具标记）。<br>Filter for tool call tags. (e.g. filter tool markup from output). |
 | 工具循环守卫 / Tool Call Loop Guard | 限制工具调用循环次数的保护（如：阻断工具死循环）。<br>Protection that limits the number of tool call cycles. (e.g. block tool call loops). |
-| 路由计划 / Routing Plan | 任务路由的计划（如：意图 → 子 Agent 计划）。<br>Planning for task routing. (e.g. intent → sub-agent plan). |
+| 路由计划 / Routing Plan | 任务路由的计划（如：意图 → 子 Agent 计划）。共享形状在 `com.lab.agent.domain.RoutingPlan`（worker id 字符串）；产品 Pipeline 域另有带 `AgentType` 的路由计划。<br>Planning for task routing (e.g. intent → sub-agent plan). Shared shape is `com.lab.agent.domain.RoutingPlan` (worker id strings); the product Pipeline domain keeps an `AgentType`-typed plan. |
 | Agent 交接 / Agent Handoff | 将任务移交给另一智能体（如：销售 → 支持 Agent）。<br>Transfer the task to another agent. (e.g. sales → support Agent). |
 | Agent 提示词目录 / Agent Prompt Catalog | 智能体提示模板目录（如：提示词模板目录）。<br>A catalog of agent prompt templates. (e.g. prompt template catalog). |
 | 内置技能 / Bundled Skill | 预置打包的技能（如：内置 summarize 技能）。<br>Pre-packaged skills. (e.g. built-in summarize skill). |
@@ -67,12 +67,16 @@
 | 工具对话 / Tool Chat | 具备工具调用能力的对话（如：带 tools 的多轮对话）。<br>Conversations with tool-calling capabilities. (e.g. multi-turn chat with tools). |
 | 工具结果 / Tool Result | 工具执行返回的结果（如：function 返回 JSON）。<br>The result returned by the tool execution. (e.g. function returns JSON). |
 | 工具回调注册表 / Tool Callback Registry | 工具名到回调实现的注册表（如：名称 → ToolCallback）。<br>Registry of tool names to callback implementations. (e.g. name → ToolCallback). |
-| 文档搜索工具 / Document Search Tool | 用于文档检索的工具（如：检索「年假」相关块）。<br>Tools for document retrieval. (e.g. retrieve chunks about "annual leave"). |
+| Agent 循环 / Agent Loop | 多轮工具调用的共享回合核（`:shared-llm` `AgentLoop`）：轮次上限、可选压缩、经产品 `LoopChatClientProvider` 取 ChatClient（如：默认最多 8 轮工具）。<br>Shared multi-round tool-calling turn (`:shared-llm` `AgentLoop`): max rounds, optional compression, ChatClient via product `LoopChatClientProvider` (e.g. default max 8 tool rounds). |
+| 工具事件通道 / Tool Event Channel | 按会话/请求 id 绑定的工具与来源 JSON 事件槽（`com.lab.llm.channel.ToolEventChannel`），供 SSE 推送（如：tool_call / tool_result）。<br>Session/request-scoped sink for tool and source JSON events (`com.lab.llm.channel.ToolEventChannel`) for SSE (e.g. tool_call / tool_result). |
+| 系统工具 / System Tools | 沙箱内通用编码能力：Grep/Glob/读写/受限 Bash（`:shared-tools`）；默认关闭，需 `app.tools.system.enabled` 与 `allow-roots`；写与 shell 另需显式开启。<br>Sandboxed coding tools: Grep/Glob/read/write/allowlisted Bash (`:shared-tools`); off by default until `app.tools.system.enabled` and `allow-roots`; write and shell are separate opt-ins. |
+| 路径沙箱 / Path Sandbox | 将用户路径解析到 `allow-roots` 内并拒绝逃逸（如：拒绝 `/tmp/outside`）。<br>Resolves user paths into `allow-roots` and rejects escapes (e.g. reject `/tmp/outside`). |
+| 文档搜索工具 / Document Search Tool | 用于文档检索的工具；共享 SPI 在 `com.lab.tools.spi`，RAG 实现留在产品（如：检索「年假」相关块）。<br>Tools for document retrieval; shared SPI in `com.lab.tools.spi`, RAG impl stays in the product (e.g. retrieve chunks about "annual leave"). |
 | RAG 搜索工具 / RAG Search Tool | 在 RAG 知识库中检索的工具（如：检索「年假」相关块）。<br>Tools for retrieving information from the RAG knowledge base. (e.g. retrieve chunks about "annual leave"). |
 | 文档检索 / Document Search | 在文档集合中检索相关内容（如：检索「年假」相关块）。<br>Retrieve relevant content from a collection of documents. (e.g. retrieve chunks about "annual leave"). |
-| 天气工具 / Weather Tool | 查询天气信息的工具（如：「北京今天天气」）。<br>A tool for checking weather information. (e.g. "Beijing weather today"). |
-| 时间工具 / DateTime Tool | 提供权威日期时间的工具（如：「现在几点」）。<br>A tool that provides authoritative date and time. (e.g. "What time is it now"). |
-| 网页搜索工具 / Web Search Tool | 用于检索公开网页的工具（如：「最新汇率」）。<br>A tool for retrieving publicly available web pages. (e.g. "latest exchange rate"). |
+| 天气工具 / Weather Tool | 查询天气信息的演示工具，仅注册于 AI 产品（如：「北京今天天气」）。<br>Demo weather tool registered only in the AI product (e.g. "Beijing weather today"). |
+| 时间工具 / DateTime Tool | 提供权威日期时间的演示工具，仅注册于 AI 产品（如：「现在几点」）。<br>Demo date/time tool registered only in the AI product (e.g. "What time is it now"). |
+| 网页搜索工具 / Web Search Tool | 用于检索公开网页的工具；共享 SPI 在 `com.lab.tools.spi`，Serper 实现留在产品（如：「最新汇率」）。<br>A tool for retrieving public web pages; shared SPI in `com.lab.tools.spi`, Serper impl stays in the product (e.g. "latest exchange rate"). |
 
 ## Image Generation | 图像生成
 
@@ -238,8 +242,8 @@
 
 | 名称 / Name | 定义 / Definition |
 | ----------- | ----------------- |
-| MCP 服务端 / MCP Server | 提供 MCP 能力的服务端。<br>The server-side that provides MCP capabilities. |
-| MCP 客户端 / MCP Client | 连接 MCP 服务端的客户端。<br>Client connecting to the MCP server. |
+| MCP 服务端 / MCP Server | 提供 MCP 能力的服务端（产品 HTTP / Spring AI MCP Server；不进 shared）。<br>The server-side that provides MCP capabilities (product HTTP / Spring AI MCP Server; not shared). |
+| MCP 客户端 / MCP Client | 连接 MCP 服务端的客户端。共享端口在 `:shared-mcp`（`McpClientGateway`）；产品适配器桥接既有 registry。<br>Client connecting to the MCP server. Shared port is `:shared-mcp` (`McpClientGateway`); the product adapter bridges the existing registry. |
 | MCP 工具 / MCP Tool | 通过 MCP 暴露的工具。<br>Tools exposed through MCP. |
 | MCP 工具定义 / MCP Tool Definition | MCP 工具的名称与参数定义。<br>Names and parameter definitions of MCP tools. |
 | MCP 会话 / MCP Session | MCP 交互的会话（如：一次 MCP 工具会话）。<br>Session for MCP interaction. (e.g. one MCP tool session). |
@@ -251,7 +255,7 @@
 | 名称 / Name | 定义 / Definition |
 | ----------- | ----------------- |
 | A2A 服务端 / A2A Server | 实现 A2A 协议的服务端。<br>Implements the server side of the A2A protocol. |
-| Agent 名片 / Agent Card | 描述智能体能力与端点的名片。<br>A business card describing the agent's capabilities and endpoints. |
+| Agent 名片 / Agent Card | 描述智能体能力与端点的名片。无 Owner 的线模型在 `:shared-agent` `AgentCardWire`；产品 `AgentCard` / HTTP 仍含目录与 Owner 上下文。<br>A card describing agent capabilities and endpoints. Owner-free wire shape is `:shared-agent` `AgentCardWire`; product `AgentCard` / HTTP still carry catalog and Owner context. |
 | A2A 技能 / A2A Skill | A2A 智能体声明的技能。<br>Skills declared by the A2A agent. |
 | A2A 任务 / A2A Task | A2A 协议中的任务单元。<br>Task unit in the A2A agreement. |
 | A2A 消息 / A2A Message | A2A 协议中的消息。<br>Messages in the A2A agreement. |

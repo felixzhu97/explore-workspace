@@ -35,10 +35,14 @@ AI — 对话与智能体。总册 [../References.md](../References.md)；身份
 6. **A2A** — Agent 发现与任务协作。
    https://a2a-protocol.org/
 
-7. **SSE** — 服务端单向事件流。
+7. **Shared Agent runtime** — 跨产品 Agent 循环、系统工具、MCP client 端口与 Supervisor 编排核（`:shared-llm` / `:shared-tools` / `:shared-mcp` / `:shared-agent`）。
+   实现边界：[`../../Sources/shared/README.md`](../../Sources/shared/README.md)
+   Spring AI Tools：https://docs.spring.io/spring-ai/reference/api/tools.html
+
+8. **SSE** — 服务端单向事件流。
    https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events
 
-8. **Prompt injection** — 输入劫持模型与工具权限。
+9. **Prompt injection** — 输入劫持模型与工具权限。
    https://owasp.org/www-project-top-10-for-large-language-model-applications/
 
 ## 规范性引用文件

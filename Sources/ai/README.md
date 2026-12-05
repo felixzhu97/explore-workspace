@@ -5,8 +5,11 @@ multiple LLM providers, upload documents for RAG retrieval, call tools,
 and run Golden Eval regression checks against chat and RAG quality.
 
 The backend uses Java 25, Spring Boot 4.1, and Spring AI 2.0; the
-frontend uses Angular 22. A native SwiftUI hello-world app (**AI**)
-lives under `ios/`. See the [C4 model](../../docs/ai/c4-model/) and
+frontend uses Angular 22. Shared Agent runtime
+(`:shared-llm`, `:shared-tools`, `:shared-mcp`, `:shared-agent`) is
+documented in [`../shared/README.md`](../shared/README.md). A native
+SwiftUI hello-world app (**AI**) lives under `ios/`. See the
+[C4 model](../../docs/ai/c4-model/) and
 [Glossary](../../docs/ai/Glossary.md) for boundaries and ubiquitous
 language.
 

@@ -35,6 +35,10 @@ Container_Boundary(backend, "AI Platform Backend (Spring Boot)") {
     Component(scim_sec, "ScimSecurityConfig", "security", "@Order(0) · Bearer SCOPE_write:ai_scim · SCIM error bodies")
     Component(scim_app, "ScimAccountService", "service", "Provisioned Account CRUD · If-Match → 412 · DELETE → OwnerErasureService")
     Component(scim_shared, "shared/provisioning", "library", "SCIM JSON converter · filter translator · meta / ETag · error bodies · provisioning contract")
+    Component(shared_llm, "shared-llm", "library", "AgentLoop · ToolEventChannel · LoopChatClientProvider")
+    Component(shared_tools, "shared-tools", "library", "system Grep/Glob/IO/Bash · search SPI")
+    Component(shared_mcp_lib, "shared-mcp", "library", "McpClientGateway · tool callback source")
+    Component(shared_agent_lib, "shared-agent", "library", "SupervisorRouter · OrchestrationCore · A2A wire")
 
     Component(chat_app, "Chat + RAG services", "service", "ChatService / RagChatService / DocumentUploadService / DocumentSearchService")
     Component(pipeline_app, "Pipeline + Automation", "service", "PipelineService / PipelineOrchestrationService / PipelineTemplateService / AutomationService")
@@ -50,8 +54,8 @@ Container_Boundary(backend, "AI Platform Backend (Spring Boot)") {
 
     Component(chat_infra, "chat infra", "infra", "JPA session metadata + ChatMemory")
     Component(rag_infra, "rag infra", "infra", "H2 vector · ETL · Ollama embed")
-    Component(pipeline_infra, "pipeline infra", "infra", "Agent registry · Supervisor · Worker invoker · JPA skills / templates")
-    Component(platform_infra, "platform infra", "infra", "LaunchDarkly · Resend · JPA events + JDBC drill-down · prompts")
+    Component(pipeline_infra, "pipeline infra", "infra", "Agent registry · SpringAiSupervisorRouter · Worker invoker · JPA skills / templates")
+    Component(platform_infra, "platform infra", "infra", "LaunchDarkly · Resend · JPA events + JDBC drill-down · prompts · LoopChatClientProviderAdapter · LabMcpClientGatewayAdapter")
 }
 
 Container_Boundary(ios_native, "AI iOS (src/main/ios)") {
@@ -141,6 +145,14 @@ Rel(platform_app, platform_infra, "Ports")
 Rel(media_app, chat_infra, "Ports")
 Rel(media_app, rag_infra, "Ports")
 Rel(media_app, platform_infra, "Ports")
+
+Rel(chat_app, shared_llm, "AgentLoop / ToolEventChannel")
+Rel(chat_app, shared_tools, "systemToolCallbacks [opt-in]")
+Rel(platform_infra, shared_llm, "LoopChatClientProviderAdapter")
+Rel(platform_infra, shared_mcp_lib, "LabMcpClientGatewayAdapter")
+Rel(pipeline_infra, shared_agent_lib, "SupervisorRouter port")
+Rel(agent_app, shared_agent_lib, "A2A wire shapes")
+Rel(media_app, shared_mcp_lib, "MCP client port")
 
 Rel(chat_infra, h2, "JPA / JDBC")
 Rel(rag_infra, h2, "JDBC + vector")

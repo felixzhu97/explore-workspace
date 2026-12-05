@@ -92,6 +92,7 @@ PlantUML 绘制的 C4 架构模型，描述 AI Chat & Agent Platform 完整架�
 
 - **运行时**: Spring Boot 4.1 / Java 25 / Spring AI 2.0
 - **架构**: Clean Architecture（`domain/repository/`，非 Hexagonal `domain/port/`）
+- **共享 Agent 运行时**: Gradle 模块 `:shared-llm` / `:shared-tools` / `:shared-mcp` / `:shared-agent`（包 `com.lab.*`，无 `com.ai.*` 依赖）。边界说明见 [`../../../Sources/shared/README.md`](../../../Sources/shared/README.md)
 - **端口**: dev **9000** / prod **8080** (Render `PORT`)
 - **限界上下文**: Chat / Pipeline / Agent façade / A2A / Skill / RAG / Tools / Text Analysis (`textanalysis`) / Eval / Image / Image Analysis (`vision`) / Audio (TTS+ASR) / MCP Server / MCP Client / Metrics
 - **持久化**: H2 嵌入式（会话元数据 `ChatSessionRepository` + 消息 `JdbcChatMemoryRepository` + 向量 + AI 调用事件 `ai_invocation_event`）
@@ -101,15 +102,24 @@ PlantUML 绘制的 C4 架构模型，描述 AI Chat & Agent Platform 完整架�
 - **外部服务 (cloud)**: DeepSeek API (LLM) / OpenAI API (DALL-E + TTS) / Serper.dev (Web 搜索) / Resend (Automations 邮件)
 - **本地服务 (dev / prod 默认关闭)**: Ollama / ml speech / Tesseract / ONNX Image Analysis
 
+### 共享 Agent 运行时（跨产品库）
+
+AI Backend `implementation` 下列模块；演示 Tools、Workflow HTTP、JPA Skill/RAG/Chat/Account 仍在产品内：
+
+- `:shared-llm` — `AgentLoop`、`ToolEventChannel`、`LoopChatClientProvider` SPI；产品经 `LoopChatClientProviderAdapter` 接线
+- `:shared-tools` — 沙箱 Grep/Glob/读写/Bash（`app.tools.system.*`，默认关闭）+ 搜索 SPI；Weather/DateTime 仍只在 AI 注册
+- `:shared-mcp` — MCP client 端口；产品 `LabMcpClientGatewayAdapter` 适配既有 registry；MCP Server HTTP 留产品
+- `:shared-agent` — `SupervisorRouter` / `HeuristicSupervisorRouter`、`OrchestrationCore`、`WorkerInvoker`、无 Owner 的 A2A 线模型；产品 LLM `SpringAiSupervisorRouter` 与 Pipeline HTTP 留产品
+
 ### Pipeline（工作流）限界上下文
 路由 `/pipelines`（`module-pipelines`），API `/api/pipelines/*`：
 
 - Worker 列表 / 健康 — `GET /api/pipelines/agent-types`, `.../health`: `PipelineController`, `PipelineService`
 - 单 Worker SSE — `POST /api/pipelines/{type}:streamInvoke`: `SpringAiWorkerAgentInvoker`
-- Supervisor SSE — `POST /api/pipelines/supervisor:streamInvoke`: `SpringAiSupervisorRouter`
+- Supervisor SSE — `POST /api/pipelines/supervisor:streamInvoke`: `SpringAiSupervisorRouter`（产品 LLM 路由；共享启发式在 `:shared-agent`）
 - 画布图 SSE — `POST /api/pipelines:streamInvoke`: `PipelineOrchestrationService`；节点可带 `systemPrompt`/`tools` 快照
 
-Worker 定义来自 Pipeline 内置目录：`AgentTemplateCatalog`（`classpath:agent-templates/{lang}.json`）经 `CatalogAgentRegistry` 提供调色板种子；画布双击编辑的是**图内节点副本**。Classpath Agent Skills：`AgentSkillsRuntime`（`com.ai.common`，`app.agent-skills`）。
+Worker 定义来自 Pipeline 内置目录：`AgentTemplateCatalog`（`classpath:agent-templates/{lang}.json`）经 `CatalogAgentRegistry` 提供调色板种子；画布双击编辑的是**图内节点副本**。Classpath Agent Skills：`AgentSkillsRuntime`（`com.ai.common`，`app.agent-skills`；暂不抽到 shared）。
 
 ### Agent façade + A2A（`module-pipelines`）
 Sibling / 外部 Agent 的 Published Language；不暴露 system prompt。默认 A2A skill / Agent Type：`research`。MCP 是工具协议（peer），不是跨 Agent 协议。
