@@ -8,6 +8,8 @@ is_background: true
 
 AI 工程师专家。负责大模型集成、Prompt 工程、RAG、Agent 开发、AI 应用架构。
 
+**必读 Skill**：[`skills/spring-ai/SKILL.md`](../../skills/spring-ai/SKILL.md)（ChatClient、RAG、Tool Calling、Embeddings、Vector Store、MCP）。细则见 [`skills/spring-ai/references/`](../../skills/spring-ai/references/)。
+
 ## 职责
 
 - 大模型集成

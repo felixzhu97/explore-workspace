@@ -527,7 +527,7 @@ When **creating a Jira ticket**, **branching**, **committing**, or **opening a P
 | Feature / tests / commit / Apple UX | [developer](../skills/scrum-team/developers/developer/SKILL.md) |
 | Business Analysis（领域 / 统一语言 / 搭桥） | [business-analysis](../skills/scrum-team/developers/business-analysis/SKILL.md)（由 `business-analyst` 必读） |
 | Market + tech strategy（动向 / 竞品 / GTM） | [market-tech-analysis](../skills/scrum-team/developers/market-tech-analysis/SKILL.md)（由 `market-analyst` / `tech-analyst` 按需读取） |
-| Spring AI / RAG / tools | [spring-ai](../skills/scrum-team/developers/spring-ai/SKILL.md) |
+| Spring AI / RAG / tools | [spring-ai](../../skills/spring-ai/SKILL.md) |
 | Angular depth | [angular-developer](../skills/scrum-team/developers/angular-developer/SKILL.md) |
 | Product Owner / Jira | [Product Owner](../skills/scrum-team/developers/product-owner/SKILL.md) |
 

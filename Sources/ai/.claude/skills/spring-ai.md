@@ -1,1 +1,1 @@
-../../.cursor/skills/spring-ai/SKILL.md
+../../../skills/spring-ai/SKILL.md
