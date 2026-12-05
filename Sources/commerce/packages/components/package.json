@@ -18,7 +18,7 @@
   "devDependencies": {
     "@swc/core": "^1.11.21",
     "@types/react": "^19",
-    "esbuild": "^0.20.2",
+    "esbuild": "^0.28.1",
     "eslint": "^8.57.1",
     "eslint-config-next": "15.2.4",
     "typescript": "^5.8.3"
