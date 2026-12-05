@@ -16,8 +16,8 @@ System_Boundary(clients, "Clients") {
 }
 
 System_Boundary(backend, "Backend") {
-    Container(java_api, "Java API", "Spring Boot / Bazel", "Auth + domain CRUD; entry :8801\nsrc/main/java/com/finpulse/server")
-    Container(python_api, "Python Analytics", "FastAPI", "Portfolio aggregate, quotes WS,\nrisk, forecast, events :8800\nanalytics")
+    Container(java_api, "Java API", "Spring Boot / Gradle", "Auth + domain CRUD; entry :8801\nSources/portfolio/server")
+    Container(python_api, "Python Analytics", "FastAPI", "Portfolio aggregate, quotes WS,\nrisk, forecast, events :8800\nSources/portfolio/analytics")
 }
 
 System_Boundary(data, "Data & messaging") {

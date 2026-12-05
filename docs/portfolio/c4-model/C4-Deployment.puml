@@ -13,7 +13,7 @@ Deployment_Node(local, "Local / Dev", "Developer workstation") {
         Container(portal_dev, "Portal", "Vite", "portal")
         Container(mobile_dev, "Mobile", "Expo", "mobile")
     }
-    Deployment_Node(jvm, "JDK 21 + Bazel", "Spring Boot") {
+    Deployment_Node(jvm, "JDK 25 + Gradle", "Spring Boot") {
         Container(java_dev, "Java API", "Spring Boot", ":8801 entry")
     }
     Deployment_Node(py, "Python 3.10+ venv", "uvicorn") {
