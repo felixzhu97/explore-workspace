@@ -1,13 +1,14 @@
 package com.iam.identity.domain.model;
 
-import com.explore.kernel.AbstractEntity;
 import com.iam.common.domain.base.DomainStrings;
+import com.lab.kernel.AbstractEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+
 
 /** Authenticator-app TOTP credential (RFC 6238) for a single user. */
 @Entity

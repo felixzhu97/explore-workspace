@@ -1,9 +1,9 @@
-# Explore Three
+# Three
 
 An interactive 3D globe visualization built with Three.js and Angular, featuring
 twinkling land dots and animated flying lines between geographic coordinates.
 
-Package / repo: `explore-three`.
+Package / repo: `three`.
 
 ## Features
 
@@ -24,7 +24,7 @@ Package / repo: `explore-three`.
 
 Requires Node.js ≥ 22.22.3 (see `web/.nvmrc`).
 
-**Monorepo (explore-workspace root):**
+**Monorepo (lab root):**
 
 ```bash
 pnpm dev three

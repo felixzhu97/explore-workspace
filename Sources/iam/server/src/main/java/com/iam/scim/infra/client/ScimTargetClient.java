@@ -1,10 +1,10 @@
 package com.iam.scim.infra.client;
 
-import com.explore.provisioning.ScimJsonHttpMessageConverter;
 import com.iam.identity.domain.model.User;
 import com.iam.scim.domain.model.ProvisioningTarget;
 import com.iam.scim.domain.service.ScimTargetGateway;
 import com.iam.scim.mapper.ScimUserMapper;
+import com.lab.provisioning.ScimJsonHttpMessageConverter;
 import com.unboundid.scim2.common.exceptions.ScimException;
 import com.unboundid.scim2.common.filters.Filter;
 import com.unboundid.scim2.common.messages.ListResponse;
@@ -27,6 +27,7 @@ import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.HttpServerErrorException;
 import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestClient;
+
 
 /**
  * Calls a Provisioning Target's SCIM {@code /Users} endpoint with a {@code client_credentials}

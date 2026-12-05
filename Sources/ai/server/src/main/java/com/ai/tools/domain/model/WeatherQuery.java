@@ -1,6 +1,6 @@
 package com.ai.tools.domain.model;
 
-import com.explore.errors.DomainException;
+import com.lab.errors.DomainException;
 import lombok.Value;
 
 /** City to look up, as typed and normalized. */

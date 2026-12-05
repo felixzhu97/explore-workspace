@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/schema",
-  "$id": "ExploreProduct",
-  "title": "Explore product",
+  "$id": "LabProduct",
+  "title": "Lab product",
   "type": "object",
   "properties": {
     "name": {

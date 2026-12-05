@@ -1,12 +1,12 @@
 # Recommendation Service (Python)
 
-Package `recommendation` in the single Explore ML app (port 8000):
+Package `recommendation` in the single ML app (port 8000):
 `module.py` / `config.py` / `controller/` / `service/` / `domain/` / `infra/` /
 `tests/` / `training/`, plus `celery_app.py`, `tasks.py` and the `run_*.py`
 batch entry points. Setup and run commands:
 [`server/README.md`](../README.md).
 
-Offline and online recommendation stack for Explore products:
+Offline and online recommendation stack for products:
 
 - Batch jobs for follow suggestions, the explore hot list and recall vectors
 - One PyTorch feed ranker that scores Feed, Explore and Reels candidates

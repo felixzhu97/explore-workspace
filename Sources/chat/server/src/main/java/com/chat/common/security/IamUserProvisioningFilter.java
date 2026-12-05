@@ -16,7 +16,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 /**
- * Maps a validated Explore IAM JWT ({@link JwtAuthenticationToken}) to a Chat user id principal
+ * Maps a validated IAM JWT ({@link JwtAuthenticationToken}) to a Chat user id principal
  * after Spring authorization has checked module scopes.
  */
 @Component

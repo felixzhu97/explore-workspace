@@ -1,7 +1,7 @@
 package com.iam.identity.domain.model;
 
-import com.explore.kernel.AbstractEntity;
 import com.iam.common.domain.base.DomainStrings;
+import com.lab.kernel.AbstractEntity;
 import jakarta.persistence.AttributeOverride;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
@@ -20,6 +20,7 @@ import java.util.Objects;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+
 
 /**
  * Long-lived IAM User identity used for local form login and OIDC subject mapping.

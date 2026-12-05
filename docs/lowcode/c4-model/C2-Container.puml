@@ -5,12 +5,12 @@
 
 LAYOUT_WITH_LEGEND()
 
-title 容器图 — Explore Lowcode
+title 容器图 — Lowcode
 
 Person(developer, "开发者", "使用编辑器构建页面")
 Person(designer, "设计师", "设计主题与模板")
 
-System_Boundary(lcp, "Explore Lowcode") {
+System_Boundary(lcp, "Lowcode") {
     Container(spa, "Web SPA", "Next.js + React", "App Router 入口（src/app）")
 
     Container(domains, "业务域模块", "TS + React", "canvas / component / template / theme / data / chart / form / export / collaboration")

@@ -83,7 +83,7 @@ class AccountControllerTest {
                 "iam@example.com",
                 AccountPlan.FREE,
                 true,
-                java.util.List.of(LoginProvider.EXPLORE_IAM)));
+                java.util.List.of(LoginProvider.IAM)));
 
     Jwt jwt =
         Jwt.withTokenValue("t")

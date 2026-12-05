@@ -97,11 +97,11 @@ describe('AgentsService', () => {
 
   it('should load agent card and send a2a message', () => {
     service.getAgentCard().subscribe((card) => {
-      expect(card.name).toBe('Explore AI');
+      expect(card.name).toBe('AI');
     });
     const cardReq = httpMock.expectOne('/.well-known/agent-card.json');
     expect(cardReq.request.method).toBe('GET');
-    cardReq.flush({ name: 'Explore AI', skills: [{ id: 'research', name: 'Research' }] });
+    cardReq.flush({ name: 'AI', skills: [{ id: 'research', name: 'Research' }] });
 
     service.sendA2aMessage('ping', 'research').subscribe((task) => {
       expect(task.status.state).toBe('completed');

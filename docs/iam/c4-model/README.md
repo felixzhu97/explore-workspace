@@ -17,7 +17,7 @@
 
 | 文件 | 层级 | 说明 |
 |------|------|------|
-| `C1-Context.puml` | C1 | 人员、Explore IAM 边界、Relying Party、外部 IdP、企业 IdP（SCIM）、Explore AI（开通目标） |
+| `C1-Context.puml` | C1 | 人员、IAM 边界、Relying Party、外部 IdP、企业 IdP（SCIM）、AI（开通目标） |
 | `C2-Container.puml` | C2 | IAM 单体（:9100）：SCIM 入站 + 出站推送、元数据库 |
 | `C3-Component.puml` | C3 | Console + 后端模块（含 SCIM）；`controller → service → domain ← infra` |
 | `C4-Code-Domain-Model.puml` | Code | 领域模型：按限界上下文分组（Kernel / Common / Identity / Policy / STS / Federation / Audit） |
@@ -26,7 +26,7 @@
 | `C4-Dynamic-Sso-Login.puml` | Dynamic | OIDC Authorization Code（机密 + 公共 PKCE） |
 | `C4-Dynamic-Native-Pkce-Login.puml` | Dynamic | iOS ASWebAuthenticationSession + PKCE → RP Bearer |
 | `C4-Dynamic-Policy-Evaluation.puml` | Dynamic | 临时凭证 + `PolicyEngine`（Deny > Allow > 隐式拒绝） |
-| `C4-Dynamic-Scim-Provisioning.puml` | Dynamic | 企业 IdP → IAM `/scim/v2` → 领域事件 → 幂等推送 Explore AI |
+| `C4-Dynamic-Scim-Provisioning.puml` | Dynamic | 企业 IdP → IAM `/scim/v2` → 领域事件 → 幂等推送 AI |
 
 ---
 
@@ -38,7 +38,7 @@
 | Console | Angular 22（打入 `server/src/main/resources/static`） |
 | OIDC | Spring Authorization Server（`/oauth2/*`、`/.well-known/*`） |
 | 本地 URL | `http://localhost:9100` |
-| 本地库 | H2 `./data/explore-iam`（Liquibase `0.1.xml`） |
+| 本地库 | H2 `./data/iam`（Liquibase `0.1.xml`） |
 | 目标库 | PostgreSQL |
 
 限界上下文（Java）：`identity` / `policy` / `sts` / `federation` / `audit` / `scim` / `common`。
@@ -60,7 +60,7 @@
 
 采用 [Google Cloud IAM](https://cloud.google.com/iam/docs/overview) 词汇。
 
-| Google Cloud IAM | Explore IAM |
+| Google Cloud IAM | IAM |
 |------------------|-------------|
 | Principal | `User`、`Group`（聚合根） |
 | Role / role binding | `Role`、`RoleAssignment` |

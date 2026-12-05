@@ -1,4 +1,4 @@
-# Explore Workspace · 整体 C4
+# lab · 整体 C4
 
 工作区级架构真相源。产品分册见 `docs/{product}/c4-model/`。**此处只画全局**：外部系统、内部系统、限界上下文与跨产品领域模型。
 

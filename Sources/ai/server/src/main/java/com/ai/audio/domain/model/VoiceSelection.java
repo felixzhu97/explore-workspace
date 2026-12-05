@@ -1,6 +1,6 @@
 package com.ai.audio.domain.model;
 
-import com.explore.errors.DomainException;
+import com.lab.errors.DomainException;
 import lombok.Value;
 
 /** Voice and model chosen for one speech request. */

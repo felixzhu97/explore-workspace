@@ -1,4 +1,4 @@
-# AI-Explore Project
+# AI Project
 
 > ⚠️ 本文件由 `.claude/generate-rules.sh` 自动生成
 > 修改规范请编辑 `~/.cursor/rules/*.mdc`，然后运行此脚本重新生成

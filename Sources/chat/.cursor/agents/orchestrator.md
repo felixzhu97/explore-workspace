@@ -12,7 +12,7 @@ Hard constraints: [architecture rule](../rules/architecture.mdc) (Chat: Nest / N
 
 ## Project Notes
 
-This repo is the **Chat** monorepo (not explore-ai Java/Angular). Orchestrate using this repo's skills and architecture; `angular-*` / `spring-ai` skills are reference only.
+This repo is the **Chat** monorepo (not ai Java/Angular). Orchestrate using this repo's skills and architecture; `angular-*` / `spring-ai` skills are reference only.
 
 - **Minimal**: do only what is necessary
 - **Small scope**: each agent focuses on one thing

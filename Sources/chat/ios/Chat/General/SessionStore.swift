@@ -75,7 +75,7 @@ final class SessionStore: ObservableObject {
     }
   }
 
-  /// Stores an Explore IAM access token, then loads `/auth/me` from Chat.
+  /// Stores an IAM access token, then loads `/auth/me` from Chat.
   func applyIam(accessToken: String, refreshToken: String?) async throws {
     self.accessToken = accessToken
     keychain.set(accessToken, forKey: tokenKey)

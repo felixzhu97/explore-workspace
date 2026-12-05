@@ -16,7 +16,7 @@ import org.springframework.util.StringUtils;
 /** Seeds module flag bootstrap properties from LaunchDarkly or fallbacks before context startup. */
 public class LaunchDarklyEnvironmentPostProcessor implements EnvironmentPostProcessor {
 
-  private static final LDContext SERVER_CONTEXT = LDContext.builder("explore-ai-server").build();
+  private static final LDContext SERVER_CONTEXT = LDContext.builder("ai-server").build();
 
   @Override
   public void postProcessEnvironment(

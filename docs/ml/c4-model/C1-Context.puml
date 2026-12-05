@@ -3,11 +3,11 @@
 !include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
 !include ../../c4-model/style-c4.puml
 LAYOUT_WITH_LEGEND()
-title 系统上下文 — Explore ML
+title 系统上下文 — ML
 
 Person(engineer, "Platform engineer", "Local boot, model test, fine-tuning")
-System(explore_ml, "Explore ML", "One Python FastAPI loopback app on :8000 with six modules (recommendation, vision, RAG, image_playground, speech, video) plus the Angular Model Test UI with D3 charts")
-System_Ext(sibling_api, "Sibling Explore API", "Spring (or other); calls http://localhost:8000 over loopback")
+System(explore_ml, "ML", "One Python FastAPI loopback app on :8000 with six modules (recommendation, vision, RAG, image_playground, speech, video) plus the Angular Model Test UI with D3 charts")
+System_Ext(sibling_api, "Sibling API", "Spring (or other); calls http://localhost:8000 over loopback")
 System_Ext(vector_db, "Qdrant", "RAG vectors; embedded on disk unless QDRANT_URL is set")
 System_Ext(llm, "Ollama / OpenAI", "RAG embeddings and answers")
 System_Ext(reranker, "Rerank sidecar", "Optional HTTP reranker (RERANK_URL)")

@@ -1,10 +1,10 @@
 package com.ai.scim.controller;
 
-import static com.explore.provisioning.ScimJsonHttpMessageConverter.SCIM_JSON_VALUE;
+import static com.lab.provisioning.ScimJsonHttpMessageConverter.SCIM_JSON_VALUE;
 import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 
 import com.ai.scim.service.ScimAccountService;
-import com.explore.provisioning.ScimEndpoints;
+import com.lab.provisioning.ScimEndpoints;
 import com.unboundid.scim2.common.exceptions.ResourceNotFoundException;
 import com.unboundid.scim2.common.exceptions.ScimException;
 import com.unboundid.scim2.common.exceptions.ServerErrorException;
@@ -85,7 +85,7 @@ public class ScimDiscoveryController {
 
   private static ResourceTypeResource userType() {
     return new ResourceTypeResource(
-        "User", "User", "Explore AI account", URI.create("/Users"), URI.create(USER_SCHEMA), null);
+        "User", "User", "AI account", URI.create("/Users"), URI.create(USER_SCHEMA), null);
   }
 
   private static SchemaResource userSchema() throws ScimException {

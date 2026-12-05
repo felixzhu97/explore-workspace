@@ -9,7 +9,7 @@ import com.ai.agent.domain.model.AgentRun;
 import com.ai.agent.service.AgentService;
 import com.ai.pipeline.domain.model.AgentDefinition;
 import com.ai.pipeline.domain.repository.AgentRegistry;
-import com.explore.errors.DomainException;
+import com.lab.errors.DomainException;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;

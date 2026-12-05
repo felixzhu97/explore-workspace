@@ -8,7 +8,7 @@ struct ContentView: View {
       Image(systemName: "shield.checkered")
         .imageScale(.large)
         .foregroundStyle(.tint)
-      Text("Explore IAM")
+      Text("IAM")
         .font(.title2.weight(.semibold))
       Text("Sign in with demo / demo-password, then authorize AI or Chat from those apps.")
         .font(.subheadline)

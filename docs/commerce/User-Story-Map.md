@@ -1,4 +1,4 @@
-# 用户故事地图 | User Story Map — Explore Commerce
+# 用户故事地图 | User Story Map — Commerce
 > Jeff Patton 用户故事地图；正文与验收标准合并于本文（单一文档）。  
 > Jeff Patton user-story map; epics and GWT acceptance criteria live in this single document.  
 > 格式 / Format：Background → `As a` / `I want` / `So that` → Scenario GIVEN-WHEN-THEN（双语 / bilingual）。
@@ -9,7 +9,7 @@
 |------|------|
 | 顾客 / Customer | 浏览商品、下单与支付 / Browses products, places orders, and pays |
 | 管理员 / Admin | 管理商品、订单与用户 / Manages products, orders, and users |
-| API 调用方 / API Consumer | 经 Commerce BFF 调用 Explore AI Gallery / Calls Explore AI Gallery via Commerce BFF |
+| API 调用方 / API Consumer | 经 Commerce BFF 调用 AI Gallery / Calls AI Gallery via Commerce BFF |
 | 跨仓开发者 / Cross-repo Developer | 维护订单域统一语言与 C4 / Maintains order-domain ubiquitous language and C4 |
 
 ## 旅程总览 | Journey Overview
@@ -265,7 +265,7 @@ journey
 
 ### 背景 | Background
 
-客服与运营需要在对顾客安全的前提下使用 AI 助手，且能结合订单上下文答疑。若密钥暴露在前端或缺少订单语境，会增加风险并降低解决率。我们希望通过受控服务端接入 Explore AI，并在需要时带入订单摘要。 / Support and operations need AI help with order context, without exposing secrets in the browser. Missing context or leaked credentials increase risk and lower resolution rates. We need server-side access to Explore AI, optionally with order summary context.
+客服与运营需要在对顾客安全的前提下使用 AI 助手，且能结合订单上下文答疑。若密钥暴露在前端或缺少订单语境，会增加风险并降低解决率。我们希望通过受控服务端接入 AI，并在需要时带入订单摘要。 / Support and operations need AI help with order context, without exposing secrets in the browser. Missing context or leaked credentials increase risk and lower resolution rates. We need server-side access to AI, optionally with order summary context.
 
 ### US-10 经店铺服务安全使用 AI 助手 / Use AI assistants securely through the store service
 
@@ -276,7 +276,7 @@ journey
 #### 验收标准 | Acceptance Criteria
 
 1. **Scenario** 获取可用助手列表 / Retrieve the list of available assistants  
-   **GIVEN** 店铺后端已配置与 Explore AI 的安全连接 / the store backend is configured for secure Explore AI connectivity  
+   **GIVEN** 店铺后端已配置与 AI 的安全连接 / the store backend is configured for secure AI connectivity  
    **WHEN** 已授权调用方请求可用 AI 助手列表 / an authorized caller requests the list of available AI assistants  
    **THEN** 店铺后端代为查询并返回助手列表，服务凭证不离开服务端 / the store backend fetches and returns the list on the caller’s behalf without exposing service credentials  
 

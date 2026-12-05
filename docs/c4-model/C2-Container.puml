@@ -3,12 +3,12 @@
 !include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
 !include style-c4.puml
 LAYOUT_TOP_DOWN()
-title 容器图 — Explore Workspace
+title 容器图 — lab
 
 Person(end_user, "终端用户\nEnd User", "Web / 原生")
 Person(operator, "运营与管理员\nOperator", "治理与运营台")
 
-System_Boundary(workspace, "Explore Workspace\n探索工作区") {
+System_Boundary(workspace, "lab\n实验室") {
 
   System_Boundary(bc_identity, "身份与访问\nIdentity & Access") {
     Container(iam_api, "IAM API", "Java / Spring", "OIDC · 策略 · STS · SCIM · 审计")

@@ -7,7 +7,7 @@ import java.util.Map;
 import java.util.Objects;
 import lombok.Getter;
 
-/** A2A Agent Card: discovery manifest for Explore AI Agents. */
+/** A2A Agent Card: discovery manifest for AI Agents. */
 @Getter
 public final class AgentCard {
 
@@ -40,8 +40,8 @@ public final class AgentCard {
     List<Map<String, String>> interfaces = new ArrayList<>();
     interfaces.add(Map.of("url", a2aUrl, "protocolBinding", "HTTP+JSON", "protocolVersion", "1.0"));
     return new AgentCard(
-        "Explore AI",
-        "Baseline Agents for sibling Explore products (reason, tools, reply).",
+        "AI",
+        "Baseline Agents for sibling Lab products (reason, tools, reply).",
         "1.0.0",
         a2aUrl,
         skills == null ? List.of() : skills,
@@ -60,7 +60,7 @@ public final class AgentCard {
       s.put("id", skill.getId());
       s.put("name", skill.getName());
       s.put("description", skill.getDescription());
-      s.put("tags", List.of("explore-ai", skill.getId()));
+      s.put("tags", List.of("ai", skill.getId()));
       skillMaps.add(s);
     }
 
@@ -71,7 +71,7 @@ public final class AgentCard {
             "type",
             "oauth2",
             "description",
-            "Explore IAM OIDC; message APIs require write:ai_agent scope"));
+            "IAM OIDC; message APIs require write:ai_agent scope"));
 
     Map<String, Object> card = new LinkedHashMap<>();
     card.put("name", name);

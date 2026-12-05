@@ -2,8 +2,8 @@ package com.iam.scim.infra;
 
 import static org.springframework.security.config.Customizer.withDefaults;
 
-import com.explore.provisioning.ScimErrors;
-import com.explore.provisioning.ScimJsonHttpMessageConverter;
+import com.lab.provisioning.ScimErrors;
+import com.lab.provisioning.ScimJsonHttpMessageConverter;
 import com.unboundid.scim2.common.messages.ErrorResponse;
 import com.unboundid.scim2.common.utils.JsonUtils;
 import jakarta.servlet.http.HttpServletResponse;
@@ -16,6 +16,7 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.oauth2.server.resource.web.BearerTokenAuthenticationEntryPoint;
 import org.springframework.security.oauth2.server.resource.web.access.BearerTokenAccessDeniedHandler;
 import org.springframework.security.web.SecurityFilterChain;
+
 
 /**
  * Stateless Bearer JWT chain for {@code /scim/v2/**}; requires {@code write:iam_scim}. Ordered

@@ -1,6 +1,6 @@
 package com.iam.federation.infra.persistence;
 
-import com.explore.kernel.AbstractEmbeddable;
+import com.lab.kernel.AbstractEmbeddable;
 import jakarta.persistence.Embeddable;
 import java.util.UUID;
 import lombok.AccessLevel;
@@ -9,6 +9,7 @@ import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.NonNull;
+
 
 /** Strongly-typed ID for {@link SigningKey}. */
 @Embeddable

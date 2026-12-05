@@ -30,7 +30,7 @@ export class FeatureFlagService {
 
     const client = createClient(clientSideId, {
       kind: 'user',
-      key: 'explore-ai-browser',
+      key: 'ai-browser',
       anonymous: true,
     });
 

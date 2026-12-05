@@ -1,4 +1,4 @@
-"""The single Explore ML app: module composition and aggregated health."""
+"""The single ML app: module composition and aggregated health."""
 
 from contextlib import asynccontextmanager
 from types import SimpleNamespace

@@ -1,6 +1,6 @@
 # References
 
-Explore Lowcode — 低代码创作。总册 [../References.md](../References.md)。
+Lowcode — 低代码创作。总册 [../References.md](../References.md)。
 
 ## 目录
 

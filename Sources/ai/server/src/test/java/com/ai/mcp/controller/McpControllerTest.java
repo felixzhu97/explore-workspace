@@ -36,7 +36,7 @@ class McpControllerTest {
         .bodyJson()
         .extractingPath("$.server")
         .asString()
-        .isEqualTo("explore-ai-mcp-server");
+        .isEqualTo("ai-mcp-server");
 
     assertThat(mvc.get().uri("/api/mcp/health"))
         .hasStatusOk()
@@ -54,7 +54,7 @@ class McpControllerTest {
         .bodyJson()
         .extractingPath("$.name")
         .asString()
-        .isEqualTo("explore-ai-mcp-server");
+        .isEqualTo("ai-mcp-server");
 
     assertThat(mvc.get().uri("/api/mcp/info"))
         .hasStatusOk()

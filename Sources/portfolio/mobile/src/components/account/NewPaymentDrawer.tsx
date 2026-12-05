@@ -11,8 +11,8 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { PAYMENT_CREATE } from "@explore/portfolio-analytics";
-import { useAnalytics } from "@explore/portfolio-analytics/react";
+import { PAYMENT_CREATE } from "@lab/portfolio-analytics";
+import { useAnalytics } from "@lab/portfolio-analytics/react";
 import { getPaymentFormData, createPayment } from "@/src/api";
 import type { AccountResource } from "@/src/types/accountResource";
 import type { Payment } from "@/src/types/payment";

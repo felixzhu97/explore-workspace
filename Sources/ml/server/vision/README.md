@@ -1,6 +1,6 @@
 # Vision service — image labeling and content moderation (ResNet50 + NudeNet)
 
-Package `vision` in the single Explore ML app (port 8000): `module.py` /
+Package `vision` in the single ML app (port 8000): `module.py` /
 `config.py` / `controller/` / `service/` / `domain/` / `infra/` / `tests/` /
 `training/`. Setup and run commands:
 [`server/README.md`](../README.md). The models load at startup.

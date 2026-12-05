@@ -22,7 +22,7 @@ import com.ai.chat.domain.repository.ConversationMemoryRepository;
 import com.ai.common.domain.model.OwnerId;
 import com.ai.common.infra.prompt.PromptTemplates;
 import com.ai.common.service.llm.ChatClientProvider;
-import com.explore.errors.DomainException;
+import com.lab.errors.DomainException;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;

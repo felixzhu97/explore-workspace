@@ -5,7 +5,7 @@ hide circle
 
 hide members
 
-title 领域模型关系 — Explore Chat
+title 领域模型关系 — Chat
 
 !include ../../c4-model/legend-stereotype.puml
 

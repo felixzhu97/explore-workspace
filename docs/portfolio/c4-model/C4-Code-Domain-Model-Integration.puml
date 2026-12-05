@@ -4,11 +4,11 @@ hide stereotype
 hide circle
 
 
-title 系统对接 — Explore Portfolio
+title 系统对接 — Portfolio
 
 !include ../../c4-model/legend-stereotype-integration.puml
 
-package "探索 Portfolio\nExplore Portfolio" {
+package "探索 Portfolio\nPortfolio" {
   package "Core Domain\n核心领域" {
     class AbstractEmbeddable as "AbstractEmbeddable\n可嵌入值对象基类" <<Entity>> {
       + 标识 (id)

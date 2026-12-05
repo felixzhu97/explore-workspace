@@ -72,7 +72,7 @@ is_background: true
 | 参数 | 说明 |
 |-----|------|
 | `cloudId` | `75684fb5-daf5-4962-9581-c4948b9c12cf` |
-| `projectKey` | `EXP`（explore-iam）；explore-ai 使用 `AI` |
+| `projectKey` | `EXP`（iam）；ai 使用 `AI` |
 | `issueTypeName` | `任务` |
 | `summary` | 中文标题 |
 | `description` | 完整描述 |

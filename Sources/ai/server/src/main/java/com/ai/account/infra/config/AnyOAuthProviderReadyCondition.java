@@ -6,7 +6,7 @@ import org.springframework.core.env.Environment;
 import org.springframework.core.type.AnnotatedTypeMetadata;
 import org.springframework.util.StringUtils;
 
-/** True when Google, GitHub, and/or Explore IAM OAuth is enabled with non-blank credentials. */
+/** True when Google, GitHub, and/or IAM OAuth is enabled with non-blank credentials. */
 public class AnyOAuthProviderReadyCondition implements Condition {
 
   @Override
@@ -26,9 +26,9 @@ public class AnyOAuthProviderReadyCondition implements Condition {
   }
 
   private static boolean isExploreIamReady(Environment env) {
-    if (!isReady(env, "app.oauth.explore-iam")) {
+    if (!isReady(env, "app.oauth.iam")) {
       return false;
     }
-    return StringUtils.hasText(env.getProperty("app.oauth.explore-iam.issuer-uri"));
+    return StringUtils.hasText(env.getProperty("app.oauth.iam.issuer-uri"));
   }
 }

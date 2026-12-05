@@ -5,7 +5,7 @@ import { Instant } from '@js-joda/core';
 import { ChatSessionListService } from './chat-session-list.service';
 import { ChatService } from './chat.service';
 
-const PINNED_KEY = 'explore-ai.chat.pinnedSessionIds';
+const PINNED_KEY = 'ai.chat.pinnedSessionIds';
 
 describe('ChatSessionListService', () => {
   let service: ChatSessionListService;

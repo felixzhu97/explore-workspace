@@ -9,7 +9,7 @@ import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Finds or creates a {@link User} for an Explore IAM access token. */
+/** Finds or creates a {@link User} for an IAM access token. */
 @Service
 public class IamUserProvisioner {
 
@@ -26,7 +26,7 @@ public class IamUserProvisioner {
   /**
    * Resolves the Chat user for a validated IAM JWT (email preferred, else {@code iam:{sub}}).
    *
-   * @param jwt validated Explore IAM access token
+   * @param jwt validated IAM access token
    * @return persisted Chat user
    */
   @Transactional

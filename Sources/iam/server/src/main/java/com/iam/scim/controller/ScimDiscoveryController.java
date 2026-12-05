@@ -1,10 +1,10 @@
 package com.iam.scim.controller;
 
-import static com.explore.provisioning.ScimJsonHttpMessageConverter.SCIM_JSON_VALUE;
+import static com.lab.provisioning.ScimJsonHttpMessageConverter.SCIM_JSON_VALUE;
 import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 
-import com.explore.provisioning.ScimEndpoints;
 import com.iam.scim.service.ScimProvisioningService;
+import com.lab.provisioning.ScimEndpoints;
 import com.unboundid.scim2.common.exceptions.ResourceNotFoundException;
 import com.unboundid.scim2.common.exceptions.ScimException;
 import com.unboundid.scim2.common.exceptions.ServerErrorException;
@@ -29,6 +29,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
 
 /** SCIM 2.0 discovery endpoints (RFC 7644 §4). */
 @RestController

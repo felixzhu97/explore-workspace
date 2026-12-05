@@ -1,6 +1,6 @@
 package com.ai.tools.domain.model;
 
-import com.explore.errors.DomainException;
+import com.lab.errors.DomainException;
 import lombok.Value;
 
 /** Forecast request for a city over one to seven days. */

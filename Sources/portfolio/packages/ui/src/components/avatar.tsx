@@ -3,7 +3,7 @@
 import * as React from "react";
 import * as AvatarPrimitive from "@radix-ui/react-avatar";
 
-import { cn } from "@explore/portfolio-utils";
+import { cn } from "@lab/portfolio-utils";
 
 function Avatar({
   className,

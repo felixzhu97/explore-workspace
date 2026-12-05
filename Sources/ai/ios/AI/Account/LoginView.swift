@@ -1,11 +1,11 @@
 import SwiftUI
 
-/// Sign in with Explore IAM (system auth sheet). On success, parent switches to home.
+/// Sign in with IAM (system auth sheet). On success, parent switches to home.
 struct LoginView: View {
   var onSignedIn: (String, AccountMe) -> Void
 
   @State private var status =
-    "Sign in with Explore IAM. A system sheet opens in-app — same pattern as Sign in with Google."
+    "Sign in with IAM. A system sheet opens in-app — same pattern as Sign in with Google."
   @State private var isLoading = false
   @State private var errorMessage: String?
 
@@ -47,7 +47,7 @@ struct LoginView: View {
       .buttonStyle(.borderedProminent)
       .disabled(isLoading)
       .padding(.horizontal, 24)
-      .accessibilityHint("Opens an in-app sign-in sheet for Explore IAM")
+      .accessibilityHint("Opens an in-app sign-in sheet for IAM")
       Spacer()
     }
     .padding()

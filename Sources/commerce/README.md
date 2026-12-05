@@ -1,11 +1,11 @@
-# Explore Commerce
+# Commerce
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](../LICENSE)
 [![Architecture](https://img.shields.io/badge/Architecture-C4-blue.svg)](../docs/commerce/c4-model/)
 [![Next.js](https://img.shields.io/badge/Next.js-web-black.svg)](https://nextjs.org/)
 [![Angular](https://img.shields.io/badge/Angular-admin-red.svg)](https://angular.dev/)
 
-Explore Commerce brings commerce into everyday life. Our mission is to make buying and selling effortless — for people, every day.
+Commerce brings commerce into everyday life. Our mission is to make buying and selling effortless — for people, every day.
 
 ## Table of Contents
 
@@ -38,7 +38,7 @@ See the [User Story Map](../docs/commerce/User-Story-Map.md) for backlog indexin
 
 ## Getting Started (monorepo)
 
-From the **explore-workspace** root:
+From the **lab** root:
 
 ```bash
 pnpm dev commerce

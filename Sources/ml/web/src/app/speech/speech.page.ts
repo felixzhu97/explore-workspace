@@ -136,7 +136,7 @@ import { SpeechService, type Transcription } from './speech.service';
 export class SpeechPage {
   private readonly speechService = inject(SpeechService);
   protected readonly formModel = signal({
-    text: '你好，欢迎使用 Explore ML。',
+    text: '你好，欢迎使用 ML。',
     voice: '',
     language: '',
   });

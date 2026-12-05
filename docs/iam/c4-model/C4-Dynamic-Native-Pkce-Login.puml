@@ -10,7 +10,7 @@ database "Metadata DB" as db <<db>>
 
 user -> ios: 1. Tap Sign in with IAM
 ios -> ios: 2. Generate code_verifier / challenge / state
-ios -> iam: 3. GET /oauth2/authorize\nclient_id=explore-*-ios\nredirect_uri=com.explore.*://oauth/callback\nscope=openid profile email\nPKCE S256
+ios -> iam: 3. GET /oauth2/authorize\nclient_id=explore-*-ios\nredirect_uri=com.lab.*://oauth/callback\nscope=openid profile email\nPKCE S256
 iam -> db: 4. Load public RegisteredClient
 db --> iam: 5. requireProofKey=true
 alt No session
@@ -27,7 +27,7 @@ api --> ios: 14. 200 (e.g. /api/account/me or /auth/me)
 ios --> user: 15. Navigate to Home / main tabs
 
 note over ios, api
-  Preferred clients: explore-ai-ios, explore-chat-ios.
+  Preferred clients: ai-ios, chat-ios.
   Chat also keeps password HS JWT login as a separate path.
 end note
 

@@ -1,6 +1,6 @@
 # Chat iOS (SwiftUI)
 
-Native Chat client with password login and **in-app** Explore IAM Sign in
+Native Chat client with password login and **in-app** IAM Sign in
 (Authorization Code + PKCE via `ASWebAuthenticationSession`).
 
 Layout mirrors Apple’s [Food Truck](https://github.com/apple/sample-food-truck)
@@ -15,7 +15,7 @@ style), not an external Safari hand-off.
 
 - Xcode 16+ / [XcodeGen](https://github.com/yonaskolb/XcodeGen)
 - iOS 17+
-- Explore IAM (`http://localhost:9100`) and Chat API (`http://localhost:9001`)
+- IAM (`http://localhost:9100`) and Chat API (`http://localhost:9001`)
   with `CHAT_IAM_ISSUER_URI=http://localhost:9100`
 
 ## Open
@@ -32,8 +32,8 @@ open Chat.xcodeproj
 2. On the login screen, tap **Sign in with IAM** (below the password form,
    after the “or” divider).
 3. Complete login in the system sheet:
-   - client: `explore-chat-ios`
-   - redirect: `com.explore.chat://oauth/callback`
+   - client: `chat-ios`
+   - redirect: `com.lab.chat://oauth/callback`
    - demo: `demo` / `demo-password`
 4. The app exchanges the code with PKCE, stores the IAM access token, and
    loads `/api/v1/auth/me`.
@@ -42,5 +42,5 @@ open Chat.xcodeproj
 
 ## URL scheme
 
-`CFBundleURLTypes` registers `com.explore.chat` in [`project.yml`](project.yml).
+`CFBundleURLTypes` registers `com.lab.chat` in [`project.yml`](project.yml).
 Regenerate the Xcode project after changing URL types.

@@ -19,7 +19,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 /**
- * Chat HS access tokens ({@code ROLE_USER}). Explore IAM Bearer tokens are validated by the
+ * Chat HS access tokens ({@code ROLE_USER}). IAM Bearer tokens are validated by the
  * OAuth2 resource server ({@code JwtDecoder}) and mapped to Chat users via
  * {@link IamUserProvisioningFilter}.
  */

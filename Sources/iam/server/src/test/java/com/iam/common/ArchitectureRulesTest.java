@@ -1,12 +1,13 @@
 package com.iam.common;
 
-import com.explore.architecture.LayerRules;
+import com.lab.architecture.LayerRules;
 import com.tngtech.archunit.core.domain.JavaClasses;
 import com.tngtech.archunit.core.importer.ClassFileImporter;
 import com.tngtech.archunit.core.importer.ImportOption;
 import com.tngtech.archunit.lang.syntax.ArchRuleDefinition;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+
 
 @DisplayName("Architecture rules")
 class ArchitectureRulesTest {

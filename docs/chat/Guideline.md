@@ -10,7 +10,7 @@ Chat 将社交连接带入日常：发布 Post、浏览 Feed 与 Reels、在 Exp
 
 **坚持单一客户端 API 边界。**
 
-Web、Mobile、Admin 经 Spring `/api/v1`（REST 与 Socket.IO）获取 Feed、Chat、Call、Media 与 AI 能力。客户端不得直连 image-playground、speech、video、vision、recommendation、RAG 或 Explore AI。上游凭证只留在服务端。
+Web、Mobile、Admin 经 Spring `/api/v1`（REST 与 Socket.IO）获取 Feed、Chat、Call、Media 与 AI 能力。客户端不得直连 image-playground、speech、video、vision、recommendation、RAG 或 AI。上游凭证只留在服务端。
 
 **让人掌控对话与发布状态。**
 
@@ -122,7 +122,7 @@ Feed、Post、Chat、Message、Call、Notification 等术语出自 Glossary。�
 
 ## Generative assistance
 
-**生成能力与 Explore AI 一律经 API。** 图片、视频、语音与 AI Chat 可辅助创作，且均为可选。披露辅助内容；旁路宕机时 Feed、Chat、Calls 仍须可用。共同基础含 Transformer（[Attention Is All You Need](https://arxiv.org/abs/1706.03762)）、[Retrieval-Augmented Generation](https://arxiv.org/abs/2005.11401)、[Latent Diffusion Models](https://arxiv.org/abs/2112.10752)。
+**生成能力与 AI 一律经 API。** 图片、视频、语音与 AI Chat 可辅助创作，且均为可选。披露辅助内容；旁路宕机时 Feed、Chat、Calls 仍须可用。共同基础含 Transformer（[Attention Is All You Need](https://arxiv.org/abs/1706.03762)）、[Retrieval-Augmented Generation](https://arxiv.org/abs/2005.11401)、[Latent Diffusion Models](https://arxiv.org/abs/2112.10752)。
 
 ## Related
 

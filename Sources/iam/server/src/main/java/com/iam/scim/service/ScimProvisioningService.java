@@ -1,13 +1,13 @@
 package com.iam.scim.service;
 
-import com.explore.provisioning.ScimFilterTranslator;
-import com.explore.provisioning.ScimLocations;
 import com.iam.identity.domain.model.Group;
 import com.iam.identity.domain.model.User;
 import com.iam.identity.service.GroupProvisioningService;
 import com.iam.identity.service.UserProvisioningService;
 import com.iam.scim.mapper.ScimGroupMapper;
 import com.iam.scim.mapper.ScimUserMapper;
+import com.lab.provisioning.ScimFilterTranslator;
+import com.lab.provisioning.ScimLocations;
 import com.unboundid.scim2.common.GenericScimResource;
 import com.unboundid.scim2.common.ScimResource;
 import com.unboundid.scim2.common.exceptions.BadRequestException;
@@ -26,6 +26,7 @@ import java.util.function.Function;
 import java.util.function.Supplier;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
 
 /**
  * Orchestrates inbound SCIM calls: maps protocol resources, delegates to the identity provisioning

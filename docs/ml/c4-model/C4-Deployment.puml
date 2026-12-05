@@ -3,7 +3,7 @@
 !include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Deployment.puml
 !include ../../c4-model/style-c4.puml
 LAYOUT_WITH_LEGEND()
-title 部署图 — Explore ML（本地）
+title 部署图 — ML（本地）
 
 Deployment_Node(dev_machine, "Dev machine", "macOS / Linux") {
   Deployment_Node(py_app, "server (venv, one uvicorn)", "Python 3.12") {

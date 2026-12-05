@@ -26,4 +26,4 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Build the deploy image
-        run: docker build -f Sources/iam/server/Dockerfile -t explore-iam .
+        run: docker build -f Sources/iam/server/Dockerfile -t iam .

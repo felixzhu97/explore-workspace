@@ -15,7 +15,7 @@ Person(admin, "管理员/开发者", "评估、文本分析、AI 指标看板、
 ' FRONTEND / NATIVE
 ' ============================================================
 Container(angular_app, "Web Frontend", "Angular 22 + TypeScript", "/chat /generate /rag /metrics + flag: /agents /skills /vision /mcp /eval /speech-to-text\nLaunchDarkly + Datadog RUM")
-Container(ios_app, "AI iOS", "SwiftUI", "src/main/ios · PKCE · explore-ai-ios · API :9000")
+Container(ios_app, "AI iOS", "SwiftUI", "src/main/ios · PKCE · ai-ios · API :9000")
 
 ' ============================================================
 ' BACKEND
@@ -141,7 +141,7 @@ Container_Boundary(audio_domain, "Audio Domain") {
     Container(audio_service, "AudioService", "Application Service", "TTS")
     Container(transcription_service, "StreamingTranscriptionService", "Application Service", "流式转录")
     Container(asr_ws_handler, "AudioTranscriptionWebSocketHandler", "@Component", "ASR WebSocket")
-    Container(transcription_client, "SpeechStreamingTranscriptionClient", "@Component", "explore-ml Qwen3-ASR")
+    Container(transcription_client, "SpeechStreamingTranscriptionClient", "@Component", "ml Qwen3-ASR")
     Container(tts_gateway, "TextToSpeechGateway", "Gateway", "OpenAI TTS or speech Qwen TTS")
 }
 
@@ -180,7 +180,7 @@ Container_Boundary(metrics_domain, "Metrics Domain") {
 Container_Boundary(scim_domain, "SCIM Provisioning Domain") {
     Container(scim_controller, "ScimUserController", "@RestController", "/scim/v2/Users + discovery\napplication/scim+json · ETag / If-Match")
     Container(scim_security, "ScimSecurityConfig", "SecurityFilterChain @Order(0)", "Bearer · SCOPE_write:ai_scim · stateless")
-    Container(scim_service, "ScimAccountService", "Application Service", "Provisioned Account CRUD (explore-iam only)\nDELETE → OwnerErasureService")
+    Container(scim_service, "ScimAccountService", "Application Service", "Provisioned Account CRUD (iam only)\nDELETE → OwnerErasureService")
     Container(account_repo, "AccountRepository", "Spring Data JPA", "account 表 · userName / active")
 }
 
@@ -205,11 +205,11 @@ Container_Ext(deepseek_api, "DeepSeek API", "REST API", "LLM 对话", "HTTPS")
 Container_Ext(openai_api, "OpenAI API", "REST API", "DALL-E + TTS", "HTTPS")
 Container_Ext(ollama_svc, "Ollama [local]", "REST API", "Embedding + qwen3.5 多模态 RAG", "11434")
 Container_Ext(tesseract_svc, "Tesseract OCR [local]", "Native Library", "eng + chi_sim tessdata", "系统安装")
-Container_Ext(speech_svc, "explore-ml speech", "REST/WebSocket", "Qwen3-ASR + Qwen3-TTS", "8000")
+Container_Ext(speech_svc, "ml speech", "REST/WebSocket", "Qwen3-ASR + Qwen3-TTS", "8000")
 Container_Ext(serper_api, "Serper.dev API", "REST API", "Web 搜索", "HTTPS")
 Container_Ext(launchdarkly, "LaunchDarkly", "SaaS", "功能开关", "HTTPS")
 Container_Ext(datadog, "Datadog us5", "SaaS", "APM (javaagent → Agent)", "HTTPS")
-Container_Ext(explore_iam, "Explore IAM", "OIDC Provider + SCIM Client", "authorize / token / JWKS :9100\nSCIM push (iam-scim-outbound)", "HTTPS")
+Container_Ext(explore_iam, "IAM", "OIDC Provider + SCIM Client", "authorize / token / JWKS :9100\nSCIM push (iam-scim-outbound)", "HTTPS")
 Container_Ext(a2a_client, "Sibling / A2A Client", "Agent or BFF", "Discover Card + message:send/stream", "HTTPS")
 
 ' ============================================================

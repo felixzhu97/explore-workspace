@@ -12,13 +12,13 @@ import static org.springframework.test.web.client.response.MockRestResponseCreat
 import static org.springframework.test.web.client.response.MockRestResponseCreators.withStatus;
 import static org.springframework.test.web.client.response.MockRestResponseCreators.withSuccess;
 
-import com.explore.provisioning.ScimJsonHttpMessageConverter;
-import com.explore.provisioning.ScimProvisioningContract;
 import com.iam.identity.domain.model.ExternalId;
 import com.iam.identity.domain.model.User;
 import com.iam.scim.domain.model.ProvisioningTarget;
 import com.iam.scim.domain.service.ScimTargetGateway;
 import com.iam.scim.mapper.ScimUserMapper;
+import com.lab.provisioning.ScimJsonHttpMessageConverter;
+import com.lab.provisioning.ScimProvisioningContract;
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import org.junit.jupiter.api.BeforeEach;
@@ -41,6 +41,7 @@ import org.springframework.test.web.client.ExpectedCount;
 import org.springframework.test.web.client.MockRestServiceServer;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.util.UriUtils;
+
 
 @SpringJUnitConfig(ScimTargetClientTest.TestConfig.class)
 @DisplayName("ScimTargetClient")
@@ -70,7 +71,7 @@ class ScimTargetClientTest {
   @Autowired private MockRestServiceServer server;
 
   private final ProvisioningTarget target =
-      ProvisioningTarget.createProvisioningTarget("explore-ai", BASE, "iam-scim-outbound", null);
+      ProvisioningTarget.createProvisioningTarget("ai", BASE, "iam-scim-outbound", null);
 
   private final User user =
       User.provisionUser("alice", "alice@example.com", "Alice", new ExternalId("okta-1"));

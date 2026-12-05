@@ -1,6 +1,6 @@
 package com.ai.scim.controller;
 
-import static com.explore.provisioning.ScimProvisioningContract.IAM_USER_ID;
+import static com.lab.provisioning.ScimProvisioningContract.IAM_USER_ID;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.verify;
@@ -19,11 +19,11 @@ import com.ai.account.service.OwnerErasureService;
 import com.ai.scim.mapper.ScimAccountMapper;
 import com.ai.scim.service.ScimAccountService;
 import com.ai.testsupport.AbstractDataJpaTest;
-import com.explore.provisioning.ScimEndpoints;
-import com.explore.provisioning.ScimFilterTranslator;
-import com.explore.provisioning.ScimJsonHttpMessageConverter;
-import com.explore.provisioning.ScimProvisioningContract;
 import com.jayway.jsonpath.JsonPath;
+import com.lab.provisioning.ScimEndpoints;
+import com.lab.provisioning.ScimFilterTranslator;
+import com.lab.provisioning.ScimJsonHttpMessageConverter;
+import com.lab.provisioning.ScimProvisioningContract;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

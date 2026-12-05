@@ -1,7 +1,7 @@
 package com.iam.federation.domain.model;
 
-import com.explore.kernel.AbstractImmutableEntity;
 import com.iam.common.domain.base.DomainStrings;
+import com.lab.kernel.AbstractImmutableEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.validation.constraints.NotBlank;
@@ -9,6 +9,7 @@ import jakarta.validation.constraints.Size;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+
 
 /** Maps an external IdP subject to a local IAM user. */
 @Entity

@@ -1,9 +1,9 @@
 package com.iam.scim.mapper;
 
-import com.explore.provisioning.ScimMeta;
 import com.iam.identity.domain.model.ExternalId;
 import com.iam.identity.domain.model.Group;
 import com.iam.identity.service.GroupProfile;
+import com.lab.provisioning.ScimMeta;
 import com.unboundid.scim2.common.exceptions.BadRequestException;
 import com.unboundid.scim2.common.types.GroupResource;
 import com.unboundid.scim2.common.types.Member;
@@ -13,6 +13,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 import org.springframework.stereotype.Component;
+
 
 /** Maps IAM groups to SCIM Group resources and back; holds no business rules. */
 @Component

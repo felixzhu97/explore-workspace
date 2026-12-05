@@ -1,7 +1,7 @@
 package com.iam.identity.domain.model;
 
-import com.explore.kernel.AbstractEmbeddable;
 import com.iam.common.domain.base.DomainStrings;
+import com.lab.kernel.AbstractEmbeddable;
 import jakarta.persistence.Embeddable;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
@@ -9,6 +9,7 @@ import lombok.AccessLevel;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+
 
 /** Identifier assigned to a User or Group by the provisioning client (SCIM externalId). */
 @Embeddable

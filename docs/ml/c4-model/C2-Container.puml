@@ -3,12 +3,12 @@
 !include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
 !include ../../c4-model/style-c4.puml
 LAYOUT_WITH_LEGEND()
-title 容器图 — Explore ML
+title 容器图 — ML
 
 Person(engineer, "Platform engineer", "Local")
-System_Ext(sibling_api, "Sibling Explore API", "Product API boundary")
+System_Ext(sibling_api, "Sibling API", "Product API boundary")
 
-System_Boundary(ml, "Explore ML") {
+System_Boundary(ml, "ML") {
   Container(ui, "Model Test UI", "Angular 22, NG-ZORRO, Tailwind, d3", ":web/ :4210 (ng serve); module pages with D3 charts")
   Container(proxy, "ML proxy", "ng serve proxy", ":web/proxy.conf.json; /ml -> ML app (prefix stripped, WS on)")
   Container(app, "ML app", "FastAPI, uvicorn", "server/main.py :8000; modules recommendation, vision, rag, image_playground, speech, video; GET /health aggregates them")

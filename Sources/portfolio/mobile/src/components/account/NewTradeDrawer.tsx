@@ -18,8 +18,8 @@ import {
 import type { Instrument } from "@/src/types/instrument";
 import type { Order } from "@/src/types/order";
 import type { Trade } from "@/src/types/trade";
-import { ORDER_CREATE, TRADE_EXECUTE } from "@explore/portfolio-analytics";
-import { useAnalytics } from "@explore/portfolio-analytics/react";
+import { ORDER_CREATE, TRADE_EXECUTE } from "@lab/portfolio-analytics";
+import { useAnalytics } from "@lab/portfolio-analytics/react";
 import { useDraggableDrawer } from "@/src/hooks";
 import { useTheme } from "@/src/theme";
 import {

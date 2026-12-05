@@ -5,11 +5,11 @@ hide circle
 
 hide members
 
-title 系统对接关系 — Explore Chat
+title 系统对接关系 — Chat
 
 !include ../../c4-model/legend-stereotype-integration.puml
 
-package "探索 Chat\nExplore Chat" {
+package "探索 Chat\nChat" {
   package "Core Domain\n核心领域" {
     class AuthTokens as "AuthTokens\n认证令牌对" <<Entity>>
     class User as "User\n用户" <<Entity>>
@@ -25,8 +25,8 @@ package "探索 Chat\nExplore Chat" {
   }
 }
 
-package "Explore IAM\n探索 IAM" {
-  class explore_iam_Facade as "Explore IAM\n对接门面" <<Aggregate Root>>
+package "IAM\n探索 IAM" {
+  class explore_iam_Facade as "IAM\n对接门面" <<Aggregate Root>>
 }
 
 package "邮件服务\nEmail Service" {
@@ -45,8 +45,8 @@ package "STUN / TURN\nSTUN / TURN" {
   class webrtc_Facade as "STUN / TURN\n对接门面" <<Aggregate Root>>
 }
 
-package "Explore AI\n探索 AI" {
-  class explore_ai_Facade as "Explore AI\n对接门面" <<Aggregate Root>>
+package "AI\n探索 AI" {
+  class explore_ai_Facade as "AI\n对接门面" <<Aggregate Root>>
 }
 
 IntegrationConfig }o--|| AuthTokens : 配置 / configures

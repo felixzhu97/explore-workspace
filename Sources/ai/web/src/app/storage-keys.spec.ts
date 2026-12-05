@@ -10,7 +10,7 @@ describe('migrateLegacyStorageKeys', () => {
   it('should copy legacy values to current keys and remove the legacy keys', () => {
     const consent = JSON.stringify({ decided: true, analytics: true, contactEmail: '' });
     localStorage.setItem('language', 'fr');
-    localStorage.setItem('explore-ai-privacy-consent', consent);
+    localStorage.setItem('ai-privacy-consent', consent);
     sessionStorage.setItem('ea_oauth_return', '/rag');
 
     migrateLegacyStorageKeys();
@@ -19,7 +19,7 @@ describe('migrateLegacyStorageKeys', () => {
     expect(localStorage.getItem(STORAGE_KEYS.PRIVACY_CONSENT)).toBe(consent);
     expect(sessionStorage.getItem(STORAGE_KEYS.OAUTH_RETURN_URL)).toBe('/rag');
     expect(localStorage.getItem('language')).toBeNull();
-    expect(localStorage.getItem('explore-ai-privacy-consent')).toBeNull();
+    expect(localStorage.getItem('ai-privacy-consent')).toBeNull();
     expect(sessionStorage.getItem('ea_oauth_return')).toBeNull();
   });
 

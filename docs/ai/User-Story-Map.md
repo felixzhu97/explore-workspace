@@ -1,4 +1,4 @@
-# 用户故事地图 | User Story Map — Explore AI
+# 用户故事地图 | User Story Map — AI
 > Jeff Patton 用户故事地图；正文与验收标准合并于本文（单一文档）。  
 > Jeff Patton user-story map; epics and GWT acceptance criteria live in this single document.  
 > 格式 / Format：Background → `As a` / `I want` / `So that` → Scenario GIVEN-WHEN-THEN（双语 / bilingual）。
@@ -104,7 +104,7 @@ journey
 |------|
 | [US-18b](#us-18b-可选-oauth-登录与访客模式) 可选 Google/GitHub 登录 + 访客模式 |
 | [C4 Code 领域模型](../c4-model/README.md#code---领域模型) 对齐 `com.ai.*.domain` 的实体 / 值对象 / 仓储总览（[EXP-356](https://felixzhu.atlassian.net/browse/EXP-356)） |
-| [US-37](#us-37-explore-iam-预置与更新账号) Explore IAM 通过 SCIM 预置与停用账号 |
+| [US-37](#us-37-iam-预置与更新账号) IAM 通过 SCIM 预置与停用账号 |
 | [US-38](#us-38-删除账号时擦除数据) SCIM 删除账号时擦除数据 |
 
 ### 进行中
@@ -162,7 +162,7 @@ journey
 
 ### 背景 | Background
 
-用户需要在 Explore AI 中顺畅对话、选用模型并延续上下文。若会话难以找回或回复体验割裂，将降低信任与复用。产品以流式回复、模型选择与自动会话标题支撑连续协作。 / Users expect smooth chat, model choice, and context continuity in Explore AI. Hard-to-find sessions or broken reply UX erodes trust. The product delivers streaming replies, model selection, and auto-generated session titles for ongoing collaboration.
+用户需要在 AI 中顺畅对话、选用模型并延续上下文。若会话难以找回或回复体验割裂，将降低信任与复用。产品以流式回复、模型选择与自动会话标题支撑连续协作。 / Users expect smooth chat, model choice, and context continuity in AI. Hard-to-find sessions or broken reply UX erodes trust. The product delivers streaming replies, model selection, and auto-generated session titles for ongoing collaboration.
 
 ### US-01 流式 AI 对话 / Streaming AI chat
 
@@ -452,11 +452,11 @@ journey
 
 ### 背景 | Background
 
-访客在未登录场景下使用 Explore AI，期望对话仅留在本设备且能行使隐私权利。缺乏告知与控制会增加合规与品牌风险。产品按浏览器隔离会话，并提供隐私说明、分析 Cookie 选择与本地数据擦除。 / Guests using Explore AI expect conversations to stay on their device with clear privacy controls. Missing notice and choice raises compliance risk. The product isolates sessions per browser and offers privacy notices, analytics cookie choice, and local data erasure.
+访客在未登录场景下使用 AI，期望对话仅留在本设备且能行使隐私权利。缺乏告知与控制会增加合规与品牌风险。产品按浏览器隔离会话，并提供隐私说明、分析 Cookie 选择与本地数据擦除。 / Guests using AI expect conversations to stay on their device with clear privacy controls. Missing notice and choice raises compliance risk. The product isolates sessions per browser and offers privacy notices, analytics cookie choice, and local data erasure.
 
 ### US-04 按浏览器隔离聊天会话 / Browser-isolated chat sessions
 
-**As a** Explore AI 访客 / Explore AI guest  
+**As a** AI 访客 / AI guest  
 **I want** 让我的聊天会话仅在本浏览器可见 / keep my chat sessions visible only in this browser  
 **So that** 其他设备或浏览器无法看到或操作我的对话 / other devices or browsers cannot see or control my conversations
 
@@ -468,7 +468,7 @@ journey
    **THEN** 仍可看到并继续本浏览器下的会话 / I can still see and continue sessions from this browser  
 
 2. **Scenario** 其他环境看不到该访客会话 / Other environments cannot see guest sessions  
-   **GIVEN** 我仅在浏览器 A 使用过 Explore AI / I have only used Explore AI in browser A  
+   **GIVEN** 我仅在浏览器 A 使用过 AI / I have only used AI in browser A  
    **WHEN** 我在另一台电脑或另一浏览器打开应用 / I open the app on another computer or browser  
    **THEN** 不展示浏览器 A 中的聊天会话 / sessions from browser A are not shown  
    **AND** 无法操作浏览器 A 中的对话 / I cannot operate conversations from browser A  
@@ -481,14 +481,14 @@ journey
 
 ### US-05 隐私告知、Cookie 同意与数据擦除 / Privacy notice, cookie consent, and erasure
 
-**As a** Explore AI 访客 / Explore AI guest  
+**As a** AI 访客 / AI guest  
 **I want** 查看隐私说明、选择是否启用分析 Cookie，并能擦除本浏览器数据 / read privacy information, choose analytics cookies, and erase data stored in this browser  
 **So that** 我了解数据处理目的并行使基本隐私控制权 / I understand how data is used and can exercise basic privacy controls
 
 #### 验收标准 | Acceptance Criteria
 
 1. **Scenario** 查看隐私说明并选择分析 Cookie / View privacy notice and analytics cookie choice  
-   **GIVEN** 我正在使用 Explore AI / I am using Explore AI  
+   **GIVEN** 我正在使用 AI / I am using AI  
    **WHEN** 我打开隐私说明或同意控件 / I open privacy information or consent controls  
    **THEN** 我可以看到隐私说明 / I can read the privacy notice  
    **AND** 我可以选择是否启用分析 Cookie / I can choose whether to enable analytics cookies  
@@ -507,14 +507,14 @@ journey
 
 ### US-05b 政策索引与法律文档 / Policy hub and legal documents
 
-**As a** Explore AI 访客 / Explore AI guest  
+**As a** AI 访客 / AI guest  
 **I want** 从帮助菜单进入政策索引或隐私控制，并阅读使用条款与隐私政策 / open the policy hub or privacy controls from Help and read terms and privacy policy  
 **So that** 我能在两级菜单内了解服务规则与数据处理方式 / I can understand service rules and data handling within a two-level Help menu
 
 #### 验收标准 | Acceptance Criteria
 
 1. **Scenario** 打开政策中转页 / Open the policy hub  
-   **GIVEN** 我正在使用 Explore AI / I am using Explore AI  
+   **GIVEN** 我正在使用 AI / I am using AI  
    **WHEN** 我从「帮助 → 政策」打开中转页或访问 `/policies` / I open Help → Policies or visit `/policies`  
    **THEN** 看到使用条款、隐私政策、Cookie 政策与子处理方摘要列表 / I see summaries for terms, privacy, cookies, and subprocessors  
    **AND** 帮助子菜单仅含「政策」与「隐私」两项，正文从中转页进入 / Help submenu has only Policies and Privacy; full text opens from the hub  
@@ -538,7 +538,7 @@ journey
 
 ### US-39 擦除与登录合并覆盖全部功能数据 / Erasure and login merge across all features
 
-**As a** Explore AI 访客或已登录用户 / Explore AI guest or signed-in user  
+**As a** AI 访客或已登录用户 / AI guest or signed-in user  
 **I want** 擦除本机数据或登录合并时，各功能里属于我的数据被一并正确处理 / have all my data across features handled together when I erase local data or merge on login  
 **So that** 新增功能不会留下漏删或未合并的数据 / new features do not leave orphaned data after erasure or merge
 
@@ -546,7 +546,7 @@ journey
 
 1. **Scenario** 擦除不留残余 / Erasure leaves no residue  
    **GIVEN** 我在聊天、文档、Skills、工作流、自动化等均有数据并产生过调用指标 / I have data across chat, documents, Skills, workflows, automations, and usage metrics  
-   **WHEN** 我擦除本浏览器数据，或通过 explore-iam SCIM 删除该用户 / I erase this browser's data or the user is deleted via explore-iam SCIM  
+   **WHEN** 我擦除本浏览器数据，或通过 iam SCIM 删除该用户 / I erase this browser's data or the user is deleted via iam SCIM  
    **THEN** 上述功能中该所有者的数据全部被删除 / all of that owner's data in those features is deleted  
    **AND** 其他访客的数据不受影响 / other guests' data is unaffected  
 
@@ -739,13 +739,13 @@ journey
 ### US-11b iOS 原生语音对话 / Native voice conversation (iOS)
 
 **As a** 最终用户 / End user  
-**I want** 在 Explore AI iOS 客户端用实时语音与助手对话 / talk to the assistant hands-free on the Explore AI iOS app  
+**I want** 在 AI iOS 客户端用实时语音与助手对话 / talk to the assistant hands-free on the AI iOS app  
 **So that** 我可以边说边听，无需打字 / I can speak and listen without typing
 
 #### 验收标准 | Acceptance Criteria
 
 1. **Scenario** 语音对话形成闭环 / Voice conversation closes the loop  
-   **GIVEN** 我已登录 IAM 且 Explore AI iOS 客户端可用 / I am signed in to IAM and the Explore AI iOS app is available  
+   **GIVEN** 我已登录 IAM 且 AI iOS 客户端可用 / I am signed in to IAM and the AI iOS app is available  
    **WHEN** 我打开 Voice Conversation 并允许麦克风 / I open Voice Conversation and allow the microphone  
    **THEN** 我说话内容经流式 ASR 转写 / my speech is transcribed via streaming ASR  
    **AND** 助手回复经 TTS 播报 / the assistant reply is spoken via TTS  
@@ -890,7 +890,7 @@ journey
    **GIVEN** 我已选择界面语言（如中文、英文或日文） / I have selected a UI language (e.g. Chinese, English, or Japanese)  
    **WHEN** 我打开 Metrics、Eval、ASR 或 MCP 页 / I open Metrics, Eval, ASR, or MCP  
    **THEN** 标题、表单、状态、错误与表格列头等 UI 文案使用该语言 / titles, forms, status, errors, and table headers use that language  
-   **AND** 品牌名 Explore AI 保持不翻译 / the Explore AI brand name stays untranslated  
+   **AND** 品牌名 AI 保持不翻译 / the AI brand name stays untranslated  
 
 2. **Scenario** 隐私页完整本地化 / Privacy pages are fully localized  
    **GIVEN** 我选择日语等界面语言 / I select a UI language such as Japanese  
@@ -1032,11 +1032,11 @@ journey
 
 ### 背景 | Background
 
-访客试用与正式商用前，缺少用量约束、法务披露与账号状态可见性，成本和合规风险难以及时管控。Explore AI 需先落地日配额、法务页、Metrics 访问控制与匿名账号雏形。完成最小商业化底座后，运营方可控成本并满足上架合规要求。 / Before broad adoption, usage could run unchecked and legal obligations were hard to meet without visible quotas, policy pages, and account state. Explore AI needs daily limits, legal docs, optional Metrics lock, and anonymous account handling. That minimal foundation lets operators control cost and open a compliant commercial entry.
+访客试用与正式商用前，缺少用量约束、法务披露与账号状态可见性，成本和合规风险难以及时管控。AI 需先落地日配额、法务页、Metrics 访问控制与匿名账号雏形。完成最小商业化底座后，运营方可控成本并满足上架合规要求。 / Before broad adoption, usage could run unchecked and legal obligations were hard to meet without visible quotas, policy pages, and account state. AI needs daily limits, legal docs, optional Metrics lock, and anonymous account handling. That minimal foundation lets operators control cost and open a compliant commercial entry.
 
 ### US-18 商业化底座：配额、法务与账号雏形 / Commercial foundation: quotas, legal pages, and accounts
 
-**As a** Explore AI 访客与运营方 / Explore AI guest and operator  
+**As a** AI 访客与运营方 / AI guest and operator  
 **I want** 看到日用量配额、可访问的法务文档、按策略上锁的 Metrics，以及当前账号（含匿名）状态 / see daily usage quotas, accessible legal documents, Metrics protected when locked, and my current account state including anonymous mode  
 **So that** 产品在可控成本与合规前提下具备可商用、可运营的起步能力 / the product can be operated commercially with controlled cost and a compliant starting posture
 
@@ -1063,7 +1063,7 @@ journey
 
 ### US-18b 可选 OAuth 登录并保留访客模式 / Optional OAuth sign-in while keeping guest mode
 
-**As a** Explore AI 访客 / Explore AI guest  
+**As a** AI 访客 / AI guest  
 **I want** 在继续使用访客模式的同时，按需用 Google 或 GitHub 登录，并随时登出 / keep using guest mode while optionally signing in with Google or GitHub, and sign out whenever I choose  
 **So that** 我能在不被强制登录墙挡住的前提下绑定身份并延续同一会话数据 / I can bind my identity without a forced login wall and keep continuity of my session data
 
@@ -1091,7 +1091,7 @@ journey
    **AND** 可用登录方式列表包含 `github` / `loginProviders` includes `github`  
 
 4. **Scenario** 登出后回到访客模式 / Sign out returns to guest mode  
-   **GIVEN** 我已登录 Explore AI / I am signed in to Explore AI  
+   **GIVEN** 我已登录 AI / I am signed in to AI  
    **WHEN** 我选择 Log out / I choose Log out  
    **THEN** 会话认证状态被清除 / my session authentication is cleared  
    **AND** 我仍可继续使用访客模式（Anonymous id cookie 保留） / I can continue as a guest with the Anonymous id cookie retained  
@@ -1104,7 +1104,7 @@ journey
 
 ### US-18c 登录后按 Owner Key 隔离账号数据 / Account data isolation via Owner Key after sign-in
 
-**As a** 登录前的 Explore AI 访客 / Explore AI guest who later signs in  
+**As a** 登录前的 AI 访客 / AI guest who later signs in  
 **I want** 登录后访客阶段产生的会话与库内容归入我的账号分区 / have guest-browser sessions and library items move under my account partition after OAuth  
 **So that** 认证后同一数据可跨设备延续，而不是遗留在匿名分区 / the same sessions and library items follow me across devices once I am authenticated
 
@@ -1220,7 +1220,7 @@ _（无） / (none)_
 
 ### 背景 | Background
 
-企业场景下运维、知识、内容、决策与治理等能力仍在规划中；本批故事仅界定验收意图，不扩大交付范围。对齐后可分阶段把 AIOps、制度知识库、内容生产、决策辅助、治理协同、Workflow Lab 与会话导出等产品化。 / Enterprise scenarios for ops, knowledge, content, decisions, and governance are still planned; these stories state acceptance intent only without expanding scope. Once aligned, Explore AI can phase in AIOps, policy knowledge, content production, decision support, governance, Workflow Lab, and session export.
+企业场景下运维、知识、内容、决策与治理等能力仍在规划中；本批故事仅界定验收意图，不扩大交付范围。对齐后可分阶段把 AIOps、制度知识库、内容生产、决策辅助、治理协同、Workflow Lab 与会话导出等产品化。 / Enterprise scenarios for ops, knowledge, content, decisions, and governance are still planned; these stories state acceptance intent only without expanding scope. Once aligned, AI can phase in AIOps, policy knowledge, content production, decision support, governance, Workflow Lab, and session export.
 
 ### US-23 AIOps 智能运维 / Intelligent AIOps for operations
 
@@ -1231,7 +1231,7 @@ _（无） / (none)_
 #### 验收标准 | Acceptance Criteria
 
 1. **Scenario** 健康视图与自然语言查日志 / Health view and natural-language log search  
-   **GIVEN** 我使用 Explore AI 的 AIOps 相关能力 / I am using Explore AI AIOps capabilities  
+   **GIVEN** 我使用 AI 的 AIOps 相关能力 / I am using AI AIOps capabilities  
    **WHEN** 我查看系统健康或用自然语言查询日志 / I check system health or search logs in natural language  
    **THEN** 我能看到健康状态或匹配的日志查询结果 / I see health status or matching log search results  
 
@@ -1412,7 +1412,7 @@ _（无） / (none)_
 
 **As a** 最终用户 / end user  
 **I want** 将历史会话导出为可携带的内容 / export my conversation history as portable content  
-**So that** 我能归档或在产品外继续使用对话结果 / I can archive outcomes or reuse them outside Explore AI
+**So that** 我能归档或在产品外继续使用对话结果 / I can archive outcomes or reuse them outside AI
 
 #### 验收标准 | Acceptance Criteria
 
@@ -1506,7 +1506,7 @@ _（无） / (none)_
 1. **Scenario** Skills、Agents 与自动化首屏一致 / Consistent first screen on key modules  
    **GIVEN** 我作为访客打开 Skills、Agents 或自动化 / I open Skills, Agents, or automation as a guest  
    **WHEN** 我查看首屏 / I view the first screen  
-   **THEN** 可见 Explore AI 眉题、左对齐大标题及同排主操作按钮 / I see the Explore AI eyebrow, left-aligned title, and primary action on the same row  
+   **THEN** 可见 AI 眉题、左对齐大标题及同排主操作按钮 / I see the AI eyebrow, left-aligned title, and primary action on the same row  
    **AND** 不出现 sticky 顶部分割栏 / there is no sticky top divider bar  
 
 2. **Scenario** 工作流画廊页眉对齐 Metrics / Workflow gallery header matches Metrics  
@@ -1531,13 +1531,13 @@ _（无） / (none)_
 
 ### 背景 | Background
 
-企业在 Okta 等 IdP 中维护员工目录，需通过 SCIM 将账号预置到 Explore AI，避免双处手工维护并支撑企业 SSO。删除与停用须与合规要求一致。 / Enterprises maintain directories in Okta and similar IdPs and need SCIM provisioning into Explore AI to avoid dual manual upkeep and support SSO. Deactivation and deletion must meet compliance expectations.
+企业在 Okta 等 IdP 中维护员工目录，需通过 SCIM 将账号预置到 AI，避免双处手工维护并支撑企业 SSO。删除与停用须与合规要求一致。 / Enterprises maintain directories in Okta and similar IdPs and need SCIM provisioning into AI to avoid dual manual upkeep and support SSO. Deactivation and deletion must meet compliance expectations.
 
-### US-37 经 Explore IAM 预置与更新账号 / Provision and update accounts via Explore IAM
+### US-37 经 IAM 预置与更新账号 / Provision and update accounts via IAM
 
 **As a** 合规与平台管理员 / compliance and platform administrator  
-**I want** Explore IAM 通过 `/scim/v2/Users` 创建、更新和停用 Explore AI 账号 / have Explore IAM create, update, and deactivate Explore AI accounts through `/scim/v2/Users`  
-**So that** 员工账号与企业目录保持一致，无需在 Explore AI 手工维护 / employee accounts stay aligned with the corporate directory without manual upkeep in Explore AI
+**I want** IAM 通过 `/scim/v2/Users` 创建、更新和停用 AI 账号 / have IAM create, update, and deactivate AI accounts through `/scim/v2/Users`  
+**So that** 员工账号与企业目录保持一致，无需在 AI 手工维护 / employee accounts stay aligned with the corporate directory without manual upkeep in AI
 
 #### 验收标准 | Acceptance Criteria
 
@@ -1548,8 +1548,8 @@ _（无） / (none)_
 
 2. **Scenario** 预置账号在首次登录时复用 / Provisioned account reused on first login  
    **GIVEN** IAM 已 `POST /scim/v2/Users`，且 `externalId` 为 IAM 用户 id / IAM posted `/scim/v2/Users` with `externalId` set to the IAM user id  
-   **WHEN** 该员工首次以 Explore IAM 登录 Explore AI / the employee signs in to Explore AI with Explore IAM for the first time  
-   **THEN** 复用同一 Account（身份 `explore-iam` + IAM `sub`），不会重复建号 / the same Account is reused (`explore-iam` identity + IAM `sub`) without duplicate creation  
+   **WHEN** 该员工首次以 IAM 登录 AI / the employee signs in to AI with IAM for the first time  
+   **THEN** 复用同一 Account（身份 `iam` + IAM `sub`），不会重复建号 / the same Account is reused (`iam` identity + IAM `sub`) without duplicate creation  
 
 3. **Scenario** 唯一性冲突返回明确错误 / Uniqueness conflicts return clear errors  
    **GIVEN** 相同 `externalId` 或 `userName` 已存在 / the same `externalId` or `userName` already exists  
@@ -1575,7 +1575,7 @@ _（无） / (none)_
 ### US-38 删除账号时擦除全部数据 / Erase all data when an account is deleted
 
 **As a** 合规与平台管理员 / compliance and platform administrator  
-**I want** IAM 删除用户时 Explore AI 删除账号并擦除其全部数据 / when IAM deletes a user, Explore AI removes the account and erases all associated data  
+**I want** IAM 删除用户时 AI 删除账号并擦除其全部数据 / when IAM deletes a user, AI removes the account and erases all associated data  
 **So that** 满足删除权等合规要求（如 GDPR 第 17 条） / we meet erasure obligations such as GDPR Article 17
 
 #### 验收标准 | Acceptance Criteria
@@ -1586,9 +1586,9 @@ _（无） / (none)_
    **THEN** 先按 Owner Key 擦除全部数据，再删除 Account，并返回 204 / all data is erased by Owner Key, then the Account is deleted, returning 204  
 
 2. **Scenario** SCIM 列表仅暴露 IAM 账号 / SCIM lists only IAM-provisioned accounts  
-   **GIVEN** 环境中同时存在 OAuth 访客账号与 `explore-iam` 账号 / both OAuth guest-linked and `explore-iam` accounts exist  
+   **GIVEN** 环境中同时存在 OAuth 访客账号与 `iam` 账号 / both OAuth guest-linked and `iam` accounts exist  
    **WHEN** IAM 列出或查询 `/scim/v2/Users` / IAM lists or queries `/scim/v2/Users`  
-   **THEN** 仅返回 `explore-iam` 预置账号 / only `explore-iam` provisioned accounts are returned  
+   **THEN** 仅返回 `iam` 预置账号 / only `iam` provisioned accounts are returned  
 
 #### 状态 | Status
 
@@ -1601,7 +1601,7 @@ _（无） / (none)_
 
 ### 背景 | Background
 
-兄弟产品与外部 Agent 需要调用 Explore AI 的 baseline Agent，而不嵌入 Pipeline 画布。Explore AI 对外提供 Published Language（`/api/agents`）与 Linux Foundation A2A Protocol v1.0 最小服务（Agent Card 与 message:send）。 / Sibling products and external agents need Explore AI baseline agents without embedding the Pipeline canvas. Explore AI exposes a published language (`/api/agents`) and a minimal Linux Foundation A2A v1.0 surface (Agent Card and message:send).
+兄弟产品与外部 Agent 需要调用 AI 的 baseline Agent，而不嵌入 Pipeline 画布。AI 对外提供 Published Language（`/api/agents`）与 Linux Foundation A2A Protocol v1.0 最小服务（Agent Card 与 message:send）。 / Sibling products and external agents need AI baseline agents without embedding the Pipeline canvas. AI exposes a published language (`/api/agents`) and a minimal Linux Foundation A2A v1.0 surface (Agent Card and message:send).
 
 ### US-40 调用 baseline Agent 目录 / Invoke baseline catalog agents
 
@@ -1631,12 +1631,12 @@ _（无） / (none)_
 
 **As a** 外部 A2A 客户端 / external A2A client  
 **I want** 发现 Agent Card 并通过 message:send 提交任务 / discover the Agent Card and submit work through message:send  
-**So that** 我能按行业标准与 Explore AI Agent 互操作 / I can interoperate with Explore AI agents using industry-standard A2A
+**So that** 我能按行业标准与 AI Agent 互操作 / I can interoperate with AI agents using industry-standard A2A
 
 #### 验收标准 | Acceptance Criteria
 
 1. **Scenario** 发现 Agent Card / Discover Agent Card  
-   **GIVEN** Explore AI 已部署并可对外提供 A2A / Explore AI is deployed with A2A enabled  
+   **GIVEN** AI 已部署并可对外提供 A2A / AI is deployed with A2A enabled  
    **WHEN** 请求 `GET /.well-known/agent-card.json` / `GET /.well-known/agent-card.json` is requested  
    **THEN** 返回 skills（内置 worker）与 HTTP+JSON 接口描述，且不包含 PII / skills (built-in workers) and HTTP+JSON bindings are returned without PII  
 
@@ -1656,7 +1656,7 @@ _（无） / (none)_
 
 ### 背景 | Background
 
-Explore AI 提供 Gallery（目录）、Studio（Pipeline）与 Runtime API（`/api/agents` 与 A2A Card）。兄弟系统经各自 BFF 调用；IAM 以 `write:ai_agent` 约束可调用客户端。 / Explore AI offers Gallery (catalog), Studio (Pipeline), and runtime APIs (`/api/agents` and the A2A Card). Sibling systems call through their own BFFs; IAM restricts clients with `write:ai_agent`.
+AI 提供 Gallery（目录）、Studio（Pipeline）与 Runtime API（`/api/agents` 与 A2A Card）。兄弟系统经各自 BFF 调用；IAM 以 `write:ai_agent` 约束可调用客户端。 / AI offers Gallery (catalog), Studio (Pipeline), and runtime APIs (`/api/agents` and the A2A Card). Sibling systems call through their own BFFs; IAM restricts clients with `write:ai_agent`.
 
 ### US-42 在 Gallery 对话试用 Agent / Try agents in Gallery chat
 
@@ -1700,14 +1700,14 @@ Explore AI 提供 Gallery（目录）、Studio（Pipeline）与 Runtime API（`/
 
 **As a** Chat 用户 / Chat user  
 **I want** 在 Chat 消息页通过本产品 BFF 向 Gallery Agent（含 support）提问 / ask Gallery agents (including support) through this product’s Chat BFF from the messages page  
-**So that** 浏览器不直连 Explore AI，仍能获得客服/助手能力 / the browser does not call Explore AI directly yet still gets support/assistant capabilities
+**So that** 浏览器不直连 AI，仍能获得客服/助手能力 / the browser does not call AI directly yet still gets support/assistant capabilities
 
 #### 验收标准 | Acceptance Criteria
 
 1. **Scenario** 经 BFF 列表与调用 / List and invoke through BFF  
-   **GIVEN** Chat 已配置 `EXPLORE_AI_BASE_URL` 与 `EXPLORE_AI_SERVICE_KEY` / Chat is configured with `EXPLORE_AI_BASE_URL` and `EXPLORE_AI_SERVICE_KEY`  
-   **WHEN** 客户端调用 `GET /api/v1/ai/explore/agents` 与 `POST .../agents/{type}/invoke` / the client calls `GET /api/v1/ai/explore/agents` and `POST .../agents/{type}/invoke`  
-   **THEN** Chat 以 `Authorization: Bearer` 与 `Anonymous-Id` 转发 Explore AI，并返回摘要或 reply / Chat forwards to Explore AI with `Authorization: Bearer` and `Anonymous-Id`, returning a summary or reply  
+   **GIVEN** Chat 已配置 `AI_BASE_URL` 与 `AI_SERVICE_KEY` / Chat is configured with `AI_BASE_URL` and `AI_SERVICE_KEY`  
+   **WHEN** 客户端调用 `GET /api/v1/ai/agents` 与 `POST .../agents/{type}/invoke` / the client calls `GET /api/v1/ai/agents` and `POST .../agents/{type}/invoke`  
+   **THEN** Chat 以 `Authorization: Bearer` 与 `Anonymous-Id` 转发 AI，并返回摘要或 reply / Chat forwards to AI with `Authorization: Bearer` and `Anonymous-Id`, returning a summary or reply  
 
 #### 状态 | Status
 
@@ -1742,15 +1742,15 @@ Explore AI 提供 Gallery（目录）、Studio（Pipeline）与 Runtime API（`/
 ### US-46 Commerce 经薄 BFF 调用 Agent / Commerce invokes agents via thin BFF
 
 **As a** Commerce API 调用方 / Commerce API consumer  
-**I want** 经 Commerce 代理列出并调用 Explore AI Agent，并可注入订单等业务摘要作 grounding / list and invoke Explore AI agents through Commerce with optional order summaries for grounding  
+**I want** 经 Commerce 代理列出并调用 AI Agent，并可注入订单等业务摘要作 grounding / list and invoke AI agents through Commerce with optional order summaries for grounding  
 **So that** 业务上下文经 BFF 注入调用，且无需嵌入第三方 Agent SDK / business context is injected at the BFF without embedding a third-party agent SDK
 
 #### 验收标准 | Acceptance Criteria
 
 1. **Scenario** 代理 invoke 并返回 reply / Proxied invoke returns reply  
-   **GIVEN** Commerce API 已配置 Explore AI 上游与 service key / Commerce API is configured with Explore AI upstream and a service key  
+   **GIVEN** Commerce API 已配置 AI 上游与 service key / Commerce API is configured with AI upstream and a service key  
    **WHEN** 调用 `POST /api/ai/agents/:type/invoke` / `POST /api/ai/agents/:type/invoke` is called  
-   **THEN** 请求转发至 Explore AI `/api/agents/{type}/invoke` 并返回 reply / the request is forwarded to Explore AI `/api/agents/{type}/invoke` and the reply is returned  
+   **THEN** 请求转发至 AI `/api/agents/{type}/invoke` 并返回 reply / the request is forwarded to AI `/api/agents/{type}/invoke` and the reply is returned  
 
 #### 状态 | Status
 

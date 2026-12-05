@@ -37,9 +37,9 @@ targets:
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true
         CFBundleURLTypes:
-          - CFBundleURLName: explore-chat-iam
+          - CFBundleURLName: chat-iam
             CFBundleURLSchemes:
-              - com.explore.chat
+              - com.lab.chat
         UIAppFonts:
           - GrandHotel-Regular.ttf
     settings:

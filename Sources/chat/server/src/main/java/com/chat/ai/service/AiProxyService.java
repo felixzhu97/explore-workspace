@@ -26,36 +26,36 @@ public class AiProxyService {
   }
 
   public Map<?, ?> rankFeed(Map<String, Object> body) {
-    return postJson(upstreams.getExploreMl() + "/api/v1/feeds:rank", body);
+    return postJson(upstreams.getMl() + "/api/v1/feeds:rank", body);
   }
 
   public Map<?, ?> predictImage(Map<String, Object> body) {
-    return postJson(upstreams.getExploreMl() + "/api/v1/images:predict", body);
+    return postJson(upstreams.getMl() + "/api/v1/images:predict", body);
   }
 
   public Map<?, ?> generateImage(Map<String, Object> body) {
-    return postJson(upstreams.getExploreMl() + "/api/v1/images:generate", body);
+    return postJson(upstreams.getMl() + "/api/v1/images:generate", body);
   }
 
   public Map<?, ?> synthesizeVoice(Map<String, Object> body) {
-    return postJson(upstreams.getExploreMl() + "/api/v1/voices:synthesize", body);
+    return postJson(upstreams.getMl() + "/api/v1/voices:synthesize", body);
   }
 
   public Map<?, ?> generateVideo(Map<String, Object> body) {
-    return postJson(upstreams.getExploreMl() + "/api/v1/videos:generate", body);
+    return postJson(upstreams.getMl() + "/api/v1/videos:generate", body);
   }
 
   public Map<?, ?> chatOllama(Map<String, Object> body) {
     return postJson(upstreams.getOllama() + "/api/chat", body);
   }
 
-  /** Lists Explore AI Gallery agents via service auth. */
-  public List<Map<String, Object>> listExploreAgents(String clientId, String lang) {
-    requireExploreAi();
+  /** Lists AI Gallery agents via service auth. */
+  public List<Map<String, Object>> listAgents(String clientId, String lang) {
+    requireAiConfigured();
     String uri = agentsBase() + queryLang(lang);
     try {
       List<Map<String, Object>> response =
-          exploreAiClient(clientId)
+          aiClient(clientId)
               .get()
               .uri(uri)
               .retrieve()
@@ -67,10 +67,10 @@ public class AiProxyService {
     }
   }
 
-  /** Invokes one Explore AI Gallery agent via service auth. */
-  public Map<String, Object> invokeExploreAgent(
+  /** Invokes one AI Gallery agent via service auth. */
+  public Map<String, Object> invokeAgent(
       String agentType, String message, String clientId, String lang) {
-    requireExploreAi();
+    requireAiConfigured();
     if (!StringUtils.hasText(agentType)) {
       throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "agentType is required");
     }
@@ -80,7 +80,7 @@ public class AiProxyService {
     String uri = agentsBase() + "/" + agentType.trim() + "/invoke" + queryLang(lang);
     try {
       Map<String, Object> response =
-          exploreAiClient(clientId)
+          aiClient(clientId)
               .post()
               .uri(uri)
               .bodyValue(Map.of("message", message.trim()))
@@ -93,7 +93,7 @@ public class AiProxyService {
     }
   }
 
-  /** Resolves a stable UUID client id for Explore AI headers. */
+  /** Resolves a stable UUID client id for AI headers. */
   public String resolveClientId(String preferred) {
     if (StringUtils.hasText(preferred)) {
       try {
@@ -105,15 +105,14 @@ public class AiProxyService {
     return UUID.randomUUID().toString();
   }
 
-  private void requireExploreAi() {
-    if (!upstreams.isExploreAiConfigured()) {
-      throw new ResponseStatusException(
-          HttpStatus.SERVICE_UNAVAILABLE, "Explore AI BFF is not configured");
+  private void requireAiConfigured() {
+    if (!upstreams.isAiConfigured()) {
+      throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "AI BFF is not configured");
     }
   }
 
   private String agentsBase() {
-    String base = upstreams.getExploreAi().replaceAll("/$", "");
+    String base = upstreams.getAi().replaceAll("/$", "");
     return base + "/api/agents";
   }
 
@@ -121,11 +120,11 @@ public class AiProxyService {
     return StringUtils.hasText(lang) ? "?lang=" + lang.trim() : "";
   }
 
-  private WebClient exploreAiClient(String clientId) {
+  private WebClient aiClient(String clientId) {
     return webClientBuilder
         .build()
         .mutate()
-        .defaultHeader(SERVICE_KEY_HEADER, upstreams.getExploreAiServiceKey())
+        .defaultHeader(SERVICE_KEY_HEADER, upstreams.getAiServiceKey())
         .defaultHeader(CLIENT_ID_HEADER, resolveClientId(clientId))
         .build();
   }

@@ -7,7 +7,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "explore-three": {
+    "three": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -66,10 +66,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "explore-three:build:production"
+              "buildTarget": "three:build:production"
             },
             "development": {
-              "buildTarget": "explore-three:build:development"
+              "buildTarget": "three:build:development"
             }
           },
           "defaultConfiguration": "development"

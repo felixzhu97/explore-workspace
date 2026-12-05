@@ -1,11 +1,12 @@
 package com.iam.federation.infra.persistence;
 
-import com.explore.kernel.AbstractImmutableEntity;
+import com.lab.kernel.AbstractImmutableEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+
 
 /** Persisted RSA signing key pair for the OIDC Authorization Server. */
 @Entity

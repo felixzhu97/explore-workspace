@@ -1,11 +1,11 @@
-# Explore Lowcode
+# Lowcode
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](../../LICENSE)
 [![Next.js](https://img.shields.io/badge/Next.js-16-black.svg)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19-61DAFB.svg)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6.svg)](https://www.typescriptlang.org/)
 
-Explore Lowcode brings visual page building into everyday product work. Our mission is to help teams design, compose, and ship interfaces faster—without sacrificing clarity or code quality.
+Lowcode brings visual page building into everyday product work. Our mission is to help teams design, compose, and ship interfaces faster—without sacrificing clarity or code quality.
 
 **Live:** [https://low-code-platform-eta.vercel.app/](https://low-code-platform-eta.vercel.app/)
 
@@ -48,7 +48,7 @@ Explore Lowcode brings visual page building into everyday product work. Our miss
 | Tests | Vitest + Testing Library |
 
 Source is organized by **business domain** under `src/{domain}/` (UI, stores, and helpers colocated). Shared UI lives in `src/components/`, shared hooks in `src/hooks/`, and shared utilities in `src/lib/`. See [Glossary](../../docs/lowcode/Glossary.md) and the local skill
-[`lowcode-architecture`](~/.cursor/skills/reference/explore-workspace/lowcode-architecture.md).
+[`lowcode-architecture`](~/.cursor/skills/reference/lab/lowcode-architecture.md).
 
 ## Prerequisites
 
@@ -63,8 +63,8 @@ No API keys are required for the local editor.
 ## Getting Started
 
 ```bash
-git clone https://github.com/felixzhu97/explore-lowcode.git
-cd explore-lowcode
+git clone https://github.com/felixzhu97/lab.git
+cd lowcode
 pnpm install
 pnpm dev
 ```
@@ -90,7 +90,7 @@ pnpm test:coverage
 ## Project Structure
 
 ```
-explore-lowcode/
+lowcode/
 ├── src/
 │   ├── app/                 # Next.js App Router shell
 │   ├── canvas/              # Canvas UI, store, hooks

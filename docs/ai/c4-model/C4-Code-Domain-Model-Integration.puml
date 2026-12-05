@@ -3,11 +3,11 @@
 hide stereotype
 hide circle
 
-title 系统对接 — Explore AI
+title 系统对接 — AI
 
 !include ../../c4-model/legend-stereotype-integration.puml
 
-package "探索 AI\nExplore AI" {
+package "探索 AI\nAI" {
   package "Core Domain\n核心领域" {
     class AbstractEmbeddable as "AbstractEmbeddable\n抽象可嵌入类型" <<Entity>> {
       + 标识 (id)
@@ -44,8 +44,8 @@ package "探索 AI\nExplore AI" {
   }
 }
 
-package "Explore IAM" {
-  class explore_iam_Facade as "Explore IAM\n探索 IAM 对接门面" <<Aggregate Root>> {
+package "IAM" {
+  class explore_iam_Facade as "IAM\n探索 IAM 对接门面" <<Aggregate Root>> {
     + 系统名 (systemName)
     + 协议 (protocol)
     --
@@ -134,8 +134,8 @@ package "Tesseract OCR [local]" {
   }
 }
 
-package "explore-ml speech [local]" {
-  class speech_Facade as "explore-ml speech [local]\n语音对接门面" <<Aggregate Root>> {
+package "ml speech [local]" {
+  class speech_Facade as "ml speech [local]\n语音对接门面" <<Aggregate Root>> {
     + 系统名 (systemName)
     + 协议 (protocol)
     --

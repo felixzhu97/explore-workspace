@@ -10,7 +10,7 @@ import {
   DialogFooter,
 } from "@/shared/ui/dialog";
 import { Label } from "@/shared/ui/label";
-import type { AiApi, ExploreAgentSummary } from "@/ai/apis/ai.api";
+import type { AiApi, AgentSummary } from "@/ai/apis/ai.api";
 import { styled } from "@/src/shared/utils/emotion";
 
 const ErrorText = styled.p`
@@ -85,7 +85,7 @@ export function AskAgentDialog({
   onSuccess,
   service,
 }: AskAgentDialogProps) {
-  const [agents, setAgents] = useState<ExploreAgentSummary[]>([]);
+  const [agents, setAgents] = useState<AgentSummary[]>([]);
   const [agentType, setAgentType] = useState("support");
   const [message, setMessage] = useState("");
   const [reply, setReply] = useState("");
@@ -97,7 +97,7 @@ export function AskAgentDialog({
     setError(null);
     setReply("");
     service
-      .listExploreAgents()
+      .listAgents()
       .then((list) => {
         setAgents(list);
         if (list.some((a) => a.type === "support")) {
@@ -107,7 +107,7 @@ export function AskAgentDialog({
         }
       })
       .catch(() => {
-        setError("无法加载 Agent 目录，请确认 Chat 已配置 Explore AI BFF");
+        setError("无法加载 Agent 目录，请确认 Chat 已配置 AI BFF");
       });
   }, [isOpen, service]);
 
@@ -118,7 +118,7 @@ export function AskAgentDialog({
     setError(null);
     setReply("");
     try {
-      const result = await service.invokeExploreAgent(agentType, prompt);
+      const result = await service.invokeAgent(agentType, prompt);
       setReply(result.reply);
     } catch {
       setError("提问失败，请稍后重试");
@@ -134,7 +134,7 @@ export function AskAgentDialog({
           <DialogTitle>Ask Agent</DialogTitle>
         </DialogHeader>
         <p style={{ fontSize: "0.875rem", color: "rgb(107 114 128)" }}>
-          经 Chat BFF 调用 Explore AI Gallery（Service Agent 形态）
+          经 Chat BFF 调用 AI Gallery（Service Agent 形态）
         </p>
         <Field>
           <Label>Agent</Label>

@@ -7,7 +7,7 @@ import com.ai.image.controller.dto.ImageQualitiesResponse;
 import com.ai.image.controller.dto.ImageSizesResponse;
 import com.ai.image.domain.model.GeneratedImage;
 import com.ai.image.service.ImageGenerationService;
-import com.explore.errors.DomainException;
+import com.lab.errors.DomainException;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;

@@ -1,4 +1,4 @@
-"""Explore ML entrypoint — every module on one port: `uvicorn main:app --port 8000`."""
+"""ML entrypoint — every module on one port: `uvicorn main:app --port 8000`."""
 
 import logging
 

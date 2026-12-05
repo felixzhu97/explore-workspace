@@ -1,4 +1,4 @@
-"""Image Playground module entry: routes and health for the Explore ML app."""
+"""Image Playground module entry: routes and health for the ML app."""
 
 from image_playground import config
 from image_playground.controller.api import router
