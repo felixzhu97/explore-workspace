@@ -269,6 +269,9 @@ app:
       tool-search-enabled: ${AI_TOOL_SEARCH_ENABLED:false}
       compress-after-chars: ${APP_AGENT_LOOP_COMPRESS_AFTER:}
   tools:
+    demo:
+      # WeatherSimulator + DateTimeTools sample tools (Spring AI demos).
+      enabled: ${APP_TOOLS_DEMO_ENABLED:true}
     system:
       # Shared Grep/Glob/Read/Write/Bash; off by default until allow-roots are set.
       enabled: ${APP_TOOLS_SYSTEM_ENABLED:false}

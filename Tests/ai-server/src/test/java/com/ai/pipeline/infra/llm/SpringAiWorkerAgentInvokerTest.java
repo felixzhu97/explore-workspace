@@ -10,6 +10,7 @@ import com.ai.common.service.llm.ChatClientProfile;
 import com.ai.common.service.llm.ChatClientProvider;
 import com.ai.pipeline.domain.model.AgentDefinition;
 import com.ai.pipeline.domain.model.AgentType;
+import com.ai.testsupport.FixedObjectProvider;
 import com.ai.tools.infra.tools.DateTimeTools;
 import com.ai.tools.infra.tools.WeatherTools;
 import com.lab.tools.spi.DocumentSearchTool;
@@ -51,8 +52,8 @@ class SpringAiWorkerAgentInvokerTest {
             chatClientProvider,
             documentSearchTool,
             webSearchTool,
-            weatherTool,
-            dateTimeTool,
+            new FixedObjectProvider<>(weatherTool),
+            new FixedObjectProvider<>(dateTimeTool),
             agentSkillsRuntime);
   }
 

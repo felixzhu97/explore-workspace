@@ -5,10 +5,10 @@ import com.ai.rag.infra.config.RagProperties;
 import com.ai.tools.infra.tools.WeatherTools;
 import com.lab.tools.spi.DocumentSearchTool;
 import java.util.List;
-import lombok.RequiredArgsConstructor;
 import org.springframework.ai.mcp.annotation.McpResource;
 import org.springframework.ai.mcp.annotation.McpTool;
 import org.springframework.ai.mcp.annotation.McpToolParam;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 
@@ -19,13 +19,23 @@ import org.springframework.stereotype.Component;
     name = "module-mcp",
     havingValue = "true",
     matchIfMissing = false)
-@RequiredArgsConstructor
 public class McpServerToolsProvider {
 
-  private final WeatherTools weatherTools;
+  private final ObjectProvider<WeatherTools> weatherTools;
   private final DocumentSearchTool documentSearchTool;
   private final ChatService chatService;
   private final RagProperties ragProperties;
+
+  public McpServerToolsProvider(
+      ObjectProvider<WeatherTools> weatherTools,
+      DocumentSearchTool documentSearchTool,
+      ChatService chatService,
+      RagProperties ragProperties) {
+    this.weatherTools = weatherTools;
+    this.documentSearchTool = documentSearchTool;
+    this.chatService = chatService;
+    this.ragProperties = ragProperties;
+  }
 
   @McpTool(
       name = "get_weather",
@@ -33,7 +43,11 @@ public class McpServerToolsProvider {
   public String getWeather(
       @McpToolParam(description = "The city name to get weather for", required = true)
           String city) {
-    return weatherTools.getWeather(city);
+    WeatherTools tools = weatherTools.getIfAvailable();
+    if (tools == null) {
+      return "Demo weather tools are disabled";
+    }
+    return tools.getWeather(city);
   }
 
   @McpTool(name = "get_forecast", description = "Get weather forecast for a specified city")
@@ -41,7 +55,11 @@ public class McpServerToolsProvider {
       @McpToolParam(description = "The city name", required = true) String city,
       @McpToolParam(description = "Number of days for forecast (default: 3)", required = false)
           Integer days) {
-    return weatherTools.getForecast(city, days);
+    WeatherTools tools = weatherTools.getIfAvailable();
+    if (tools == null) {
+      return "Demo weather tools are disabled";
+    }
+    return tools.getForecast(city, days);
   }
 
   @McpTool(

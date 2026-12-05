@@ -34,9 +34,9 @@ pnpm install
 pnpm dev ai
 ```
 
-This starts AI (API on port 9000, web on port 4200) and the local
-services it needs. For API keys, Ollama embeddings, and troubleshooting,
-see [`Sources/ai/README.md`](Sources/ai/README.md).
+This starts AI (API on port 9000, web on port 4200) and local services
+such as Ollama when tagged under `scope:ai`. For API keys, embeddings,
+and troubleshooting, see [`Sources/ai/README.md`](Sources/ai/README.md).
 
 Start another product in the same command when you need it:
 

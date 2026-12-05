@@ -1,7 +1,16 @@
 import nx from '@nx/eslint-plugin';
 
 /** Products allowed in the workspace; `nx g @lab/plugin:product` adds new ones. */
-const products = ['ai', 'iam'];
+const products = [
+  'ai',
+  'chat',
+  'commerce',
+  'iam',
+  'lowcode',
+  'ml',
+  'portfolio',
+  'three',
+];
 
 export default [
   ...nx.configs['flat/base'],

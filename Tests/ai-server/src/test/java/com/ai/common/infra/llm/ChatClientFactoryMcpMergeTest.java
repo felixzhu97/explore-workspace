@@ -7,6 +7,7 @@ import static org.mockito.Mockito.when;
 
 import com.ai.common.infra.prompt.PromptTemplates;
 import com.ai.common.service.llm.TextChatOptions;
+import com.ai.testsupport.FixedObjectProvider;
 import com.ai.tools.domain.model.WeatherSimulator;
 import com.ai.tools.infra.tools.DateTimeTools;
 import com.ai.tools.infra.tools.WeatherTools;
@@ -16,6 +17,7 @@ import java.time.Clock;
 import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.springframework.ai.chat.memory.ChatMemory;
 import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.ai.openai.OpenAiChatOptions;
 import org.springframework.ai.tool.ToolCallback;
@@ -81,12 +83,12 @@ class ChatClientFactoryMcpMergeTest {
 
     return new ChatClientFactory(
         resolver,
-        mock(org.springframework.ai.chat.memory.ChatMemory.class),
+        mock(ChatMemory.class),
         new PromptTemplates(),
-        new WeatherTools(new WeatherSimulator()),
+        new FixedObjectProvider<>(new WeatherTools(new WeatherSimulator())),
         new StubDocumentSearchTool(),
         new StubWebSearchTool(),
-        new DateTimeTools(Clock.systemUTC()),
+        new FixedObjectProvider<>(new DateTimeTools(Clock.systemUTC())),
         mcpProvider,
         mock(ObjectProvider.class),
         false);
