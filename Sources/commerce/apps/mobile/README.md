@@ -1,5 +1,4 @@
-# Mobile app (Expo)
-
+# Mobile app（Expo）
 React Native mobile app for the shopping system. Built with Expo and Expo Router.
 
 ## Requirements

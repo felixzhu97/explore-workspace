@@ -61,27 +61,25 @@ docker run -d -p 6333:6333 qdrant/qdrant
 Constants in [`config.py`](config.py); only `OPENAI_API_KEY` comes from
 `server/.env`.
 
-| Constant                 | Description                                   | Value |
-| ------------------------ | --------------------------------------------- | ----- |
-| `UPLOADS_DIR`            | Saved uploads                                 | `server/rag/uploads` |
-| `QDRANT_URL`             | Qdrant server; empty means embedded           | `""` |
-| `QDRANT_PATH`            | Embedded Qdrant directory                     | `server/rag/data/qdrant` |
-| `QDRANT_TIMEOUT`         | Qdrant client timeout (seconds)               | `30` |
-| `QDRANT_VECTOR_SIZE`     | Unused by collections, which are created with 768 dimensions | `768` |
-| `EMBEDDING_PROVIDER`     | `"ollama"` or `"openai"`                      | `"ollama"` |
-| `EMBEDDING_MODEL`        | Ollama embedding model                        | `"nomic-embed-text"` |
-| `OPENAI_EMBEDDING_MODEL` | OpenAI embedding model                        | `"text-embedding-3-small"` |
-| `OLLAMA_BASE_URL`        | Ollama server                                 | `"http://localhost:11434"` |
-| `LLM_PROVIDER`           | `"ollama"` or `"openai"`                      | `"ollama"` |
-| `LLM_MODEL`              | Ollama chat model                             | `"qwen3-coder:30b"` |
-| `OPENAI_LLM_MODEL`       | OpenAI chat model                             | `"gpt-4-turbo-preview"` |
-| `LLM_TIMEOUT`            | Ollama request timeout (seconds)              | `120` |
-| `CHUNK_SIZE` / `CHUNK_OVERLAP` | Chunk size and overlap (tokens)         | `256` / `50` |
-| `CRAWLER_TIMEOUT`        | Webpage fetch timeout (seconds)               | `30` |
-| `CONTENT_API_URL`        | Content API base URL for sync                 | `"http://localhost:3000"` |
-| `RERANK_ENABLED`         | Call the rerank sidecar; skipped if it is down | `True` |
-| `RERANK_URL`             | Rerank sidecar base URL                       | `"http://127.0.0.1:8091"` |
-| `RERANK_TIMEOUT`         | Rerank request timeout (seconds)              | `30.0` |
+- `UPLOADS_DIR` — Saved uploads: `server/rag/uploads`
+- `QDRANT_URL` — Qdrant server; empty means embedded: `""`
+- `QDRANT_PATH` — Embedded Qdrant directory: `server/rag/data/qdrant`
+- `QDRANT_TIMEOUT` — Qdrant client timeout (seconds): `30`
+- `QDRANT_VECTOR_SIZE` — Unused by collections, which are created with 768 dimensions: `768`
+- `EMBEDDING_PROVIDER` — `"ollama"` or `"openai"`: `"ollama"`
+- `EMBEDDING_MODEL` — Ollama embedding model: `"nomic-embed-text"`
+- `OPENAI_EMBEDDING_MODEL` — OpenAI embedding model: `"text-embedding-3-small"`
+- `OLLAMA_BASE_URL` — Ollama server: `"http://localhost:11434"`
+- `LLM_PROVIDER` — `"ollama"` or `"openai"`: `"ollama"`
+- `LLM_MODEL` — Ollama chat model: `"qwen3-coder:30b"`
+- `OPENAI_LLM_MODEL` — OpenAI chat model: `"gpt-4-turbo-preview"`
+- `LLM_TIMEOUT` — Ollama request timeout (seconds): `120`
+- `CHUNK_SIZE` / `CHUNK_OVERLAP` — Chunk size and overlap (tokens): `256` / `50`
+- `CRAWLER_TIMEOUT` — Webpage fetch timeout (seconds): `30`
+- `CONTENT_API_URL` — Content API base URL for sync: `"http://localhost:3000"`
+- `RERANK_ENABLED` — Call the rerank sidecar; skipped if it is down: `True`
+- `RERANK_URL` — Rerank sidecar base URL: `"http://127.0.0.1:8091"`
+- `RERANK_TIMEOUT` — Rerank request timeout (seconds): `30.0`
 
 ### Rerank sidecar
 

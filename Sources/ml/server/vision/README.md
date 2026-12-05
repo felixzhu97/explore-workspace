@@ -1,4 +1,4 @@
-# Vision service — image labeling and content moderation (ResNet50 + NudeNet)
+# Vision（ResNet50 + NudeNet）
 
 Package `vision` in the single ML app (port 8000): `module.py` /
 `config.py` / `controller/` / `service/` / `domain/` / `infra/` / `tests/` /
@@ -7,11 +7,9 @@ Package `vision` in the single ML app (port 8000): `module.py` /
 
 ## API
 
-| Route | Input | Response |
-| ----- | ----- | -------- |
-| `POST /api/v1/images:predict` | multipart `file`, or JSON `{image_url}` | `{labels, predictions: [{label, score}]}` (top `TOP_K`) |
-| `POST /api/v1/images:moderate` | multipart `file`, or JSON `{image_url}` | `{safe, categories, scores, thresholds, frames: []}` |
-| `POST /api/v1/videos:moderate` | multipart `file`, or JSON `{video_url}` | `{safe, categories, scores, thresholds, frames: [{offset_seconds, scores, safe}]}` |
+- `POST /api/v1/images:predict` — multipart `file`, or JSON `{image_url}`: `{labels, predictions: [{label, score}]}` (top `TOP_K`)
+- `POST /api/v1/images:moderate` — multipart `file`, or JSON `{image_url}`: `{safe, categories, scores, thresholds, frames: []}`
+- `POST /api/v1/videos:moderate` — multipart `file`, or JSON `{video_url}`: `{safe, categories, scores, thresholds, frames: [{offset_seconds, scores, safe}]}`
 
 `categories` lists only flagged categories with their highest score.
 `scores` holds every checked category (for video, its peak across frames)
@@ -29,15 +27,13 @@ without checking.
 
 Constants in [`config.py`](config.py):
 
-| Constant | Value |
-| -------- | ----- |
-| `MODEL_PATH` / `LABELS_PATH` | `None` / ImageNet labels (ResNet50) |
-| `TOP_K` | `10` |
-| `REQUEST_TIMEOUT` (seconds; doubled for video) | `15.0` |
-| `MAX_IMAGE_SIZE` (pixels, longest side) | `800` |
-| `MODERATION_ENABLED` / `MODERATION_THRESHOLD` | `True` / `0.15` |
-| `NSFW_ENABLED` / `NSFW_THRESHOLD` | `True` / `0.35` |
-| `MAX_VIDEO_FRAMES` / `VIDEO_FRAME_INTERVAL_SEC` | `30` / `2.0` |
+- `MODEL_PATH` / `LABELS_PATH` — `None` / ImageNet labels (ResNet50)
+- `TOP_K` — `10`
+- `REQUEST_TIMEOUT` (seconds; doubled for video) — `15.0`
+- `MAX_IMAGE_SIZE` (pixels, longest side) — `800`
+- `MODERATION_ENABLED` / `MODERATION_THRESHOLD` — `True` / `0.15`
+- `NSFW_ENABLED` / `NSFW_THRESHOLD` — `True` / `0.35`
+- `MAX_VIDEO_FRAMES` / `VIDEO_FRAME_INTERVAL_SEC` — `30` / `2.0`
 
 ## Fine-tuned classifier
 

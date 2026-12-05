@@ -1,5 +1,4 @@
-# Admin (Angular)
-
+# Admin（Angular）
 Minimal admin UI for the shopping system.
 
 ## Run

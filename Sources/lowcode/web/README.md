@@ -25,38 +25,32 @@ Lowcode brings visual page building into everyday product work. Our mission is t
 
 ## Features
 
-| Area | Capability |
-|------|------------|
-| **Canvas** | Drag-and-drop layout, component tree, properties panel, responsive device preview |
-| **Components** | Built-in UI kit, charts, forms; custom component builder and grouping |
-| **Data** | Data sources, binding, and table / list / card style views |
-| **Theme** | Theme tokens and animation editor |
-| **Templates** | Gallery of page templates to start from |
-| **Export** | Export designed pages as front-end code |
-| **Persistence** | Local project state via browser LocalStorage; undo / redo history |
+- Canvas — Drag-and-drop layout, component tree, properties panel, responsive device preview
+- Components — Built-in UI kit, charts, forms; custom component builder and grouping
+- Data — Data sources, binding, and table / list / card style views
+- Theme — Theme tokens and animation editor
+- Templates — Gallery of page templates to start from
+- Export — Export designed pages as front-end code
+- Persistence — Local project state via browser LocalStorage; undo / redo history
 
 ## Tech Stack
 
-| Layer | Choice |
-|-------|--------|
-| App | Next.js 16 (App Router), React 19, TypeScript |
-| UI | Tailwind CSS, Radix UI, Lucide |
-| DnD | React DnD |
-| State | Zustand |
-| Charts | Recharts |
-| Forms | React Hook Form + Zod |
-| Tests | Vitest + Testing Library |
+- App — Next.js 16 (App Router), React 19, TypeScript
+- UI — Tailwind CSS, Radix UI, Lucide
+- DnD — React DnD
+- State — Zustand
+- Charts — Recharts
+- Forms — React Hook Form + Zod
+- Tests — Vitest + Testing Library
 
 Source is organized by **business domain** under `src/{domain}/` (UI, stores, and helpers colocated). Shared UI lives in `src/components/`, shared hooks in `src/hooks/`, and shared utilities in `src/lib/`. See [Glossary](../../docs/lowcode/Glossary.md) and the local skill
 [`lowcode-architecture`](~/.cursor/skills/reference/lab/lowcode-architecture.md).
 
 ## Prerequisites
 
-| Tool | Version |
-|------|---------|
-| Node.js | 18+ |
-| pnpm | latest recommended |
-| Git | latest |
+- Node.js — 18+
+- pnpm — latest recommended
+- Git — latest
 
 No API keys are required for the local editor.
 
@@ -104,20 +98,16 @@ lowcode/
 
 ## Deployment
 
-| Target | Notes |
-|--------|--------|
-| [Vercel](https://vercel.com) | Recommended for Next.js; import the GitHub repo and deploy |
-| Self-hosted | `pnpm build` then `pnpm start` (binds to the host `PORT` when set) |
+- [Vercel](https://vercel.com) — Recommended for Next.js; import the GitHub repo and deploy
+- Self-hosted — `pnpm build` then `pnpm start` (binds to the host `PORT` when set)
 
 ## Documentation
 
-| Doc | Link |
-|-----|------|
-| Quick start | [docs/QUICKSTART.md](../../docs/lowcode/QUICKSTART.md) |
-| C4 model | [docs/c4-model/](../../docs/lowcode/c4-model/) |
-| Glossary | [docs/Glossary.md](../../docs/lowcode/Glossary.md) |
-| User story map | [docs/User-Story-Map.md](../../docs/lowcode/User-Story-Map.md) |
-| Architecture Definition (TOGAF) | [docs/togaf/Architecture-Definition-Document.md](../../docs/lowcode/togaf/Architecture-Definition-Document.md) |
+- Quick start — [docs/QUICKSTART.md](../../docs/lowcode/QUICKSTART.md)
+- C4 model — [docs/c4-model/](../../docs/lowcode/c4-model/)
+- Glossary — [docs/Glossary.md](../../docs/lowcode/Glossary.md)
+- User story map — [docs/User-Story-Map.md](../../docs/lowcode/User-Story-Map.md)
+- Architecture Definition (TOGAF) — [docs/togaf/Architecture-Definition-Document.md](../../docs/lowcode/togaf/Architecture-Definition-Document.md)
 
 [C1-Context.puml](../../docs/lowcode/c4-model/C1-Context.puml)
 

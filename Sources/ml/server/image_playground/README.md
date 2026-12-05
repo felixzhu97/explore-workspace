@@ -5,9 +5,7 @@ Package `image_playground` in the single ML app (port 8000):
 `module.py` / `config.py` / `controller/` / `service/` / `domain/` / `infra/` /
 `tests/` / `training/`.
 
-| Capability | Default backend | Local path (under `LOCAL_MODELS_ROOT`) | Other |
-| ---------- | --------------- | -------------------------------------- | ----- |
-| Image      | `qwen`          | `image/models/Qwen-Image`              | `IMAGE_BACKEND = "sd"` (`runwayml/stable-diffusion-v1-5`) |
+- Image — `qwen`: `image/models/Qwen-Image`; `IMAGE_BACKEND = "sd"` (`runwayml/stable-diffusion-v1-5`)
 
 `IMAGE_MODEL` follows the backend; edit it in `config.py` to load another
 model.
@@ -36,13 +34,11 @@ Poll the job until `status` is `succeeded`, then fetch `image_url`.
 Constants in [`config.py`](config.py); the device is CUDA, then MPS, then
 CPU.
 
-| Constant | Value |
-| -------- | ----- |
-| `BASE_URL` (shared, `server/config.py`) | `http://localhost:8000` |
-| `IMAGE_OUTPUT` | `image_playground/output/image` |
-| `IMAGE_BACKEND` / `IMAGE_MODEL` | `"qwen"` / per backend |
-| `IMAGE_LORA_PATH` / `IMAGE_LORA_SCALE` | `None` / `1.0` |
-| `LOCAL_MODELS_ROOT` (shared) | `~/Codes/models` |
+- `BASE_URL` (shared, `server/config.py`) — `http://localhost:8000`
+- `IMAGE_OUTPUT` — `image_playground/output/image`
+- `IMAGE_BACKEND` / `IMAGE_MODEL` — `"qwen"` / per backend
+- `IMAGE_LORA_PATH` / `IMAGE_LORA_SCALE` — `None` / `1.0`
+- `LOCAL_MODELS_ROOT` (shared) — `~/Codes/models`
 
 The app sets `HF_ENDPOINT=https://hf-mirror.com` when it is unset.
 

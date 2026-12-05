@@ -1,8 +1,7 @@
-## Portfolio Analytics (Python FastAPI)
-
+## Portfolio Analytics（Python FastAPI）
 Backend service providing portfolio analytics for the mobile and web clients. It uses **TimescaleDB** (PostgreSQL extension) for time-series portfolio history, **Redis** for caching, **PostgreSQL** for portfolio metadata, and **Kafka** for messaging. The codebase follows **Clean Architecture**: domain at the centre, application use cases and ports, infrastructure implementing ports, and API as the composition root.
 
-### Clean Architecture (layers)
+### Clean Architecture
 
 ```
                     ┌─────────────────────────────────────────┐
@@ -36,7 +35,7 @@ Backend service providing portfolio analytics for the mobile and web clients. It
 - **Infrastructure** (`src/infrastructure/`): Database (ORM, repositories, session), **cache** (Redis via `cache/redis_cache.py`), external services (analytics, market data), message brokers (Kafka). Implements application ports.
 - **API** (`src/api/`): HTTP endpoints, schemas, mappers, and dependency injection. Composition root: `composition.py` (lifespan), `dependencies.py` (per-request wiring), `crud_helpers.py` (generic CRUD routes). Entrypoint is `main.py`. Lifespan creates engine, session factory, Redis, quote repo, Kafka consumers; `get_session` uses `request.app.state.session_factory` so DB work runs on the same event loop. `get_realtime_quote_repo` accepts both `Request` and `WebSocket` for WebSocket routes.
 
-### Infrastructure (runtime)
+### Infrastructure
 
 Start core services (TimescaleDB, Redis, Kafka) or the full stack including MinIO, ClickHouse, Airflow, MLflow (from this directory):
 
@@ -79,7 +78,7 @@ pip install -r requirements.txt
 export DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:5433/portfolio
 export KAFKA_BOOTSTRAP_SERVERS=127.0.0.1:9092
 
-# Start DB/Kafka first (from project root: docker compose -f apps/server-python/docker-compose.yml up -d)
+# Start DB/Kafka first
 .venv/bin/alembic upgrade head
 .venv/bin/uvicorn main:app --host 0.0.0.0 --port 8800 --reload
 ```
@@ -117,14 +116,12 @@ alembic current        # Show current revision
 
 **Blockchain**: Demo endpoints are on the Java API. See [User Story E11](../../../docs/portfolio/user-stories/E11-blockchain-demo.md) and [C4](../../../docs/portfolio/c4-model/).
 
-### AI, ML and DL (integrated into business flows)
+### AI, ML and DL
 
 AI/ML is integrated into analytics and risk flows. Domain CRUD lives in Java; when Java proxies analytics or enrichment requests to Python, these compute services run:
 
-| Business flow | AI/ML integration |
-|---------------|-------------------|
-| **Risk metrics** | `POST /risk-metrics/compute` computes VaR from portfolio history using SciPy (parametric) or NumPy (historical). `POST /risk-metrics/compute-batch` for batch VaR. |
-| **Analytics** | Forecast, sentiment, summarisation via `AnalyticsApplicationService`; ClickHouse, MLflow integration. |
+- Risk metrics — `POST /risk-metrics/compute` computes VaR from portfolio history using SciPy (parametric) or NumPy (historical). `POST /risk-metrics/compute-batch` for batch VaR.
+- Analytics — Forecast, sentiment, summarisation via `AnalyticsApplicationService`; ClickHouse, MLflow integration.
 
 Libraries used: **SciPy** (parametric VaR), **NumPy** (historical VaR), **statsmodels** (forecast), **VADER** (sentiment), **sumy/nltk** (summarisation). Optional: **Ollama**, **Hugging Face** via `AnalyticsApplicationService`; **PyTorch** and **MLflow** for model training and inference.
 
@@ -154,15 +151,13 @@ Libraries used: **SciPy** (parametric VaR), **NumPy** (historical VaR), **statsm
 
 The service integrates a Python-centric big data stack alongside the core API. All components are optional and started via `docker compose up -d` from this directory.
 
-| Component | Purpose | Port / URL |
-|-----------|---------|------------|
-| **MinIO** | S3-compatible object storage (data lake) | 9000 (API), 9001 (console) |
-| **Delta Lake** | ACID table format on object storage; used by PySpark jobs | Via Spark / MinIO paths |
-| **ClickHouse** | OLAP analytics store for batch/stream results | 8123 (HTTP), 9009 (native) |
-| **PySpark** | Batch processing (e.g. batch VaR, Delta writes) | N/A (job process) |
-| **Faust** | Lightweight stream processing (Kafka consumers) | N/A (worker process) |
-| **Airflow** | DAG orchestration for batch and ML jobs | 8080 (webserver) |
-| **MLflow** | Experiment tracking and model registry | 5001 |
+- MinIO — S3-compatible object storage (data lake): 9000 (API), 9001 (console)
+- Delta Lake — ACID table format on object storage; used by PySpark jobs: Via Spark / MinIO paths
+- ClickHouse — OLAP analytics store for batch/stream results: 8123 (HTTP), 9009 (native)
+- PySpark — Batch processing (e.g. batch VaR, Delta writes): N/A (job process)
+- Faust — Lightweight stream processing (Kafka consumers): N/A (worker process)
+- Airflow — DAG orchestration for batch and ML jobs: 8080 (webserver)
+- MLflow — Experiment tracking and model registry: 5001
 
 - **Batch VaR**: `POST /api/v1/risk-metrics/compute-batch` accepts `portfolio_ids`, `days`, `confidence`, `method` and returns VaR per portfolio. Standalone job: `python -m jobs.batch.var_batch [--input path.json] [--delta-path ...]` (writes to ClickHouse and optionally Delta).
 - **Delta read**: Run `python -m jobs.batch.delta_sync_info` to sync Delta table stats to ClickHouse; then `GET /api/v1/analytics/delta-info?path=...` returns row count and sample.

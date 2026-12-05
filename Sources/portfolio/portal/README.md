@@ -12,11 +12,9 @@ React (Vite) portal application with Robinhood-style UI. Part of the FinPulse mo
 
 ## Scripts
 
-| Command   | Description                |
-|----------|----------------------------|
-| `pnpm dev` | Start dev server (port 3101) |
-| `pnpm build` | Production build           |
-| `pnpm preview` | Preview production build  |
+- `pnpm dev` — Start dev server (port 3101)
+- `pnpm build` — Production build
+- `pnpm preview` — Preview production build
 
 ## Run from workspace root
 

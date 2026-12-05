@@ -1,32 +1,46 @@
-# IAM
+# iam
 
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](../LICENSE)
-[![Java](https://img.shields.io/badge/Java-25-orange.svg)](https://adoptium.net/)
-[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.1-green.svg)](https://spring.io/projects/spring-boot)
-[![Angular](https://img.shields.io/badge/Angular-22-red.svg)](https://angular.dev/)
+`iam` is a reusable identity and access module. Use it so people and
+services can authenticate once, receive tokens through standard
+protocols, and obtain only the access a job needs.
 
-`iam` is a reusable identity and access module. Use it so people and services can authenticate once, receive tokens through standard protocols, and obtain only the access a job needs.
+The module issues and validates OpenID Connect tokens for relying
+parties, models lasting principals as IAM User, Group, and Role,
+evaluates identity-based policy, issues short-lived STS sessions after
+AssumeRole, and keeps management and authorization outcomes auditable.
+An Angular login console covers form sign-in and the OAuth authorize
+path. A native SwiftUI hello-world app (**IAM**) lives under `ios/`.
 
-The module issues and validates OpenID Connect tokens for relying parties, models lasting principals as IAM User, Group, and Role, evaluates identity-based policy, issues short-lived STS sessions after AssumeRole, and keeps management and authorization outcomes auditable. An Angular login SPA covers form sign-in and the OAuth authorize path.
-
-`iam` is built with Java 25, Spring Boot, Spring Authorization Server, Spring Security, Spring Data JPA, and Liquibase. A native SwiftUI hello-world app (**IAM**) lives under `ios/`. Trust boundaries and integration rules live in the [Guideline](../docs/iam/Guideline.md).
+`iam` is built with Java 25, Spring Boot, Spring Authorization Server,
+Spring Security, Spring Data JPA, and Liquibase. Trust boundaries and
+integration rules live in the
+[Guideline](../../docs/iam/Guideline.md).
 
 ## Get started
 
 ### Requirements
 
-You need JDK 25+, Node.js 20+, pnpm 8+, and Git. PlantUML is optional if you want to regenerate C4 diagrams locally.
+You need JDK 25+, Node.js 24+, pnpm 11+, and Git. PlantUML is optional
+if you want to regenerate C4 diagrams locally.
 
 ### Initial install
+
+From the lab workspace root:
 
 ```bash
 git clone https://github.com/felixzhu97/lab.git
 cd lab
-cp iam/server/.env.example iam/server/.env   # optional local overrides
+cp Sources/iam/server/.env.example Sources/iam/server/.env
 pnpm install
-pnpm dev iam   # server http://localhost:9100, console http://localhost:4201
 ```
 
+### Run your first product
+
+```bash
+pnpm dev iam
+```
+
+This starts the API on port 9100 and the console on port 4201.
 OpenID Provider Configuration is published at:
 
 ```text
@@ -43,88 +57,73 @@ http://localhost:4201/sign-in
 
 Sign in with username `demo` and password `demo-password`.
 
-The console dev server on port `4201` proxies the paths it calls (`/api`,
-`/login`, `/logout`, `/ott`, `/webauthn`) to the server on `9100`. Sign-in pages live under `/sign-in`, so no page shares a path with
-a server endpoint. A packaged build serves the same pages from the server at
+The console on port 4201 proxies `/api`, `/login`, `/logout`, `/ott`,
+and `/webauthn` to the server on port 9100. Sign-in pages live under
+`/sign-in`. A packaged build serves the same pages from the server at
 `http://localhost:9100/sign-in`.
 
 ### Register an OIDC client
 
-Relying parties start at `/oauth2/authorize`. Keep `client_secret` on the relying party’s back-channel token exchange—never in browser URLs. Safe query parameters on the authorize and login paths include `client_id`, plus OIDC `state` and PKCE material.
+Relying parties start at `/oauth2/authorize`. Keep `client_secret` on
+the relying party’s back-channel token exchange — never in browser
+URLs.
 
-After signing in, register clients in the console or over the API:
-
-| | |
-|--|--|
-| Console | `http://localhost:9100/clients` · `http://localhost:9100/clients/new` |
-| API | `POST /api/v1/clients`, `GET /api/v1/clients`, `GET /api/v1/clients/{clientId}` |
-
-`POST /api/v1/clients` accepts `clientName`, `redirectUris`, and optional `postLogoutRedirectUris`, `clientUri`, `scopes`, `responseTypes` (`code`), `authorizationGrantTypes` (`authorization_code`, optional `refresh_token`), and `clientAuthenticationMethods` (`client_secret_basic` \| `client_secret_post` \| `none`). For confidential clients, the secret is returned **once** on create.
-
-Optional seed clients can be declared under `app.oidc.seed-clients` / matching env vars in `.env.example` for local development.
+After signing in, register clients in the console
+(`http://localhost:9100/clients`) or over the API
+(`POST /api/v1/clients`). For confidential clients, the secret is
+returned once on create. Optional seed clients can be declared under
+`app.oidc.seed-clients` in `.env.example` for local development.
 
 ### Provision with SCIM
 
-Enterprise IdPs such as Okta and Microsoft Entra ID provision users and groups at `/scim/v2` (SCIM 2.0, `application/scim+json`). They authenticate with the `scim-provisioner` client (`client_credentials`, scope `write:iam_scim`); set `IAM_CLIENT_SCIM_PROVISIONER_SECRET` to enable it.
+Enterprise IdPs provision users and groups at `/scim/v2` (SCIM 2.0,
+`application/scim+json`) with the `scim-provisioner` client
+(`client_credentials`, scope `write:iam_scim`). Set
+`IAM_CLIENT_SCIM_PROVISIONER_SECRET` to enable it.
 
-IAM then pushes users to AI's `/scim/v2/Users` with its own `iam-scim-outbound` client (`write:ai_scim`). Push stays off until `AI_SCIM_URL` is set; `AI_SCIM_ASSIGNMENT_GROUP` limits it to one group's members. Pushes run after commit through Spring Modulith event publications and are retried until they succeed. See [E8 SCIM provisioning](../docs/iam/user-stories/E8-scim-provisioning.md) for behavior and manual validator checks.
+IAM can push users to AI’s `/scim/v2/Users` with `iam-scim-outbound`
+(`write:ai_scim`). Push stays off until `AI_SCIM_URL` is set. See
+[E8 SCIM provisioning](../../docs/iam/user-stories/E8-scim-provisioning.md).
 
 ### Configuration
 
-| Variable | Purpose |
-|----------|---------|
-| `SERVER_PORT` | HTTP port (default `9100`) |
-| `OIDC_ISSUER` | Issuer URL (default `http://localhost:9100`) |
-| `APP_DEMO_USER_*` | Local demo IAM User for form login |
-| `APP_TOTP_ENCRYPT_PASSWORD` | Password for encrypting TOTP secrets at rest (required) |
-| `APP_TOTP_ENCRYPT_SALT` | Hex salt for TOTP secret encryption (required) |
-| Seed client env vars | Optional bootstrap OIDC client entries |
-| `IAM_CLIENT_SCIM_PROVISIONER_SECRET` | Secret for the enterprise IdP SCIM client (blank disables it) |
-| `IAM_CLIENT_SCIM_OUTBOUND_SECRET` | Secret for IAM's push client to AI |
-| `AI_SCIM_URL` | AI SCIM base URL, `https` outside localhost (blank disables push) |
-| `AI_SCIM_ASSIGNMENT_GROUP` | Optional group whose members are pushed |
+- `SERVER_PORT` — HTTP port (default `9100`)
+- `OIDC_ISSUER` — issuer URL (default `http://localhost:9100`)
+- `APP_DEMO_USER_*` — local demo IAM User for form login
+- `APP_TOTP_ENCRYPT_PASSWORD` — password for encrypting TOTP secrets
+  at rest (required)
+- `APP_TOTP_ENCRYPT_SALT` — hex salt for TOTP secret encryption
+  (required)
 
-Do not commit real secrets.
-
-### Testing
-
-```bash
-./gradlew :iam-server:test
-```
-
-### Deploy
-
-Production is a single Render Web Service (Docker): console SPA and OIDC API share one origin.
-
-1. Connect the GitHub repo [`felixzhu97/iam`](https://github.com/felixzhu97/iam) with the Blueprint in [`render.yaml`](render.yaml) (Dashboard → New → Blueprint, or Render’s Blueprint docs).
-2. After the first URL exists, set **`OIDC_ISSUER=https://<service>.onrender.com`** in the Render Dashboard (env `sync: false`), plus `APP_DEMO_USER_PASSWORD` and any seed client secrets you need, then redeploy.
-3. Verify `GET /actuator/health` and OpenID discovery at `/.well-known/openid-configuration`, then open the console on the same host.
-
-Plan is Render Starter (Oregon). Disk for H2 under `/app/data` is ephemeral on Starter—same cloud-minimal approach as ai.
+See [`server/.env.example`](server/.env.example) for the full list.
 
 ## Next steps
 
-- Read the [Guideline](../docs/iam/Guideline.md) for IAM trust boundaries and Spring Security–related resources.
-- Align terms with the [Glossary](../docs/iam/Glossary.md).
-- Cite protocols and standards in [Reference](../docs/iam/Reference.md) (workspace index: [docs/Reference.md](../docs/Reference.md)).
-- Browse the [C4 model](../docs/iam/c4-model/) for context, containers, and the domain model.
-- See the [User Story Map](../docs/iam/User-Story-Map.md) for product journeys.
-- Open the native iOS skeleton: [`ios/`](ios) (scheme **IAM**).
-- Build and run diagrams from `docs/c4-model/*.puml` when PlantUML is available.
-- Review [Spring Authorization Server](https://docs.spring.io/spring-authorization-server/reference/index.html) and [Spring Security OAuth2](https://docs.spring.io/spring-security/reference/servlet/oauth2/index.html).
+- Read the [Guideline](../../docs/iam/Guideline.md) and
+  [Glossary](../../docs/iam/Glossary.md).
+- Browse the [C4 model](../../docs/iam/c4-model/) and
+  [User Story Map](../../docs/iam/User-Story-Map.md).
+- Open zero-trust goals under [`docs/iam/goals/`](../../docs/iam/goals/).
+- Open the native iOS skeleton under [`ios/`](ios/).
+
+Run tests with `./gradlew :iam-server:test` from the workspace root.
 
 ## Contributing
 
-See [CONTRIBUTING.md](../CONTRIBUTING.md). Keep changes small and let CI stay green: [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs Checkstyle and tests. Weekly GitHub Actions updates come from [Dependabot](.github/dependabot.yml). Participation is governed by the [Code of Conduct](../CODE_OF_CONDUCT.md).
+Contributions to `iam` are welcome and encouraged. Please see
+[CONTRIBUTING.md](../../CONTRIBUTING.md). Keep domain and API names
+aligned with the [Glossary](../../docs/iam/Glossary.md). Participation
+is governed by the [Code of Conduct](../../CODE_OF_CONDUCT.md).
 
-## Security
+Report vulnerabilities privately as described in
+[SECURITY.md](../../SECURITY.md).
 
-Report vulnerabilities as described in [SECURITY.md](../SECURITY.md).
+## Project status
 
-## Project Status
-
-IAM is under active development. Behavior may change across minor versions until the module reaches a stable release line. Prefer the Guideline and Glossary as the source of truth for naming and trust boundaries while the surface area evolves.
+`iam` is under active development. Protocols stay standard-facing;
+console UX, seed clients, and policy surfaces may change before a
+1.0 release.
 
 ## License
 
-[Apache-2.0](../LICENSE) © 2026 Felix Zhu
+[Apache License 2.0](../../LICENSE)

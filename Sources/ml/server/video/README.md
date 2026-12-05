@@ -35,11 +35,9 @@ Poll the job until `status` is `succeeded`, then fetch `video_url`.
 Constants in [`config.py`](config.py); the device is CUDA, then MPS, then
 CPU.
 
-| Constant | Value |
-| -------- | ----- |
-| `BASE_URL` (shared, `server/config.py`) | `http://localhost:8000` |
-| `VIDEO_OUTPUT` | `video/output/video` |
-| `COGVIDEOX_MODEL` | `THUDM/CogVideoX-2b` (Hugging Face id; `LOCAL_MODELS_ROOT` is not used) |
+- `BASE_URL` (shared, `server/config.py`) — `http://localhost:8000`
+- `VIDEO_OUTPUT` — `video/output/video`
+- `COGVIDEOX_MODEL` — `THUDM/CogVideoX-2b` (Hugging Face id; `LOCAL_MODELS_ROOT` is not used)
 
 The app sets `HF_ENDPOINT=https://hf-mirror.com` when it is unset.
 

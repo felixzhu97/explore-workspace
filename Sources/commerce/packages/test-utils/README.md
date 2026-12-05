@@ -85,30 +85,30 @@ setupWebTests(); // 或 setupApiTests()
 
 ## 模块说明
 
-### Mocks (`src/mocks/`)
+### Mocks（`src/mocks/`）
 - `browser.ts` - 浏览器 API Mock
 - `nextjs.ts` - Next.js Router 和 Navigation Mock
 - `http.ts` - HTTP 请求/响应 Mock
 - `react-i18next.ts` - React i18next Mock
 - `zustand.ts` - Zustand Store Mock
 
-### Factories (`src/factories/`)
+### Factories（`src/factories/`）
 - `user.ts` - 用户数据工厂
 - `product.ts` - 产品数据工厂
 - `cart.ts` - 购物车数据工厂
 - `order.ts` - 订单数据工厂
 
-### Helpers (`src/helpers/`)
+### Helpers（`src/helpers/`）
 - `request-response.ts` - 请求/响应对象创建器
 - `async.ts` - 异步测试工具
 - `assertions.ts` - 断言扩展
 
-### React (`src/react/`)
+### React（`src/react/`）
 - `render.tsx` - 自定义渲染器
 - `queries.ts` - 查询工具扩展
 - `hooks.ts` - Hook 测试工具
 
-### Setup (`src/setup/`)
+### Setup（`src/setup/`）
 - `vitest-web.ts` - Web 应用的 Vitest 设置
 - `vitest-api.ts` - API 应用的 Vitest 设置
 

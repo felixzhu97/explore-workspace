@@ -1,25 +1,30 @@
-# Chat
+# chat
 
-`Chat` is a social messaging app you can use to share posts, browse Feed and Reels, message friends, and place calls. It is a pnpm + Turbo monorepo with a **Spring Boot API at the repo root**, Next.js web/admin under `src/main/web` and `src/main/admin`, Expo mobile under `src/main/mobile`, and optional Python side services in sibling [ml](https://github.com/felixzhu97/lab).
+`chat` is a social messaging product you can use to share posts, browse
+Feed and Reels, discover content on Explore, message friends, and place
+calls.
 
-Cross-language IM wire shapes are documented in [`im-contract/openapi.yaml`](im-contract/openapi.yaml) (protocol only). Web and mobile each keep their own chat/RTC client code aligned with that contract.
+The Spring Boot API lives under `server/`; Next.js web and admin under
+`web/` and `admin/`; Expo mobile under `mobile/`; and a native SwiftUI
+hello-world under `ios/`. Clients talk only to the Spring API over HTTPS
+and Socket.IO (plus WebRTC signaling). Optional AI, vision,
+recommendation, and RAG side services stay behind the API. Local Java
+defaults use H2 and Liquibase.
 
-Clients talk only to the Spring API over HTTPS and Socket.IO (plus WebRTC signaling). Optional AI, vision, recommendation, and RAG side services stay behind the API. Local Java defaults use H2 + Liquibase.
-
-**Live:** [https://explore-chat-web.vercel.app](https://explore-chat-web.vercel.app)
+Cross-language IM wire shapes are documented in
+[`im-contract/openapi.yaml`](im-contract/openapi.yaml).
 
 ## Get started
 
 ### Requirements
 
-- **JDK 25** (Java API)
-- Node.js 22 or later
-- pnpm 10 or later
-- Git
+You need JDK 25+, Node.js 24+, pnpm 11+, and Git. Optional:
+[Ollama](https://ollama.com/) and the sibling
+[`ml`](../ml/README.md) product for recommendation and media helpers.
 
-Optional: [Ollama](https://ollama.com/) and Python services in [ml](https://github.com/felixzhu97/lab) (`python_ml/`). See [Guideline](../docs/chat/Guideline.md) and [Glossary](../docs/chat/Glossary.md).
+### Initial install
 
-### Initial setup
+From the lab workspace root:
 
 ```bash
 git clone https://github.com/felixzhu97/lab.git
@@ -27,83 +32,72 @@ cd lab
 pnpm install
 ```
 
-### Run
-
-From the workspace root. Nested `chat/server/gradlew` is not used by Nx; the workspace root Gradle project is `:chat-server`.
+### Run your first product
 
 ```bash
 pnpm dev chat
+```
 
-# Mobile (Expo), in a second terminal
-pnpm --dir chat/mobile start
+This starts the HTTP API on port 9001, Socket.IO on port 9002, web on
+port 4000, admin on port 4001, and the local services they need.
 
-# With IAM Bearer validation
+Start mobile in a second terminal:
+
+```bash
+pnpm --dir Sources/chat/mobile start
+```
+
+With IAM Bearer validation:
+
+```bash
 CHAT_IAM_ISSUER_URI=http://localhost:9100 pnpm dev chat iam
 ```
 
-| Surface   | Default URL                           |
-| --------- | ------------------------------------- |
-| Web       | http://localhost:4000                 |
-| Admin     | http://localhost:4001                 |
-| Mobile    | Expo (`pnpm --dir chat/mobile start`) |
-| HTTP API  | http://localhost:9001                 |
-| Health    | http://localhost:9001/api/v1/health   |
-| Socket.IO | http://localhost:9002 (`/socket.io`)  |
-
 Demo user (seeded on API boot): `alice@example.com` / `123456`.
-
-```bash
-./gradlew :chat-server:checkstyleMain :chat-server:checkstyleTest :chat-server:test
-```
 
 ### Configuration
 
-| App / service | Example |
-| ------------- | ------- |
-| Java API | [`server/src/main/resources/application.yml`](server/src/main/resources/application.yml) |
-| IAM (optional) | `CHAT_IAM_ISSUER_URI=http://localhost:9100` (blank by default; disables IAM Bearer validation) |
-| Web | `NEXT_PUBLIC_API_URL=http://localhost:9001/api/v1` · `NEXT_PUBLIC_SOCKET_IO_URL=http://localhost:9002` |
-| Admin | `NEXT_PUBLIC_API_URL=http://localhost:9001/api/v1` |
-| Mobile (Expo) | `EXPO_PUBLIC_API_URL=http://localhost:9001` · `EXPO_PUBLIC_SOCKET_IO_URL=http://localhost:9002` |
-| iOS (native) | IAM client `chat-ios` · redirect `com.lab.chat://oauth/callback` · in-app `ASWebAuthenticationSession` ([iOS README](ios/README.md)) |
-
-## Screenshots
-
-<p align="center">
-  <img src="./screenshots/mobile-feed-new-01.png" width="180" alt="Mobile feed">
-  <img src="./screenshots/web-screen-1.png" width="280" alt="Web">
-  <img src="./screenshots/admin-dashboard.png" width="280" alt="Admin">
-</p>
+- Java API —
+  [`server/src/main/resources/application.yml`](server/src/main/resources/application.yml)
+- IAM (optional) — `CHAT_IAM_ISSUER_URI=http://localhost:9100` (blank
+  by default; disables IAM Bearer validation)
+- Web — `NEXT_PUBLIC_API_URL=http://localhost:9001/api/v1` ·
+  `NEXT_PUBLIC_SOCKET_IO_URL=http://localhost:9002`
+- Admin — `NEXT_PUBLIC_API_URL=http://localhost:9001/api/v1`
+- Mobile — `EXPO_PUBLIC_API_URL=http://localhost:9001` ·
+  `EXPO_PUBLIC_SOCKET_IO_URL=http://localhost:9002`
+- iOS — IAM client `chat-ios` · redirect
+  `com.lab.chat://oauth/callback` · see [`ios/README.md`](ios/README.md)
 
 ## Next steps
 
-- [Guideline](../docs/chat/Guideline.md) · [Glossary](../docs/chat/Glossary.md) · [Reference](../docs/chat/Reference.md)
-- [C4 model](../docs/chat/c4-model/README.md)
-- [User Story Map](../docs/chat/User-Story-Map.md)
+- Read the [Guideline](../../docs/chat/Guideline.md),
+  [Glossary](../../docs/chat/Glossary.md), and
+  [References](../../docs/chat/References.md).
+- Browse the [C4 model](../../docs/chat/c4-model/) and
+  [User Story Map](../../docs/chat/User-Story-Map.md).
+- Open the native iOS skeleton under [`ios/`](ios/).
 
-## Repository layout
-
-```text
-src/main/java            Spring Boot API (:9001 HTTP, :9002 Socket.IO)
-src/main/web             Next.js (:4000)
-src/main/admin           Admin (:4001)
-src/main/mobile          Expo / React Native
-packages/                Shared IM and analytics (web / Expo)
-docs/                    Guideline, Glossary, developer, C4
-```
-
-Optional ML helpers live in sibling [`ml`](https://github.com/felixzhu97/lab) under `python_ml/`, served as one app on `:8000` (`ML_API_URL`).
-
-Java features use per-feature packages: `controller` → `service` → `domain` ← `infra`, plus `mapper`.
+Run checks with
+`./gradlew :chat-server:checkstyleMain :chat-server:checkstyleTest :chat-server:test`
+from the workspace root.
 
 ## Contributing
 
-See [CONTRIBUTING.md](../CONTRIBUTING.md). Prefer a single English kebab-case branch slug, small PRs with a clear why and References, and keep Glossary terms plus C4 docs in sync when packages or APIs change. Participation is governed by the [Code of Conduct](../CODE_OF_CONDUCT.md).
+Contributions to `chat` are welcome and encouraged. Please see
+[CONTRIBUTING.md](../../CONTRIBUTING.md). Keep Glossary terms and C4
+docs in sync when packages or APIs change. Participation is governed by
+the [Code of Conduct](../../CODE_OF_CONDUCT.md).
 
-## Security
+Report vulnerabilities privately as described in
+[SECURITY.md](../../SECURITY.md).
 
-Report vulnerabilities as described in [SECURITY.md](../SECURITY.md).
+## Project status
+
+`chat` is under active development. Surfaces, ports, and module flags
+may change before a 1.0 release. In-app Explore stays the discovery
+surface for content; it is not product branding.
 
 ## License
 
-[Apache-2.0](../LICENSE) © 2026 Felix
+[Apache License 2.0](../../LICENSE)

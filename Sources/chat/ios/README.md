@@ -1,46 +1,48 @@
-# Chat iOS (SwiftUI)
-
-Native Chat client with password login and **in-app** IAM Sign in
+# Chat iOS（SwiftUI）
+Native Chat client with password login and in-app IAM Sign in
 (Authorization Code + PKCE via `ASWebAuthenticationSession`).
 
 Layout mirrors Apple’s [Food Truck](https://github.com/apple/sample-food-truck)
-sample: domain folders under `Chat/` (like `App/`), plus `Navigation/`,
-`General/`, and `Brand/`. Files inside each folder stay flat. Entry is
-`Chat/ExploreChatApp.swift`; keep `Assets.xcassets` and `Resources/` as bundles.
+sample: domain folders under `Chat/`, plus `Navigation/`, `General/`, and
+`Brand/`. Files inside each folder stay flat. Entry is
+`Chat/ExploreChatApp.swift`; keep `Assets.xcassets` and `Resources/` as
+bundles.
 
-The IAM button opens a **system auth sheet** over the app (Google / Apple OAuth
-style), not an external Safari hand-off.
+The IAM button opens a system auth sheet over the app, not an external
+Safari hand-off.
 
-## Requirements
+## Get started
 
-- Xcode 16+ / [XcodeGen](https://github.com/yonaskolb/XcodeGen)
-- iOS 17+
-- IAM (`http://localhost:9100`) and Chat API (`http://localhost:9001`)
-  with `CHAT_IAM_ISSUER_URI=http://localhost:9100`
+### Requirements
 
-## Open
+You need Xcode 16+ / [XcodeGen](https://github.com/yonaskolb/XcodeGen),
+iOS 17+, local IAM on port 9100, and Chat API on port 9001 with
+`CHAT_IAM_ISSUER_URI=http://localhost:9100`.
+
+### Open the project
+
+From the lab workspace root:
 
 ```bash
-cd src/main/ios
-xcodegen generate   # if Chat.xcodeproj is missing
+cd Sources/chat/ios
+xcodegen generate
 open Chat.xcodeproj
 ```
 
-## Sign in with IAM (self-test)
+### Sign in with IAM
 
 1. Start IAM (`:9100`) and Chat (`:9001`).
-2. On the login screen, tap **Sign in with IAM** (below the password form,
-   after the “or” divider).
-3. Complete login in the system sheet:
-   - client: `chat-ios`
-   - redirect: `com.lab.chat://oauth/callback`
-   - demo: `demo` / `demo-password`
+2. On the login screen, tap **Sign in with IAM**.
+3. Complete login in the system sheet — client `chat-ios`, redirect
+   `com.lab.chat://oauth/callback`, demo `demo` / `demo-password`.
 4. The app exchanges the code with PKCE, stores the IAM access token, and
    loads `/api/v1/auth/me`.
-5. Cancel the sheet — stay on login with no error toast.
-6. Password login (`alice@example.com` / `123456`) still works independently.
 
-## URL scheme
+## Next steps
 
-`CFBundleURLTypes` registers `com.lab.chat` in [`project.yml`](project.yml).
-Regenerate the Xcode project after changing URL types.
+- Product overview: [`../README.md`](../README.md)
+- Living docs: [`../../../docs/chat/`](../../../docs/chat/)
+
+## Contributing
+
+See [CONTRIBUTING.md](../../../CONTRIBUTING.md).

@@ -1,193 +1,75 @@
-# FinPulse
+# portfolio
 
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](../LICENSE)
-[![React](https://img.shields.io/badge/React-19-61DAFB.svg)](https://react.dev/)
-[![Java](https://img.shields.io/badge/Java-21-orange.svg)](https://openjdk.org/)
-[![pnpm](https://img.shields.io/badge/pnpm-10-F69220.svg)](https://pnpm.io/)
+`portfolio` is a wealth and portfolio product for holdings, markets,
+risk insights, payments, and advisor workflows. Investors and advisors
+use mobile and portal clients; operators use the admin console;
+analytics runs as a shared event path.
 
-FinPulse brings financial technology into everyday life. Our mission is to drive breakthroughs that benefit people, society, and the portfolios we manage every day.
+The Java Spring Boot API is the primary entry on port 8801. Python
+FastAPI analytics listens on port 8800. Admin and portal are web apps;
+mobile uses React Native and Expo. Shared packages live under
+`packages/` (`@lab/portfolio-analytics`, `@lab/portfolio-ui`,
+`@lab/portfolio-utils`). Living docs live under
+[`docs/portfolio/`](../../docs/portfolio/).
 
-Chinese docs: see bilingual [docs/Glossary.md](../docs/portfolio/Glossary.md). Living docs live under [`docs/portfolio/`](../docs/portfolio/).
+## Get started
 
-## Table of Contents
+### Requirements
 
-- [Features](#features)
-- [Screenshots](#screenshots)
-- [Tech Stack](#tech-stack)
-- [Prerequisites](#prerequisites)
-- [Getting Started](#getting-started)
-- [Analytics](#analytics)
-- [Project Structure](#project-structure)
-- [Scripts](#scripts)
-- [Testing](#testing)
-- [Documentation](#documentation)
-- [Deployment](#deployment)
-- [Contributing](#contributing)
-- [Security](#security)
-- [License](#license)
+You need JDK 25+, Node.js 24+, pnpm 11+, and Git. Local analytics and
+data paths may also need Docker Compose hosts — follow
+[`scripts/`](scripts/) and [`infrastructure/`](../../infrastructure/)
+when you go beyond the first run.
 
-## Features
+### Initial install
 
-| Area | Capability |
-|------|------------|
-| **Portfolio** | Holdings, performance, and account views for investors and advisors |
-| **Markets** | Watchlists, quotes, and stock detail on mobile and web |
-| **Risk** | Insights and risk metrics for portfolio monitoring |
-| **Payments / trading** | Payment and trade flows from the mobile client |
-| **Admin** | Client, portfolio, and transaction management console |
-| **Analytics** | Shared `@lab/portfolio-analytics` event tracking and GrowthBook A/B hooks |
-
-## Screenshots
-
-### Mobile
-
-<p align="center">
-  <img src="./screenshots/portfolio-mobile-dashboard.png" width="200" alt="Mobile dashboard">
-  <img src="./screenshots/portfolio-mobile-watchlist.png" width="200" alt="Mobile watchlist">
-  <img src="./screenshots/portfolio-mobile-stock-detail.png" width="200" alt="Mobile stock detail">
-</p>
-<p align="center">
-  <img src="./screenshots/portfolio-mobile-insights.png" width="200" alt="Mobile insights">
-  <img src="./screenshots/portfolio-mobile-account.png" width="200" alt="Mobile account">
-  <img src="./screenshots/portfolio-mobile-new-payment.png" width="200" alt="Mobile new payment">
-</p>
-
-### Admin
-
-<p align="center">
-  <img src="./screenshots/portfolio-admin-dashboard.png" width="280" alt="Admin dashboard">
-  <img src="./screenshots/portfolio-admin-portfolio.png" width="280" alt="Admin portfolio">
-  <img src="./screenshots/portfolio-admin-transactions.png" width="280" alt="Admin transactions">
-  <img src="./screenshots/portfolio-admin-clients.png" width="280" alt="Admin clients">
-</p>
-
-## Tech Stack
-
-| Layer | Choice |
-|-------|--------|
-| Web | React 19 + Vite, Emotion, Radix UI |
-| Mobile | React Native + Expo |
-| Shared packages | `@lab/portfolio-analytics`, `@lab/portfolio-ui`, `@lab/portfolio-utils` |
-| Backend | Java Spring Boot API (primary entry :8801), Python FastAPI analytics (:8800) |
-| Data | TimescaleDB, Redis, Kafka |
-| Tooling | pnpm workspaces, TypeScript 5; Bazel for Java API (`server/`) |
-
-## Prerequisites
-
-| Tool | Version |
-|------|---------|
-| Node.js | 18+ |
-| pnpm | 10.6+ |
-| Python | 3.10+ |
-| Docker | latest (for local backend stack) |
-| Bazelisk | optional; Bazel for root Java (`//:server`) |
-
-## Getting Started
+From the lab workspace root:
 
 ```bash
 git clone https://github.com/felixzhu97/lab.git
 cd lab
 pnpm install
+```
+
+### Run your first product
+
+```bash
 pnpm dev portfolio
 ```
 
-| Surface | Default URL |
-|---------|-------------|
-| Java API | http://localhost:8801 |
-| Analytics | http://localhost:8800 |
-| Admin | http://localhost:4220 |
-| Portal | http://localhost:3101 |
-| Mobile | Expo (`pnpm --dir portfolio/mobile start` if started alone) |
+This starts the API on port 8801, analytics on port 8800, admin on port
+4220, and portal on port 3101, with the local services they need.
 
-After the backend is up, use `http://127.0.0.1:8801` as the API entry.
-
-- Admin analytics: set `VITE_API_BASE_URL` (e.g. `http://127.0.0.1:8801/api/v1`) or use the default dev proxy.
-- Mobile analytics: set `EXPO_PUBLIC_API_BASE_URL` (e.g. `http://localhost:8801`; `/api/v1` is appended automatically).
-
-## Analytics
-
-Portal, admin, and mobile use `@lab/portfolio-analytics` via `AnalyticsProvider` and `useAnalytics().track()` / `identify()`. Events post to `POST /api/v1/analytics/events` (Console transport when no API is configured in development). The admin **Behavior** page (`/behavior`) lists events; row click opens a drawer with user details (`userId`, email, name).
-
-## Project Structure
-
-```text
-portfolio/
-├── server/            # Java (Spring) API — Bazel //server:server
-├── analytics/         # FastAPI analytics (:8800)
-├── admin/             # React admin console
-├── portal/            # React investor portal
-├── mobile/            # React Native (Expo)
-├── packages/
-│   ├── analytics/     # @lab/portfolio-analytics
-│   ├── ui/            # @lab/portfolio-ui
-│   └── utils/         # @lab/portfolio-utils
-├── scripts/           # Backend start, seed, database helpers
-└── (see ../docs/portfolio/)                 # Product, data, and R&D docs (en / zh)
-```
-
-### Java (`server/`)
-
-Per-feature packages follow `controller → service → domain ← infra` (+ `mapper`).
-Bazel targets live under `server/BUILD.bazel`. API listens on **:8801** when started via `pnpm dev:server`.
+Start mobile in a second terminal:
 
 ```bash
-bazel run //server:server
-bazel test //server:UserPreferenceControllerTest
-# or: make -f server/Makefile.java java-run / java-test
+pnpm --dir Sources/portfolio/mobile start
 ```
 
-## Scripts
+## Next steps
 
-| Script | Description |
-|--------|-------------|
-| `pnpm dev:admin` | Admin Vite dev server |
-| `pnpm dev:portal` | Portal Vite dev server |
-| `pnpm dev:mobile` | Expo mobile |
-| `pnpm dev:server` | Backend (Docker + APIs + seed) |
-| `pnpm build` | Build admin (and workspace deps as configured) |
-| `pnpm test:all` | Run workspace unit tests |
-| `pnpm test:api` | Python API tests |
-| `pnpm lint` | ESLint (admin) |
-
-## Testing
-
-```bash
-pnpm test:all
-pnpm test:all:coverage
-pnpm test:api
-```
-
-## Documentation
-
-| Doc | Link |
-|-----|------|
-| Glossary | [docs/Glossary.md](../docs/portfolio/Glossary.md) |
-| Reference | [docs/Reference.md](../docs/portfolio/Reference.md) |
-| C4 model | [docs/c4-model/](../docs/portfolio/c4-model/) |
-| CI/CD | [docs/cicd/](../docs/portfolio/cicd/) |
-| User Story Map | [docs/User-Story-Map.md](../docs/portfolio/User-Story-Map.md) |
-
-## Deployment
-
-**Vercel (admin)** — configure in the Vercel dashboard only; do not change live project settings from this repo.
-
-| Setting | Value |
-|---------|-------|
-| Root Directory (monorepo) | `portfolio/admin` |
-| Install | `cd ../.. && pnpm install` (see [`admin/vercel.json`](admin/vercel.json)) |
-| Build | `cd ../.. && pnpm --filter portfolio-admin build` |
-| Output | `dist` (under `portfolio/admin`) |
-
-Legacy single-repo layout (`portfolio/` as root): see [`vercel.json`](vercel.json) at the product root (`outputDirectory`: `admin/dist`).
+- Browse the [Glossary](../../docs/portfolio/Glossary.md),
+  [References](../../docs/portfolio/References.md), and
+  [C4 model](../../docs/portfolio/c4-model/).
+- Review the [User Story Map](../../docs/portfolio/User-Story-Map.md).
+- Open surface READMEs under [`admin/`](admin/),
+  [`portal/`](portal/), and [`mobile/`](mobile/).
 
 ## Contributing
 
-See [CONTRIBUTING.md](../CONTRIBUTING.md). Issues and pull requests are welcome. Please follow the [Code of Conduct](../CODE_OF_CONDUCT.md). Prefer small, focused PRs with a clear why and test notes.
+Contributions to `portfolio` are welcome and encouraged. Please see
+[CONTRIBUTING.md](../../CONTRIBUTING.md). Keep domain names aligned
+with the [Glossary](../../docs/portfolio/Glossary.md). Participation is
+governed by the [Code of Conduct](../../CODE_OF_CONDUCT.md).
 
-## Security
+Report vulnerabilities privately as described in
+[SECURITY.md](../../SECURITY.md).
 
-Report vulnerabilities as described in [SECURITY.md](../SECURITY.md).
+## Project status
+
+`portfolio` is under active development. APIs, ports, and analytics
+hooks may change before a 1.0 release.
 
 ## License
 
-[Apache-2.0](../LICENSE) © Felix Zhu
+[Apache License 2.0](../../LICENSE)

@@ -87,8 +87,7 @@
 | WebAuthn 凭证 / WebAuthn Credential | WebAuthn 注册的认证器公钥凭证（如：公钥凭证 credentialId）。<br>WebAuthn-registered authenticator public key credential. (e.g. public-key credentialId). |
 | TOTP 凭证 / TOTP Credential | 基于时间的一次性口令凭证（如：Authenticator 6 位码）。<br>Time-based one-time password credential. (e.g. Authenticator 6-digit code). |
 
-## OAuth 2.0 / OIDC (Authorization Server)
-
+## OAuth 2.0 / OIDC（Authorization Server）
 | 名称 / Name | 定义 / Definition |
 | ----------- | ----------------- |
 | OAuth2 授权服务器 / OAuth2 Authorization Server | 按 OAuth 2.0 签发访问令牌的授权服务器（如：签发 access_token 的 AS）。<br>Authorization server that issues access tokens according to OAuth 2.0. (e.g. AS that issues access_token). |
@@ -112,8 +111,7 @@
 | GitHub 风格范围 / GitHub-Style Scope | 以资源:权限形式书写的范围声明（如：repo:status；write:ai_chat）。<br>Scope statement written in the form of resource:permission. (e.g. repo:status；write:ai_chat). |
 | 签发者 / Issuer | 签发令牌或断言的权威方（如：iss=https://iam.example）。<br>The authority that issues tokens or assertions. (e.g. iss=https://iam.example). |
 
-## Federation (OAuth2 Client)
-
+## Federation（OAuth2 Client）
 | 名称 / Name | 定义 / Definition |
 | ----------- | ----------------- |
 | OAuth2 客户端 / OAuth2 Client | 向授权服务器请求并使用令牌访问受保护资源的客户端。<br>A client that requests a token from an authorization server and uses it to access protected resources. |
@@ -311,7 +309,6 @@
 | 管理活动记录器 / Admin Activity Recorder | 记录管理活动的组件。<br>Components of records management activities. |
 
 ## Provisioning | 开通（SCIM）
-
 | 名称 / Name | 定义 / Definition |
 | ----------- | ----------------- |
 | 开通目标 / Provisioning Target | 接受身份供给的目标系统。<br>The target system that accepts the identity provision. |

@@ -268,7 +268,6 @@ journey
 ---
 
 ### US-05a 维护权限点目录（OAuth 范围） / Maintain Permission Catalog (OAuth Scopes)
-
 **As a** IAM 管理员 / IAM Administrator  
 **I want** 维护统一权限点目录，每项对应标准 OAuth 范围 / Maintain a catalog mapping each permission to a standard OAuth scope  
 **So that** 各产品与客户端在授权时使用一致、可理解的权限粒度 / Products and clients use consistent scope language at consent
@@ -308,7 +307,7 @@ journey
    **AND** 资源范围涵盖智能体相关资源 / Resource pattern covers agent resources  
 
 2. **Scenario** 聊天客户端可申请该范围 / Chat client may request scope  
-   **GIVEN** Explore 聊天客户端已注册 / The Explore chat client is registered  
+   **GIVEN** Chat 客户端已注册 / The Chat client is registered  
    **WHEN** 查看其允许申请的范围 / Allowed scopes are reviewed  
    **THEN** 列表包含智能体写入范围 / The agent write scope is included  
 
@@ -382,13 +381,13 @@ journey
 
 ### 背景 | Background
 
-用户需要在多个 Explore 产品间使用同一身份。IAM 作为 OIDC 提供方支撑业务单点登录，并可接入外部身份源。 / Users need one identity across Lab products. IAM is the OIDC provider for SSO with optional external IdPs.
+用户需要在多个 lab 产品间使用同一身份。IAM 作为 OIDC 提供方支撑业务单点登录，并可接入外部身份源。 / Users need one identity across Lab products. IAM is the OIDC provider for SSO with optional external IdPs.
 
 ### US-08 通过 OIDC 登录业务应用 / Sign In to Business Apps via OIDC
 
 **As a** 终端用户 / End User  
 **I want** 从业务应用跳转至 IAM 完成登录后回到应用 / Redirect to IAM to sign in and return to my app  
-**So that** 我可以用一套账号顺畅使用多个 Explore 产品 / I use one account across Lab products
+**So that** 我可以用一套账号顺畅使用多个 lab 产品 / I use one account across Lab products
 
 #### 验收标准 | Acceptance Criteria
 

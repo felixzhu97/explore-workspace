@@ -1,9 +1,10 @@
 # lab
 
 `lab` is the single repository for the products. You clone once, install
-once, and run only what you are working on. Product code lives under
-`Sources/`, shared tooling under `scripts/`, local infrastructure under
-`infrastructure/`, and documentation under `docs/`.
+once, and run only what you are working on. It is a pnpm and Gradle
+workspace: product code lives under `Sources/`, shared tooling under
+`scripts/`, local infrastructure under `infrastructure/`, and living
+documentation under `docs/`.
 
 One command starts a product together with the services it needs. Some
 products also need a JDK, Docker Compose hosts, or API keys; follow the
@@ -13,9 +14,9 @@ product README when you go beyond the first run.
 
 ### Requirements
 
-You need macOS or Linux, [Node.js](https://nodejs.org/) 24+ (see
-[`.nvmrc`](.nvmrc)), [pnpm](https://pnpm.io/) 11+ (see `packageManager`
-in [`package.json`](package.json)), and Git.
+You need macOS or Linux, [Node.js](https://nodejs.org/) 24 or later (see
+[`.nvmrc`](.nvmrc)), [pnpm](https://pnpm.io/) 11 or later (see
+`packageManager` in [`package.json`](package.json)), and Git.
 
 ### Initial install
 
@@ -41,41 +42,33 @@ Start another product in the same command when you need it:
 pnpm dev ai iam
 ```
 
-Other `pnpm dev` entry points:
-
-- `pnpm dev ai` — API 9000, web 4200, Ollama 11434
-- `pnpm dev iam` — API 9100, console 4201
-- `pnpm dev chat` — API 9001, Socket.IO 9002, web 4000, admin 4001, Kafka, Ollama
-- `pnpm dev ml` — API 8000, web 4210
-- `pnpm dev portfolio` — API 8801, analytics 8800, admin 4220, portal 3101
-- `pnpm dev commerce` — API 3001, web 3000, admin 4240, MongoDB 27017
-- `pnpm dev lowcode` — web 3020
-- `pnpm dev three` — web 4230
-
-Expo mobile apps stay out of `pnpm dev`. Start them with:
+Expo mobile apps stay out of `pnpm dev`. Start them from the product
+tree, for example:
 
 ```bash
 pnpm --dir Sources/portfolio/mobile start
-pnpm --dir Sources/commerce/apps/mobile start
 ```
 
 ## Next steps
 
-- Read a product README for deep setup: [ai](Sources/ai/README.md),
-  [iam](Sources/iam/README.md), [chat](Sources/chat/README.md),
-  [ml](Sources/ml/README.md), [portfolio](Sources/portfolio/README.md),
+- Take a guided look at a product by opening its README under
+  [`Sources/`](Sources/) — for example
+  [ai](Sources/ai/README.md), [iam](Sources/iam/README.md),
+  [chat](Sources/chat/README.md), [ml](Sources/ml/README.md),
+  [portfolio](Sources/portfolio/README.md),
   [commerce](Sources/commerce/README.md),
-  [lowcode](Sources/lowcode/README.md), [three](Sources/three/README.md).
-- Open living docs under [`docs/<product>/`](docs/) — Glossary, C4,
+  [lowcode](Sources/lowcode/README.md), or
+  [three](Sources/three/README.md).
+- Learn how shared tooling and local hosts fit together under
+  [`scripts/`](scripts/) and [`infrastructure/`](infrastructure/).
+- Explore living docs under [`docs/<product>/`](docs/) — Glossary, C4,
   and User Story Map — for naming and boundaries.
-- Open an issue or discussion when you want to propose a change; see
-  [Contributing](#contributing).
-- For historical monorepo context, see the meta-repo
-  [migration plan](https://github.com/felixzhu97/explore/blob/main/docs/plans/monorepo-migration.md).
+- [Build and run](CONTRIBUTING.md) changes on your own development
+  system, or open an issue or discussion when you want to propose work.
 
 ## Contributing
 
-Contributions to `lab` are welcomed and encouraged. Please see
+Contributions to `lab` are welcome and encouraged. Please see
 [CONTRIBUTING.md](CONTRIBUTING.md) for more information. Participation
 is governed by the [Code of Conduct](CODE_OF_CONDUCT.md).
 
@@ -85,10 +78,10 @@ security problems.
 
 ## Project status
 
-`lab` is under active development. Product APIs, module flags, and local
-ports may change before stable 1.0 lines. Prefer each product's living
-docs under [`docs/<product>/`](docs/) as the source of truth for naming
-and boundaries while the surface evolves.
+The lab project is under active development. Product APIs, module
+flags, and local ports may change before stable 1.0 lines. Prefer each
+product's living docs under [`docs/<product>/`](docs/) as the source of
+truth for naming and boundaries while the surface evolves.
 
 CI uses [Nx Cloud](https://nx.app) as a remote cache. Nx Cloud is a
 third-party service hosted in the United States; it stores task outputs,

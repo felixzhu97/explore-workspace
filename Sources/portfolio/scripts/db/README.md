@@ -7,7 +7,7 @@ PostgreSQL schema and seed data for the fintech data model (see [C4 docs](../../
 - PostgreSQL 14+ (or use the workspace Postgres: `docker compose up postgres` from lab root).
 - Create a database (e.g. `fintech`) if you want a dedicated DB; otherwise run against an existing DB such as `portfolio`.
 
-## Create database (optional)
+## Create database
 
 ```bash
 createdb -h localhost -p 5433 -U postgres fintech
@@ -39,7 +39,7 @@ After the schema is applied:
 psql -h localhost -p 5433 -U postgres -d fintech -f scripts/db/seed.sql
 ```
 
-## Run both (schema then seed)
+## Run both
 
 From the project root:
 

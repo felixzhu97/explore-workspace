@@ -1,5 +1,4 @@
-# 组件渲染器 (Component Renderer)
-
+# 组件渲染器（Component Renderer）
 ## 概述
 
 组件渲染器将 Canvas 组件渲染逻辑分解为多个专门的渲染器模块，提高复用性与可维护性（位于 `src/component/component-renderer/`）。

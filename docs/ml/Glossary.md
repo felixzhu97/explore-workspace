@@ -20,7 +20,7 @@
 | 名称 / Name | 定义 / Definition |
 | ----------- | ----------------- |
 | 测试数据 / Fixture Data | 用于测试的固定样例数据（如：tests/golden.json）。<br>Fixed sample data for testing. (e.g. tests/golden.json). |
-| ML / ML | 实验室中的机器学习服务（如：ml 服务入口）。<br>Explore machine learning services in the workspace. (e.g. ml service entry). |
+| ML / ML | 实验室中的机器学习服务（如：ml 服务入口）。<br>Machine learning services in the lab workspace. (e.g. ml service entry). |
 | ML 应用 / ML App | 机器学习应用（如：ML 控制台应用壳）。<br>Machine learning applications. (e.g. ML console app shell). |
 | 模块 / Module | 相对独立的功能单元（如：推荐/视觉模块开关）。<br>Relatively independent functional units. (e.g. recommendation/vision module toggles). |
 | 设置 / Setting | 系统或用户的配置项（如：temperature=0.7）。<br>Configuration items of the system or user. (e.g. temperature=0.7). |
@@ -34,7 +34,6 @@
 | 健康报告 / Health Report | 健康检查的报告。<br>Health check report. |
 
 ## RAG（`server/rag`）
-
 | 名称 / Name | 定义 / Definition |
 | ----------- | ----------------- |
 | 文本块 / Chunk | 文档切分后的一个片段（如：512 token 文档块）。<br>A segment of the document after splitting. (e.g. 512-token document chunk). |
@@ -51,7 +50,6 @@
 | 领域错误 / Domain Error | 领域规则校验失败的错误（如：业务规则违反（4xx））。<br>Error due to failed field rule validation. (e.g. business-rule violation (4xx)). |
 
 ## Vision（`server/vision`）
-
 | 名称 / Name | 定义 / Definition |
 | ----------- | ----------------- |
 | 预测 / Prediction | 模型给出的预测结果。<br>A prediction result produced by a model. |
@@ -69,7 +67,6 @@
 | LoRA 适配器 / LoRA Adapter | 以低秩矩阵适配预训练权重的微调方法。<br>A fine-tuning method for adapting pre-trained weights using a low-rank matrix. |
 
 ## Recommendation（`server/recommendation`）
-
 | 名称 / Name | 定义 / Definition |
 | ----------- | ----------------- |
 | 排序 / Rank | 结果的排序名次或分数。<br>Ranking or score of the results. |

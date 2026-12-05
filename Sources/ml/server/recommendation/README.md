@@ -1,5 +1,4 @@
-# Recommendation Service (Python)
-
+# Recommendation Service（Python）
 Package `recommendation` in the single ML app (port 8000):
 `module.py` / `config.py` / `controller/` / `service/` / `domain/` / `infra/` /
 `tests/` / `training/`, plus `celery_app.py`, `tasks.py` and the `run_*.py`
@@ -24,8 +23,7 @@ secrets `DATABASE_URL` and `REDIS_PASSWORD` come from `server/.env`;
 `REDIS_URL`, `CASSANDRA_CONTACT_POINTS`, `CASSANDRA_KEYSPACE` and
 `CASSANDRA_LOCAL_DC` are constants in [`config.py`](config.py).
 
-## Batch jobs (CLI)
-
+## Batch jobs（CLI）
 User suggestions merge three sources in order (LightFM with user features,
 implicit ALS with an Annoy index, then friend-of-friend) and write to Redis
 `recommendation:user:{userId}`. Friend-of-friend reads at most
@@ -76,8 +74,7 @@ python -m recommendation.training.pytorch_towers
 `training/pytorch_reels_multimodal.py` is an experiment; serving does not load
 it.
 
-## Online service (FastAPI)
-
+## Online service（FastAPI）
 The routes are served by the shared app on port 8000. In `GET /health` the
 module reports `{status: "ok", ranker: true | false}`; `ranker` is false
 when no model file was found. Endpoints:
@@ -104,7 +101,7 @@ Constants in `config.py`:
 - `FEED_RANKER_MODEL`, `RECOMMENDATION_MODEL_DIR` – model paths under the
   shared `LOCAL_MODELS_ROOT`
 
-## Celery (optional)
+## Celery
 
 Run the batch jobs on a schedule with Redis as broker.
 

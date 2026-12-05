@@ -43,7 +43,7 @@ server—never from browsers.
 sequenceDiagram
   participant Client
   participant API as Product_API
-  participant ML as Explore_ML
+  participant ML as ML
   Client->>API: product request
   API->>ML: localhost base URL
   ML->>API: JSON or job id

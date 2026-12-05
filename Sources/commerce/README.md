@@ -1,86 +1,70 @@
-# Commerce
+# commerce
 
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](../LICENSE)
-[![Architecture](https://img.shields.io/badge/Architecture-C4-blue.svg)](../docs/commerce/c4-model/)
-[![Next.js](https://img.shields.io/badge/Next.js-web-black.svg)](https://nextjs.org/)
-[![Angular](https://img.shields.io/badge/Angular-admin-red.svg)](https://angular.dev/)
+`commerce` brings buying and selling into everyday product work. Use it
+to browse a shop, manage catalog and orders, and call a TypeScript
+commerce API.
 
-Commerce brings commerce into everyday life. Our mission is to make buying and selling effortless — for people, every day.
+The Express API lives under `server/` (port 3001). The Next.js shop
+lives under `apps/web/` (port 3000). The Angular admin lives under
+`apps/admin/` (port 4240). Optional Expo mobile lives under
+`apps/mobile/`. Local MongoDB comes from the workspace
+`infrastructure/` compose profile for commerce.
 
-## Table of Contents
+## Get started
 
-- [Features](#features)
-- [Tech Stack](#tech-stack)
-- [Documentation](#documentation)
-- [Contributing](#contributing)
-- [License](#license)
+### Requirements
 
-## Features
+You need Node.js 24+, pnpm 11+, Git, and Docker when you want the local
+MongoDB host from compose.
 
-| Area | Capability |
-|------|------------|
-| **Web shop** | Browse, cart, checkout |
-| **Admin** | Catalog, orders, users |
-| **API** | Commerce backend (Express / TS) |
-| **Auth** | OAuth (Google / GitHub) + JWT |
+### Initial install
 
-See the [User Story Map](../docs/commerce/User-Story-Map.md) for backlog indexing.
+From the lab workspace root:
 
-## Tech Stack
+```bash
+git clone https://github.com/felixzhu97/lab.git
+cd lab
+pnpm install
+```
 
-| Layer | Choice |
-|-------|--------|
-| Web | Next.js |
-| Admin | Angular |
-| API | Express, TypeScript, MongoDB |
-| Mobile | React Native / Expo (optional) |
-| Diagrams | PlantUML + C4-PlantUML |
-
-## Getting Started (monorepo)
-
-From the **lab** root:
+### Run your first product
 
 ```bash
 pnpm dev commerce
 ```
 
-This starts `commerce-server` (:3001) with MongoDB, `commerce-web` (:3000),
-`commerce-admin` (:4240), and optional mobile.
+This starts `commerce-server` on port 3001 with MongoDB, `commerce-web`
+on port 3000, and `commerce-admin` on port 4240.
 
-Product-only (without Nx deps): `pnpm --dir server run dev`,
-`pnpm --dir apps/web run dev`, and `pnpm --dir apps/admin run start`.
+Start mobile in a second terminal when you need it:
 
-## Deployment (docs only)
+```bash
+pnpm --dir Sources/commerce/apps/mobile start
+```
 
-Do **not** change live Vercel/Lambda settings from this repo until cutover.
+## Next steps
 
-| Target | Root Directory (Vercel) | Config |
-|--------|-------------------------|--------|
-| Web shop | `commerce/apps/web` | [`apps/web/vercel.json`](apps/web/vercel.json) |
-| Legacy product root | `commerce` | [`vercel.json`](vercel.json) |
-
-| Target | Path | Config |
-|--------|------|--------|
-| API (Lambda) | `commerce/server` | [`server/serverless.yml`](server/serverless.yml) |
-
-MongoDB for local dev: root `infrastructure/mongodb/compose.yaml` (profile `commerce`), not `docker-compose.server.yml`.
-
-## Documentation
-
-| Doc | Link |
-|-----|------|
-| C4 model | [docs/c4-model/](../docs/commerce/c4-model/) |
-| Glossary | [docs/Glossary.md](../docs/commerce/Glossary.md) |
-| Reference | [docs/Reference.md](../docs/commerce/Reference.md) |
-| User story map | [docs/User-Story-Map.md](../docs/commerce/User-Story-Map.md) |
-| Contributing | [CONTRIBUTING.md](../CONTRIBUTING.md) |
-| Code of Conduct | [CODE_OF_CONDUCT.md](../CODE_OF_CONDUCT.md) |
-| Security | [SECURITY.md](../SECURITY.md) |
+- Browse the [C4 model](../../docs/commerce/c4-model/),
+  [Glossary](../../docs/commerce/Glossary.md), and
+  [References](../../docs/commerce/References.md).
+- Review the [User Story Map](../../docs/commerce/User-Story-Map.md).
+- Read surface notes under [`server/`](server/) and
+  [`apps/`](apps/).
 
 ## Contributing
 
-See [CONTRIBUTING.md](../CONTRIBUTING.md). Participation is governed by the [Code of Conduct](../CODE_OF_CONDUCT.md).
+Contributions to `commerce` are welcome and encouraged. Please see
+[CONTRIBUTING.md](../../CONTRIBUTING.md). Participation is governed by
+the [Code of Conduct](../../CODE_OF_CONDUCT.md).
+
+Report vulnerabilities privately as described in
+[SECURITY.md](../../SECURITY.md).
+
+## Project status
+
+`commerce` is under active development. Deploy roots and live project
+settings stay documentation-only until cutover is intentional.
 
 ## License
 
-[Apache-2.0](../LICENSE) © 2026 Felix Zhu
+[Apache License 2.0](../../LICENSE)

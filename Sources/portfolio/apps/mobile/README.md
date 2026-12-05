@@ -4,29 +4,25 @@ Portfolio management mobile app for viewing investment accounts, performance cha
 
 ## Tech Stack
 
-| Category | Technologies |
-|----------|--------------|
-| Framework | Expo 55 (preview), React 19.2, React Native 0.83 |
-| Routing | expo-router 55 (file-based) |
-| State | Redux Toolkit (quotes with historyLoaded, preferences, portfolio, web3); serializableCheck.ignoredPaths for quotes/history |
-| Charts | react-native-wagmi-charts, react-native-chart-kit, react-native-svg |
-| Native Charts | iOS Metal (Swift), Android (Kotlin) |
-| Navigation | React Navigation (bottom-tabs) |
-| UI | Emotion (@emotion/native, theme-aware), expo-blur (Liquid Glass), useDraggableDrawer (bottom sheets) |
-| Internationalization | i18next, react-i18next (English, Chinese) |
+- Framework — Expo 55 (preview), React 19.2, React Native 0.83
+- Routing — expo-router 55 (file-based)
+- State — Redux Toolkit (quotes with historyLoaded, preferences, portfolio, web3); serializableCheck.ignoredPaths for quotes/history
+- Charts — react-native-wagmi-charts, react-native-chart-kit, react-native-svg
+- Native Charts — iOS Metal (Swift), Android (Kotlin)
+- Navigation — React Navigation (bottom-tabs)
+- UI — Emotion (@emotion/native, theme-aware), expo-blur (Liquid Glass), useDraggableDrawer (bottom sheets)
+- Internationalization — i18next, react-i18next (English, Chinese)
 
 Native chart components: line (gradient fill in light and dark theme), candlestick (K-line), American OHLC, baseline, histogram, line-only, with horizontal scroll and tooltips. **NativeSparkline** shows only baseline when history data length &lt; 2. Native code follows OOP principles with abstract base classes (`BaseChartViewManager`, `BaseChartView`, `BaseChartRenderer`) and helper classes for layout calculation, value formatting, axis label management, and rendering logic.
 
 ## Main Screens
 
-| Screen | Route | Description |
-|--------|-------|-------------|
-| Dashboard | `/(tabs)/` | Portfolio summary, net worth chart, asset allocation, native line chart |
-| Watchlist | `/(tabs)/watchlists` | Stock list (portfolio holdings) with real-time prices, sparklines, account rows; search (bottom sheet, closes on drawer/sort/tab), sort menu; pull-to-refresh; stock detail drawer (draggable, share) |
-| Insights | `/(tabs)/insights` | Risk metrics from API (volatility, Sharpe ratio, VaR, beta) via `GET /api/v1/risk-metrics`; computed VaR via `POST /api/v1/risk-metrics/compute` (useComputedVar hook) |
-| Account | `/(tabs)/account` | Profile, account list, **Wallet** (Connect/Disconnect via WalletConnectButton; Redux web3). Actions: Register Customer, New Payment, New Trade, **Quick trade**, **Send ETH** (EthTransferDrawer, real Ethereum; default Sepolia testnet), **Settings** (theme, language, notifications; **Change password** and **Log out** when logged in). **useAccountData** loads on tab focus; in dev, Actions include **Storybook**. |
+- Dashboard — `/(tabs)/`: Portfolio summary, net worth chart, asset allocation, native line chart
+- Watchlist — `/(tabs)/watchlists`: Stock list (portfolio holdings) with real-time prices, sparklines, account rows; search (bottom sheet, closes on drawer/sort/tab), sort menu; pull-to-refresh; stock detail drawer (draggable, share)
+- Insights — `/(tabs)/insights`: Risk metrics from API (volatility, Sharpe ratio, VaR, beta) via `GET /api/v1/risk-metrics`; computed VaR via `POST /api/v1/risk-metrics/compute` (useComputedVar hook)
+- Account — `/(tabs)/account`: Profile, account list, Wallet (Connect/Disconnect via WalletConnectButton; Redux web3). Actions: Register Customer, New Payment, New Trade, Quick trade, Send ETH (EthTransferDrawer, real Ethereum; default Sepolia testnet), Settings (theme, language, notifications; Change password and Log out when logged in). useAccountData loads on tab focus; in dev, Actions include Storybook.
 
-## Project Structure (Clean Architecture)
+## Project Structure
 
 The app follows **Clean Architecture** principles with clear separation of concerns across four layers:
 
@@ -99,8 +95,7 @@ Components / Hooks → lib/ (api, services)
 
 - **C4 model**: [`docs/c4-model/`](../../../docs/portfolio/c4-model/) (single Component + Deployment diagrams)
 
-## Storybook (native component catalog)
-
+## Storybook（native）
 This app uses **Storybook for React Native** to document and exercise native and React Native components (especially the Metal/Kotlin chart bridges in `src/components/native`).
 
 - **Stories**: Live under `src/components/**\/*.stories.tsx`, including the native chart components (`NativeLineChart`, `NativeCandleChart`, `NativeBaselineChart`, `NativeHistogramChart`, `NativeLineOnlyChart`, `NativeSparkline`, `NativeDemoCard`).
@@ -168,30 +163,28 @@ Login and signup are handled by the Java API (same base URL as portfolio). **Aut
 
 The app is a thin client: all portfolio and risk business logic runs on the backend APIs; clients call the Java API entry (:8801), which proxies analytics to Python (:8800). The mobile app uses a **single base URL** (`EXPO_PUBLIC_API_BASE_URL`, default `http://localhost:8801`).
 
-| Endpoint | Usage |
-|----------|--------|
-| `GET /api/v1/portfolio` | Aggregated portfolio (Overview, Accounts, Analytics) via `getPortfolioData()` in api |
-| `GET /api/v1/portfolio/risk-summary` | Portfolio risk summary (high risk ratio, top holdings concentration) via `getRiskSummary()` and `useRiskSummary` |
-| `GET /api/v1/portfolio/asset-allocation-by-account-type` | Asset allocation grouped by account type via `getPortfolioData()` |
-| `GET /api/v1/quotes?symbols=...` | One-off quote fetch via `getQuotes(symbols)` |
-| `GET /api/v1/quotes/history?symbols=...&minutes=...` | Batch quote history via `getQuotesHistoryBatch(symbols, days)` (single request for all symbols) |
-| `WS /ws/quotes` | Real-time quotes via `createQuoteSocket` and `quoteStreamService` (Watchlist screen) |
-| `POST /api/v1/seed` | Seed portfolio via `seedPortfolio(payload)` in api |
-| `GET /api/v1/customers` | Customer info for Account Profile |
-| `POST /api/v1/customers` | Register customer (returns `ai_identity_score`) |
-| `GET /api/v1/accounts` | Account list for payment/trade flows |
-| `POST /api/v1/payments` | Create payment (returns `fraud_recommendation`, `fraud_score`) |
-| `POST /api/v1/orders` | Create order |
-| `POST /api/v1/trades` | Create trade (returns `surveillance_alert`, `surveillance_score`) |
-| `GET/PUT /api/v1/user-preferences` | Account Settings (theme, language, notifications) |
-| `POST /api/v1/auth/login` | Login (email + password); returns token |
-| `POST /api/v1/auth/register` | Register; returns token |
-| `GET /api/v1/auth/me` | Current user (Bearer token) |
-| `POST /api/v1/auth/logout` | Logout (invalidate session) |
-| `POST /api/v1/auth/change-password` | Change password (Bearer token) |
-| `GET /api/v1/instruments` | Symbol/name lookup for trade flow |
-| `GET /api/v1/risk-metrics` | Analytics risk metrics (volatility, Sharpe, VaR, beta) |
-| `POST /api/v1/risk-metrics/compute` | Compute VaR from portfolio history |
+- `GET /api/v1/portfolio` — Aggregated portfolio (Overview, Accounts, Analytics) via `getPortfolioData()` in api
+- `GET /api/v1/portfolio/risk-summary` — Portfolio risk summary (high risk ratio, top holdings concentration) via `getRiskSummary()` and `useRiskSummary`
+- `GET /api/v1/portfolio/asset-allocation-by-account-type` — Asset allocation grouped by account type via `getPortfolioData()`
+- `GET /api/v1/quotes?symbols=...` — One-off quote fetch via `getQuotes(symbols)`
+- `GET /api/v1/quotes/history?symbols=...&minutes=...` — Batch quote history via `getQuotesHistoryBatch(symbols, days)` (single request for all symbols)
+- `WS /ws/quotes` — Real-time quotes via `createQuoteSocket` and `quoteStreamService` (Watchlist screen)
+- `POST /api/v1/seed` — Seed portfolio via `seedPortfolio(payload)` in api
+- `GET /api/v1/customers` — Customer info for Account Profile
+- `POST /api/v1/customers` — Register customer (returns `ai_identity_score`)
+- `GET /api/v1/accounts` — Account list for payment/trade flows
+- `POST /api/v1/payments` — Create payment (returns `fraud_recommendation`, `fraud_score`)
+- `POST /api/v1/orders` — Create order
+- `POST /api/v1/trades` — Create trade (returns `surveillance_alert`, `surveillance_score`)
+- `GET/PUT /api/v1/user-preferences` — Account Settings (theme, language, notifications)
+- `POST /api/v1/auth/login` — Login (email + password); returns token
+- `POST /api/v1/auth/register` — Register; returns token
+- `GET /api/v1/auth/me` — Current user (Bearer token)
+- `POST /api/v1/auth/logout` — Logout (invalidate session)
+- `POST /api/v1/auth/change-password` — Change password (Bearer token)
+- `GET /api/v1/instruments` — Symbol/name lookup for trade flow
+- `GET /api/v1/risk-metrics` — Analytics risk metrics (volatility, Sharpe, VaR, beta)
+- `POST /api/v1/risk-metrics/compute` — Compute VaR from portfolio history
 
 1. From repo root: `pnpm run start:server` (Docker + TimescaleDB + Redis + Kafka + API + seed + mock quote producer).
 2. Or separately: `pnpm run start:kafka` for Kafka and mock quotes only.

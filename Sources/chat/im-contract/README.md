@@ -2,9 +2,7 @@
 
 Language-neutral **protocol interface** for Chat wire shapes.
 
-| Path | Role |
-| --- | --- |
-| [openapi.yaml](./openapi.yaml) | SSoT — REST shapes + Socket.IO `ImWsEvent` |
+- [openapi.yaml](./openapi.yaml) — SSoT — REST shapes + Socket.IO `ImWsEvent`
 
 **How to integrate (all clients):**
 
