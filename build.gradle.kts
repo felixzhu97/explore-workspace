@@ -1,7 +1,8 @@
 plugins {
     alias(libs.plugins.nx.project.graph)
-    // Loads build-logic once here so Spotless's shared build service has a single class loader.
-    id("lab.java-format-conventions") apply false
+    // Apply on the root so Spotless can format Tests/ (outside each Sources
+    // project dir). Subprojects still apply via lab.java-*-conventions.
+    id("lab.java-format-conventions")
 }
 
 allprojects {

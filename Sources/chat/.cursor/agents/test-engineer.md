@@ -14,7 +14,7 @@ Follow TDD/BDD with minimal, focused tests.
 
 ### Java Tests
 
-**Location**: `src/test/java/com/ai/{module}/`
+**Location**: `Tests/chat-server/src/test/java/com/chat/{module}/`
 
 **Naming**: `{ClassName}Test.java`
 

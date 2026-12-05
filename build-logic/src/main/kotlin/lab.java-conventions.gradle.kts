@@ -14,6 +14,20 @@ java {
     }
 }
 
+// Apple container layout: production under Sources/, tests under Tests/<project>/.
+// Keep the src/test path segment so ArchUnit DO_NOT_INCLUDE_TESTS still matches.
+sourceSets {
+    named("test") {
+        java.setSrcDirs(
+            listOf(
+                rootProject.layout.projectDirectory.dir("Tests/${project.name}/src/test/java")))
+        resources.setSrcDirs(
+            listOf(
+                rootProject.layout.projectDirectory.dir(
+                    "Tests/${project.name}/src/test/resources")))
+    }
+}
+
 // Uses <root>/config/checkstyle/checkstyle.xml unless a project sets its own configFile.
 checkstyle {
     toolVersion = version("checkstyle")
