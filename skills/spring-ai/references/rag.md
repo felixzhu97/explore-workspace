@@ -43,14 +43,12 @@
 
 ### 1.2 Why Use RAG?
 
-| Benefit | Description |
-|---------|-------------|
-| **Reduced Hallucinations** | Ground responses in factual, retrieved content |
-| **Up-to-date Knowledge** | Connect to live data sources without retraining |
-| **Domain Specificity** | Leverage proprietary/organizational knowledge bases |
-| **Transparency** | Provide source citations for generated responses |
-| **Cost Efficiency** | Avoid expensive fine-tuning for knowledge retrieval |
-| **Explainability** | Users can verify which documents informed the response |
+- **Reduced Hallucinations** — Ground responses in factual, retrieved content
+- **Up-to-date Knowledge** — Connect to live data sources without retraining
+- **Domain Specificity** — Leverage proprietary/organizational knowledge bases
+- **Transparency** — Provide source citations for generated responses
+- **Cost Efficiency** — Avoid expensive fine-tuning for knowledge retrieval
+- **Explainability** — Users can verify which documents informed the response
 
 ### 1.3 Spring AI RAG Architecture
 
@@ -80,12 +78,10 @@ Spring AI 2.0 decomposes RAG into distinct phases, each handled by specialized c
 
 ### 2.1 Phase Overview
 
-| Phase | Component | Purpose |
-|-------|-----------|---------|
-| **Pre-Retrieval** | Query Transformers, Query Expanders | Enhance and expand the user query |
-| **Retrieval** | Document Retrievers | Fetch relevant documents from vector stores |
-| **Post-Retrieval** | Document Joiners, Post-Processors | Combine and refine retrieved documents |
-| **Generation** | Query Augmenters, Response Augmenters | Augment prompts with context |
+- **Pre-Retrieval** — Component: Query Transformers, Query Expanders; Purpose: Enhance and expand the user query
+- **Retrieval** — Component: Document Retrievers; Purpose: Fetch relevant documents from vector stores
+- **Post-Retrieval** — Component: Document Joiners, Post-Processors; Purpose: Combine and refine retrieved documents
+- **Generation** — Component: Query Augmenters, Response Augmenters; Purpose: Augment prompts with context
 
 ### 2.2 Architecture Diagram
 
@@ -204,13 +200,11 @@ public class SimpleRagService {
 
 ### 3.5 QuestionAnswerAdvisor Options
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `vectorStore` | VectorStore | Required | The vector store to query |
-| `template` | String | System default | Prompt template with `{question}` and `{context}` placeholders |
-| `defaultTopK` | int | 4 | Number of documents to retrieve |
-| `similarityThreshold` | double | 0.0 | Minimum similarity score (0.0 = disabled) |
-| `searchRequest` | Supplier<SearchRequest> | null | Custom search request builder |
+- `vectorStore` — Type: VectorStore; Default: Required; Description: The vector store to query
+- `template` — Type: String; Default: System default; Description: Prompt template with `{question}` and `{context}` placeholders
+- `defaultTopK` — Type: int; Default: 4; Description: Number of documents to retrieve
+- `similarityThreshold` — Type: double; Default: 0.0; Description: Minimum similarity score (0.0 = disabled)
+- `searchRequest` — Type: Supplier<SearchRequest>; Default: null; Description: Custom search request builder
 
 ### 3.6 Advanced Configuration
 
@@ -441,12 +435,10 @@ public class QueryExpanderConfig {
 
 ### 6.2 MultiQueryExpander Options
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `chatClient` | ChatClient | Required | LLM for generating query variants |
-| `template` | String | Default template | Prompt template |
-| `numberOfVersions` | int | 3 | Number of query variants to generate |
-| `differenceThreshold` | double | 0.0 | Minimum semantic difference between variants |
+- `chatClient` — Type: ChatClient; Default: Required; Description: LLM for generating query variants
+- `template` — Type: String; Default: Default template; Description: Prompt template
+- `numberOfVersions` — Type: int; Default: 3; Description: Number of query variants to generate
+- `differenceThreshold` — Type: double; Default: 0.0; Description: Minimum semantic difference between variants
 
 ### 6.3 Custom QueryExpander
 
@@ -499,12 +491,10 @@ public class RetrieverConfig {
 
 ### 7.2 VectorStoreDocumentRetriever Options
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `vectorStore` | VectorStore | Required | The vector store to query |
-| `topK` | int | 4 | Number of documents to retrieve |
-| `similarityThreshold` | double | 0.0 | Minimum similarity score |
-| `filterExpression` | FilterExpression | null | Metadata filters |
+- `vectorStore` — Type: VectorStore; Default: Required; Description: The vector store to query
+- `topK` — Type: int; Default: 4; Description: Number of documents to retrieve
+- `similarityThreshold` — Type: double; Default: 0.0; Description: Minimum similarity score
+- `filterExpression` — Type: FilterExpression; Default: null; Description: Metadata filters
 
 ### 7.3 Custom DocumentRetriever
 
@@ -642,11 +632,9 @@ public class QueryAugmenterConfig {
 
 ### 9.2 ContextualQueryAugmenter Options
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `template` | String | Default template | Prompt template with `{query}` and `{context}` |
-| `contextLength` | int | 2000 | Maximum context length (tokens) |
-| `includeRawQuery` | boolean | true | Include original query in template |
+- `template` — Type: String; Default: Default template; Description: Prompt template with `{query}` and `{context}`
+- `contextLength` — Type: int; Default: 2000; Description: Maximum context length (tokens)
+- `includeRawQuery` — Type: boolean; Default: true; Description: Include original query in template
 
 ### 9.3 Custom QueryAugmenter
 
@@ -739,12 +727,10 @@ public class LengthBasedDocumentPostProcessor implements DocumentPostProcessor {
 
 ### 10.3 Document Post-Processor Types
 
-| Type | Description |
-|------|-------------|
-| `RerankingDocumentPostProcessor` | Uses cross-encoder for precise relevance scoring |
-| `CompressionDocumentPostProcessor` | Uses LLM to compress document content |
-| `LengthBasedDocumentPostProcessor` | Limits total context length |
-| `DeduplicationDocumentPostProcessor` | Removes duplicate documents |
+- `RerankingDocumentPostProcessor` — Uses cross-encoder for precise relevance scoring
+- `CompressionDocumentPostProcessor` — Uses LLM to compress document content
+- `LengthBasedDocumentPostProcessor` — Limits total context length
+- `DeduplicationDocumentPostProcessor` — Removes duplicate documents
 
 ---
 
@@ -1356,16 +1342,14 @@ public class RagDemoApplication {
 
 ## Summary: RAG Component Selection Guide
 
-| Scenario | Recommended Components |
-|----------|------------------------|
-| **Simple Q&A** | `QuestionAnswerAdvisor` only |
-| **Better accuracy** | Add `CompressionQueryTransformer` |
-| **Higher recall** | Add `MultiQueryExpander` |
-| **Large documents** | Add `RerankingDocumentPostProcessor` |
-| **Multi-source** | Multiple retrievers + `DocumentJoiner` |
-| **Multilingual** | Add `TranslationQueryTransformer` |
-| **Dynamic filtering** | Use `FilterExpression` in retriever |
-| **Full pipeline** | All components via `RetrievalAugmentationAdvisor` |
+- **Simple Q&A** — `QuestionAnswerAdvisor` only
+- **Better accuracy** — Add `CompressionQueryTransformer`
+- **Higher recall** — Add `MultiQueryExpander`
+- **Large documents** — Add `RerankingDocumentPostProcessor`
+- **Multi-source** — Multiple retrievers + `DocumentJoiner`
+- **Multilingual** — Add `TranslationQueryTransformer`
+- **Dynamic filtering** — Use `FilterExpression` in retriever
+- **Full pipeline** — All components via `RetrievalAugmentationAdvisor`
 
 ---
 

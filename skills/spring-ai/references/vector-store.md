@@ -445,19 +445,17 @@ The FilterExpression API provides SQL-like filtering capabilities for vector sea
 
 ### Supported Operators
 
-| Operator | Description | Example |
-|----------|-------------|---------|
-| `eq` | Equals | `eq("category", "tutorial")` |
-| `ne` | Not equals | `ne("status", "archived")` |
-| `gt` | Greater than | `gt("rating", 4)` |
-| `gte` | Greater than or equal | `gte("price", 100)` |
-| `lt` | Less than | `lt("stock", 10)` |
-| `lte` | Less than or equal | `lte("priority", 5)` |
-| `in` | In list | `in("category", List.of("A", "B"))` |
-| `nin` | Not in list | `nin("status", List.of("X", "Y"))` |
-| `and` | Logical AND | `and(eq(...), gt(...))` |
-| `or` | Logical OR | `or(eq(...), eq(...))` |
-| `not` | Logical NOT | `not(eq(...))` |
+- `eq` — Description: Equals; Example: `eq("category", "tutorial")`
+- `ne` — Description: Not equals; Example: `ne("status", "archived")`
+- `gt` — Description: Greater than; Example: `gt("rating", 4)`
+- `gte` — Description: Greater than or equal; Example: `gte("price", 100)`
+- `lt` — Description: Less than; Example: `lt("stock", 10)`
+- `lte` — Description: Less than or equal; Example: `lte("priority", 5)`
+- `in` — Description: In list; Example: `in("category", List.of("A", "B"))`
+- `nin` — Description: Not in list; Example: `nin("status", List.of("X", "Y"))`
+- `and` — Description: Logical AND; Example: `and(eq(...), gt(...))`
+- `or` — Description: Logical OR; Example: `or(eq(...), eq(...))`
+- `not` — Description: Logical NOT; Example: `not(eq(...))`
 
 ### FilterExpression Builder
 
@@ -596,12 +594,10 @@ public List<Document> advancedSearch() {
 
 ### Similarity Threshold Guide
 
-| Threshold | Use Case |
-|-----------|----------|
-| 0.9 - 1.0 | Very strict, almost exact matches |
-| 0.7 - 0.9 | Strict, high relevance |
-| 0.5 - 0.7 | Moderate, balanced relevance |
-| 0.0 - 0.5 | Loose, includes more diverse results |
+- 0.9 - 1.0 — Very strict, almost exact matches
+- 0.7 - 0.9 — Strict, high relevance
+- 0.5 - 0.7 — Moderate, balanced relevance
+- 0.0 - 0.5 — Loose, includes more diverse results
 
 ```java
 // High precision search (fewer but more relevant results)
@@ -758,10 +754,8 @@ public class VectorStoreIndexConfig {
 
 **Index Type Selection**
 
-| Type | Best For | Query Speed | Build Time | Memory |
-|------|----------|-------------|------------|--------|
-| **HNSW** | Most use cases | Fastest | Slow | Higher |
-| **IVFFlat** | Large datasets (>1M) | Moderate | Fast | Lower |
+- **HNSW** — Best For: Most use cases; Query Speed: Fastest; Build Time: Slow; Memory: Higher
+- **IVFFlat** — Best For: Large datasets (>1M); Query Speed: Moderate; Build Time: Fast; Memory: Lower
 
 ### 7.2 Dimension Management
 
@@ -890,17 +884,15 @@ public class ResilientVectorStoreService {
 
 ### Dependency Matrix
 
-| Vector Store | Artifact ID | Starter |
-|--------------|-------------|---------|
-| PostgreSQL | `spring-ai-postgresML-vectorstore` | `-starter` |
-| Pinecone | `spring-ai-pinecone-vectorstore` | `-starter` |
-| Qdrant | `spring-ai-qdrant-vectorstore` | `-starter` |
-| Redis | `spring-ai-redis-vectorstore` | `-starter` |
-| Weaviate | `spring-ai-weaviate-vectorstore` | `-starter` |
-| MongoDB | `spring-ai-mongodb-atlas-vectorstore` | `-starter` |
-| Neo4j | `spring-ai-neo4j-vectorstore` | `-starter` |
-| Milvus | `spring-ai-milvus-vectorstore` | `-starter` |
-| Chroma | `spring-ai-chroma-vectorstore` | `-starter` |
+- PostgreSQL — Artifact ID: `spring-ai-postgresML-vectorstore`; Starter: `-starter`
+- Pinecone — Artifact ID: `spring-ai-pinecone-vectorstore`; Starter: `-starter`
+- Qdrant — Artifact ID: `spring-ai-qdrant-vectorstore`; Starter: `-starter`
+- Redis — Artifact ID: `spring-ai-redis-vectorstore`; Starter: `-starter`
+- Weaviate — Artifact ID: `spring-ai-weaviate-vectorstore`; Starter: `-starter`
+- MongoDB — Artifact ID: `spring-ai-mongodb-atlas-vectorstore`; Starter: `-starter`
+- Neo4j — Artifact ID: `spring-ai-neo4j-vectorstore`; Starter: `-starter`
+- Milvus — Artifact ID: `spring-ai-milvus-vectorstore`; Starter: `-starter`
+- Chroma — Artifact ID: `spring-ai-chroma-vectorstore`; Starter: `-starter`
 
 ### Common Configuration Properties
 

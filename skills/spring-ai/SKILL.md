@@ -1,8 +1,12 @@
 ---
 name: spring-ai
-description: Spring AI 2.0 Development Guide. Covers ChatClient API, Structured Output, RAG, Tool Calling, Embeddings, Vector Store, MCP Integration, Clean Architecture Integration.
+description: >-
+  Spring AI 2.0 guide for the lab monorepo (any product using ChatClient,
+  Structured Output, RAG, Tool Calling, Embeddings, Vector Store, or MCP).
+  Use when editing Sources/ai, Sources/shared, or other Spring AI adopters —
+  not a per-product skill fork.
 version: "2.0"
-lastUpdated: "2026-06-20"
+lastUpdated: "2026-12-05"
 ---
 
 > **Prerequisite**: This skill is based on Spring AI 2.0 official documentation and best practices for building AI applications
@@ -13,11 +17,9 @@ lastUpdated: "2026-06-20"
 
 ## Version Requirements
 
-| Component | Version Requirement |
-|-----------|---------------------|
-| Spring Boot | 4.0.x or 4.1.x |
-| Java | 21+ |
-| Spring AI | 2.0.x |
+- Spring Boot — 4.0.x or 4.1.x
+- Java — 21+
+- Spring AI — 2.0.x
 
 ---
 
@@ -554,13 +556,11 @@ src/main/java/com/ai/textanalysis/
     └── TextAnalysisMapper.java           # Domain ↔ DTO, no business rules
 ```
 
-| Rule | Detail |
-|------|--------|
-| Outbound AI interface | `*Gateway` in `domain/repository/` (no `*Port`, no `adapter/`) |
-| Implementation | Technology-prefixed: `SpringAi*Gateway`, `Hashing*Gateway` |
-| Orchestration | `*Service` in `service/` (no `*UseCase`) |
-| Injection | `@RequiredArgsConstructor` + `private final` fields; explicit constructor only when it does work (e.g. `builder.build()`) |
-| Failures | Throw a domain exception (e.g. `AiServiceException`); `GlobalExceptionHandler` maps it |
+- Outbound AI interface — `*Gateway` in `domain/repository/` (no `*Port`, no `adapter/`)
+- Implementation — technology-prefixed: `SpringAi*Gateway`, `Hashing*Gateway`
+- Orchestration — `*Service` in `service/` (no `*UseCase`)
+- Injection — `@RequiredArgsConstructor` + `private final` fields; explicit constructor only when it does work (e.g. `builder.build()`)
+- Failures — throw a domain exception (e.g. `AiServiceException`); `GlobalExceptionHandler` maps it
 
 ### Domain Layer (No AI Dependencies)
 
@@ -634,13 +634,11 @@ public class TextAnalysisService {
 
 ## Model Providers
 
-| Provider | Dependency | Configuration |
-|----------|------------|----------------|
-| OpenAI | `spring-ai-starter-model-openai` | `spring.ai.openai.api-key` |
-| Anthropic | `spring-ai-starter-model-anthropic` | `spring.ai.anthropic.api-key` |
-| Google | `spring-ai-starter-model-google` | `spring.ai.google.api-key` |
-| Ollama | `spring-ai-starter-model-ollama` | `spring.ai.ollama.base-url` |
-| Azure OpenAI | `spring-ai-starter-model-azure-openai` | `spring.ai.azure.openai.endpoint` |
+- OpenAI — `spring-ai-starter-model-openai` / `spring.ai.openai.api-key`
+- Anthropic — `spring-ai-starter-model-anthropic` / `spring.ai.anthropic.api-key`
+- Google — `spring-ai-starter-model-google` / `spring.ai.google.api-key`
+- Ollama — `spring-ai-starter-model-ollama` / `spring.ai.ollama.base-url`
+- Azure OpenAI — `spring-ai-starter-model-azure-openai` / `spring.ai.azure.openai.endpoint`
 
 ### Ollama Example
 
@@ -741,12 +739,10 @@ public class PromptTemplates {
 
 ### 5. Vector Database Selection
 
-| Scenario | Recommendation |
-|----------|----------------|
-| Small-scale prototype | PgVector (PostgreSQL) |
-| Large-scale production | Pinecone / Qdrant |
-| Graph relationship analysis | Neo4j |
-| Simple deployment | Chroma |
+- Small-scale prototype — PgVector (PostgreSQL)
+- Large-scale production — Pinecone / Qdrant
+- Graph relationship analysis — Neo4j
+- Simple deployment — Chroma
 
 ---
 
@@ -754,12 +750,10 @@ public class PromptTemplates {
 
 ### Q: How to choose a model?
 
-| Scenario | Recommended Model |
-|----------|-------------------|
-| General conversation | GPT-4o / Claude 3.5 Sonnet |
-| Cost-sensitive | GPT-4o-mini / Claude 3 Haiku |
-| Local deployment | Ollama (Llama 3.2, Mistral) |
-| Function calling | GPT-4o / Claude 3.5 Sonnet |
+- General conversation — GPT-4o / Claude 3.5 Sonnet
+- Cost-sensitive — GPT-4o-mini / Claude 3 Haiku
+- Local deployment — Ollama (Llama 3.2, Mistral)
+- Function calling — GPT-4o / Claude 3.5 Sonnet
 
 ### Q: How to handle long context?
 
@@ -780,14 +774,12 @@ Use RAG instead of long context:
 
 ### From 1.x to 2.0
 
-| Change | Description |
-|--------|-------------|
-| FunctionCallback → ToolCallback | Use `@Tool` annotation |
-| `functions()` → `tools()` | API renamed |
-| `defaultFunctions()` → `defaultTools()` | API renamed |
-| PromptChatMemoryAdvisor removed | Use MessageChatMemoryAdvisor |
-| Conversation ID required | Must provide explicitly |
-| MCP SDK 1.0+ | Requires MCP Java SDK 1.0.0 |
+- FunctionCallback → ToolCallback — use `@Tool` annotation
+- `functions()` → `tools()` — API renamed
+- `defaultFunctions()` → `defaultTools()` — API renamed
+- PromptChatMemoryAdvisor removed — use MessageChatMemoryAdvisor
+- Conversation ID required — must provide explicitly
+- MCP SDK 1.0+ — requires MCP Java SDK 1.0.0
 
 ### Breaking Changes
 

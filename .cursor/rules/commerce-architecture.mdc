@@ -1,0 +1,118 @@
+---
+description: Commerce Clean Architecture layers, monorepo layout, UI stack, and test naming.
+globs: Sources/commerce/**
+alwaysApply: false
+---
+
+# Architecture & Commerce Core
+
+## Dependency Rule
+
+```
+presentation → application → domain
+                    ↑
+infrastructure ─────┘
+```
+
+**Domain has NO dependencies on other layers** (no Express/Next/Angular/React Native/HTTP/DB imports).
+
+## Monorepo Layout
+
+```
+Sources/commerce/
+  apps/web            # Next.js storefront
+  apps/admin          # Angular admin
+  apps/mobile         # React Native
+  apps/crawler-cli    # Node CLI crawler
+  server/             # Express + Mongoose + AWS Lambda
+  services/crawler    # Python crawler service
+  services/data-mining
+  services/meeting-signal
+  packages/*          # types, utils, components, monitoring, auth, …
+```
+
+Clients (web / mobile / admin) call **`server`**. Do not call Python microservices directly from the browser or mobile app.
+
+## Layers (TypeScript)
+
+- `domain/` — entities, VOs, repository/gateway interfaces; prefer
+  `*/domain/` when introducing CA layers
+- `application/` — use cases, application services, DTOs; prefer
+  `*/application/`
+- `infrastructure/` — adapters, HTTP clients, persistence, config;
+  prefer `*/infrastructure/`
+- `presentation/` — controllers, UI, route handlers (API:
+  `controllers`/`routes`; web: `app/`; admin: Angular feature modules)
+
+### API (`server`)
+
+Express + Mongoose, deployable as Lambda (`serverless-http`). Current layout (evolve toward CA layers without big-bang rewrites):
+
+```
+server/src/
+├── controllers/      # HTTP handlers (keep thin)
+├── routes/           # Express routers
+├── models/           # Mongoose models (infra / persistence)
+├── middleware/
+├── utils/
+├── types/
+├── index.ts          # local server entry
+└── lambda.ts         # Lambda entry
+```
+
+New domain logic: prefer rich models and repository/gateway interfaces in domain; put persistence adapters and Express wiring in infrastructure / presentation. Controllers stay thin; business rules do not live in routes.
+
+### Web (`apps/web`)
+
+Next.js App Router. Feature folders under `app/` and shared UI under `components/`. Import alias: `@/*`. Styling: **Tailwind** + existing `components/ui` patterns. Client state: **Zustand** where used.
+
+### Admin (`apps/admin`)
+
+Angular application. Prefer standalone components, `inject()`, and feature modules aligned with Glossary Preferred Terms.
+
+### Mobile (`apps/mobile`)
+
+React Native. Keep route shells thin; shared services/hooks under `src/`. Call `server` only.
+
+## Forbidden in New Code
+
+- `domain/port/` packages or `*Port` interface suffix — prefer `*Repository` / `*Gateway`
+- Hexagonal `adapter/in` / `adapter/out` package names — use `presentation` / `infrastructure`
+- Browser / mobile direct calls to Python crawler / data-mining services
+
+## Domain Rules
+
+- No framework annotations in domain
+- Prefer rich models (behavior on entities); avoid anemic getters-only types
+- Repository/Gateway: interface in domain, implementation in infrastructure
+- Names align with [docs/commerce/Glossary.md](../../docs/commerce/Glossary.md) Preferred Terms
+
+## UI & Client Stack
+
+- Visual language: **Apple HIG-consistent**, minimal
+- Web styling: **Tailwind** + existing `apps/web/components/ui`
+- Client state: prefer existing **Zustand** stores in web when applicable
+- Admin: follow existing Angular + SCSS patterns
+
+## TypeScript Naming
+
+- Domain model — PascalCase (`Order`, `Product`)
+- Value object — PascalCase (`OrderId`)
+- Repository — PascalCase + `Repository` (`OrderRepository`)
+- Use case / service — PascalCase + descriptive (`CreateOrderUseCase`)
+- Controller — PascalCase + `Controller` (`OrderController`)
+- Methods — camelCase (`createOrder`)
+- Constants — UPPER_SNAKE_CASE (`MAX_CART_ITEMS`)
+
+## Test Naming
+
+```
+should expected result when condition
+```
+
+## Checklist
+
+- [ ] Domain has no outward dependencies
+- [ ] No circular dependencies
+- [ ] Entities encapsulate behavior
+- [ ] Clients call only `server`

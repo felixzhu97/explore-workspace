@@ -10,12 +10,10 @@ Structured Output is a key capability for LLM applications, ensuring model outpu
 
 ### Core Value
 
-| Scenario | Problem Solved |
-|----------|----------------|
-| Data extraction | Convert unstructured text to Java objects |
-| Business integration | Output directly passed to other application functions |
-| Type safety | Avoid manual parsing and type conversion |
-| Downstream processing | Ensure output format meets API requirements |
+- Data extraction — Convert unstructured text to Java objects
+- Business integration — Output directly passed to other application functions
+- Type safety — Avoid manual parsing and type conversion
+- Downstream processing — Ensure output format meets API requirements
 
 ### How It Works
 
@@ -291,11 +289,9 @@ Native Structured Output leverages the AI model's built-in JSON Schema support, 
 
 ### Advantages
 
-| Feature | Description |
-|---------|-------------|
-| Higher reliability | Model guarantees output conforms to Schema |
-| Simpler prompts | No need to append format instructions |
-| Better performance | Model can internally optimize structured output |
+- Higher reliability — Model guarantees output conforms to Schema
+- Simpler prompts — No need to append format instructions
+- Better performance — Model can internally optimize structured output
 
 ### Enabling
 
@@ -393,21 +389,17 @@ ActorFilms actorFilms = chatClient.prompt()
 
 ### Native Structured Output Support Matrix
 
-| Provider | Models | Notes |
-|----------|--------|-------|
-| **OpenAI** | GPT-4o and later | Supports JSON Schema |
-| **Anthropic** | Claude 3.5 Sonnet and later | Native support |
-| **Google** | Gemini 1.5 Pro and later | Native support |
-| **Mistral AI** | Mistral Small and later | Supports JSON Schema |
-| **Ollama** | Some models | Model-specific support |
+- **OpenAI** — Models: GPT-4o and later; Notes: Supports JSON Schema
+- **Anthropic** — Models: Claude 3.5 Sonnet and later; Notes: Native support
+- **Google** — Models: Gemini 1.5 Pro and later; Notes: Native support
+- **Mistral AI** — Models: Mistral Small and later; Notes: Supports JSON Schema
+- **Ollama** — Models: Some models; Notes: Model-specific support
 
 ### Built-in JSON Modes
 
-| Provider | Config Option | Description |
-|----------|---------------|-------------|
-| **OpenAI** | `spring.ai.openai.chat.response-format` | `JSON_OBJECT` - only guarantees valid JSON<br>`JSON_SCHEMA` - guarantees Schema conformance |
-| **Ollama** | `spring.ai.ollama.chat.format=json` | Forces JSON output |
-| **Mistral AI** | `spring.ai.mistralai.chat.response-format` | `json_object` - JSON mode<br>`json_schema` - structured output |
+- **OpenAI** — Config Option: `spring.ai.openai.chat.response-format`; Description: `JSON_OBJECT` - only guarantees valid JSON; `JSON_SCHEMA` - guarantees Schema conformance
+- **Ollama** — Config Option: `spring.ai.ollama.chat.format=json`; Description: Forces JSON output
+- **Mistral AI** — Config Option: `spring.ai.mistralai.chat.response-format`; Description: `json_object` - JSON mode; `json_schema` - structured output
 
 ---
 
@@ -471,12 +463,10 @@ List<ActorsFilms> films = chatClient.prompt()
 
 ### Core Features
 
-| Feature | Description |
-|---------|-------------|
-| Auto-generate Schema | Generates JSON Schema from expected output type |
-| Validate response | Validates whether LLM response conforms to Schema |
-| Auto-retry | Automatically retries on validation failure, configurable retry count |
-| Prompt enhancement | Appends validation error info to help model correct output on retry |
+- Auto-generate Schema — Generates JSON Schema from expected output type
+- Validate response — Validates whether LLM response conforms to Schema
+- Auto-retry — Automatically retries on validation failure, configurable retry count
+- Prompt enhancement — Appends validation error info to help model correct output on retry
 
 > **Note**: This Advisor does not support streaming responses and will throw `UnsupportedOperationException` in streaming context.
 
@@ -496,13 +486,11 @@ var chatClient = ChatClient.builder(chatModel)
 
 ### Builder Configuration Options
 
-| Method | Description | Default |
-|--------|-------------|---------|
-| `outputType(Class<T>)` | Set output type | - (required) |
-| `outputType(ParameterizedTypeReference<T>)` | Set generic output type | - (required) |
-| `maxRepeatAttempts(int)` | Max retry attempts | 3 |
-| `advisorOrder(int)` | Advisor ordering | `BaseAdvisor.HIGHEST_PRECEDENCE + 1000` |
-| `jsonMapper(JsonMapper)` | Custom JSON processor | Default |
+- `outputType(Class<T>)` — Description: Set output type; Default: - (required)
+- `outputType(ParameterizedTypeReference<T>)` — Description: Set generic output type; Default: - (required)
+- `maxRepeatAttempts(int)` — Description: Max retry attempts; Default: 3
+- `advisorOrder(int)` — Description: Advisor ordering; Default: `BaseAdvisor.HIGHEST_PRECEDENCE + 1000`
+- `jsonMapper(JsonMapper)` — Description: Custom JSON processor; Default: Default
 
 ### Complete Usage Example
 
@@ -558,20 +546,16 @@ BookSummary result = chatClient.prompt()
 
 ### Choosing the Right Converter
 
-| Scenario | Converter | Example |
-|----------|-----------|---------|
-| Java Bean/Record | `BeanOutputConverter<T>` | `entity(ActorsFilms.class)` |
-| Map | `MapOutputConverter` | `entity(new ParameterizedTypeReference<Map<>>(){})` |
-| String List | `ListOutputConverter` | `entity(new ListOutputConverter(...))` |
+- Java Bean/Record — Converter: `BeanOutputConverter<T>`; Example: `entity(ActorsFilms.class)`
+- Map — Converter: `MapOutputConverter`; Example: `entity(new ParameterizedTypeReference<Map<>>(){})`
+- String List — Converter: `ListOutputConverter`; Example: `entity(new ListOutputConverter(...))`
 
 ### API Selection
 
-| Scenario | Recommended API |
-|----------|-----------------|
-| Simple scenarios | ChatClient high-level API |
-| Fine-grained control | Low-level `ChatModel` API |
-| Per-call config | `entity(Type.class, spec -> spec...)` |
-| Global validation | `StructuredOutputValidationAdvisor` |
+- Simple scenarios — ChatClient high-level API
+- Fine-grained control — Low-level `ChatModel` API
+- Per-call config — `entity(Type.class, spec -> spec...)`
+- Global validation — `StructuredOutputValidationAdvisor`
 
 ### Configuration Priority
 
