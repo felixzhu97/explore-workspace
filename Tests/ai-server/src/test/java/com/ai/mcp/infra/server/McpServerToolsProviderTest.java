@@ -5,6 +5,7 @@ import static org.mockito.Mockito.when;
 
 import com.ai.chat.service.ChatService;
 import com.ai.rag.infra.config.RagProperties;
+import com.ai.testsupport.FixedObjectProvider;
 import com.ai.tools.infra.tools.WeatherTools;
 import com.lab.tools.spi.DocumentSearchTool;
 import java.util.List;
@@ -32,7 +33,11 @@ class McpServerToolsProviderTest {
   @BeforeEach
   void setUp() {
     toolsProvider =
-        new McpServerToolsProvider(weatherTools, documentSearchTool, chatService, ragProperties);
+        new McpServerToolsProvider(
+            new FixedObjectProvider<>(weatherTools),
+            documentSearchTool,
+            chatService,
+            ragProperties);
   }
 
   @Test

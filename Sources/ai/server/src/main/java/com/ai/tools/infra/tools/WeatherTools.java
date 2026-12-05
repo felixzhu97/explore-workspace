@@ -7,11 +7,13 @@ import com.lab.errors.DomainException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.ai.tool.annotation.ToolParam;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 
 /** Spring AI tool callbacks exposing current weather and multi-day forecasts to the model. */
 @Component
 @RequiredArgsConstructor
+@ConditionalOnProperty(name = "app.tools.demo.enabled", havingValue = "true", matchIfMissing = true)
 public class WeatherTools {
 
   private final WeatherSimulator weatherSimulator;

@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
 
 import com.ai.common.infra.prompt.PromptTemplates;
+import com.ai.testsupport.FixedObjectProvider;
 import com.ai.tools.domain.model.WeatherSimulator;
 import com.ai.tools.infra.tools.DateTimeTools;
 import com.ai.tools.infra.tools.WeatherTools;
@@ -49,10 +50,10 @@ class ChatClientFactoryToolSearchTest {
         mock(ChatModelResolver.class),
         mock(ChatMemory.class),
         new PromptTemplates(),
-        new WeatherTools(new WeatherSimulator()),
+        new FixedObjectProvider<>(new WeatherTools(new WeatherSimulator())),
         new StubDocumentSearchTool(),
         new StubWebSearchTool(),
-        new DateTimeTools(Clock.systemUTC()),
+        new FixedObjectProvider<>(new DateTimeTools(Clock.systemUTC())),
         mock(ObjectProvider.class),
         mock(ObjectProvider.class),
         toolSearchEnabled);

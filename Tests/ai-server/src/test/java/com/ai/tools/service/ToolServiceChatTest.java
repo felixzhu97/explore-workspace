@@ -9,8 +9,8 @@ import com.ai.common.domain.event.AiInvocationCompletedEvent;
 import com.ai.common.domain.model.OwnerId;
 import com.ai.common.service.llm.ChatClientProvider;
 import com.ai.common.service.llm.TextChatOptions;
+import com.ai.testsupport.FixedObjectProvider;
 import com.ai.tools.domain.model.WeatherSimulator;
-import com.ai.tools.infra.tools.WeatherTools;
 import com.lab.tools.spi.DocumentSearchTool;
 import com.lab.tools.spi.WebSearchTool;
 import org.junit.jupiter.api.BeforeEach;
@@ -31,7 +31,6 @@ class ToolServiceChatTest {
       OwnerId.createClientKey("11111111-1111-4111-8111-111111111111");
 
   @Mock private ChatClientProvider chatClientProvider;
-  @Mock private WeatherTools weatherTools;
   @Mock private WeatherSimulator weatherSimulator;
   @Mock private DocumentSearchTool documentSearchTool;
   @Mock private WebSearchTool webSearchTool;
@@ -39,7 +38,6 @@ class ToolServiceChatTest {
   @Mock private ChatClient chatClient;
   @Mock private ChatClient.ChatClientRequestSpec requestSpec;
   @Mock private ChatClient.CallResponseSpec callResponseSpec;
-
   private ToolService toolService;
 
   @BeforeEach
@@ -47,8 +45,7 @@ class ToolServiceChatTest {
     toolService =
         new ToolService(
             chatClientProvider,
-            weatherTools,
-            weatherSimulator,
+            new FixedObjectProvider<>(weatherSimulator),
             documentSearchTool,
             webSearchTool,
             eventPublisher);

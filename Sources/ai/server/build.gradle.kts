@@ -26,7 +26,8 @@ dependencies {
     implementation(project(":shared-llm"))
     implementation(project(":shared-tools"))
     implementation(project(":shared-mcp"))
-    implementation(project(":shared-agent"))
+    // :shared-agent stays in the workspace for multi-worker routing; wire when
+    // PipelineOrchestrationService adopts com.lab.agent (HeuristicSupervisorRouter).
     implementation("org.springframework.boot:spring-boot-starter-web")
     implementation("org.springframework.boot:spring-boot-starter-websocket")
     implementation("org.springframework.boot:spring-boot-starter-actuator")

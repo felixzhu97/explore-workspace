@@ -44,10 +44,10 @@ public class ChatClientFactory implements ChatClientProvider {
       ChatModelResolver chatModelResolver,
       ChatMemory chatMemory,
       PromptTemplates promptTemplates,
-      WeatherTools weatherTools,
+      ObjectProvider<WeatherTools> weatherTools,
       DocumentSearchTool documentSearchTool,
       WebSearchTool webSearchTool,
-      DateTimeTools dateTimeTool,
+      ObjectProvider<DateTimeTools> dateTimeTool,
       @Qualifier("mcpToolCallbacks") ObjectProvider<ToolCallback[]> mcpToolCallbacks,
       @Qualifier("systemToolCallbacks") ObjectProvider<ToolCallback[]> systemToolCallbacks,
       @Value("${app.ai.tool-search.enabled:false}") boolean toolSearchEnabled) {
@@ -58,9 +58,14 @@ public class ChatClientFactory implements ChatClientProvider {
     this.systemToolCallbacks = systemToolCallbacks;
     this.toolSearchEnabled = toolSearchEnabled;
     this.toolSearchIndex = new RegexToolIndex();
+    List<Object> toolObjects = new ArrayList<>();
+    weatherTools.ifAvailable(toolObjects::add);
+    toolObjects.add(documentSearchTool);
+    toolObjects.add(webSearchTool);
+    dateTimeTool.ifAvailable(toolObjects::add);
     this.localToolCallbacks =
         MethodToolCallbackProvider.builder()
-            .toolObjects(weatherTools, documentSearchTool, webSearchTool, dateTimeTool)
+            .toolObjects(toolObjects.toArray())
             .build()
             .getToolCallbacks();
   }

@@ -77,6 +77,9 @@ app:
     global-daily-requests: ${APP_BILLING_GLOBAL_DAILY:5000}
   metrics:
     admin-api-key: ${METRICS_ADMIN_API_KEY:}
+  tools:
+    demo:
+      enabled: ${APP_TOOLS_DEMO_ENABLED:false}
   data-retention:
     enabled: true
     session-max-age: 90d

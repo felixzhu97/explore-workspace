@@ -7,14 +7,9 @@ Sources/chat/server/gradlew.bat
 Sources/portfolio/**/gradlew
 Sources/portfolio/**/gradlew.bat
 
-# Defer product app graphs until their solo-startup layer lands.
-# Gradle modules (:ai-server, :iam-server, …) still come from settings.gradle.kts.
-Sources/ai/web/**
-Sources/ai/admin/**
+# Native iOS and docs stay outside the Nx serve graph (dedicated workflows /
+# living docs). Web/console apps are included so `pnpm dev ai|iam` starts them.
 Sources/ai/docs/**
 Sources/ai/ios/**
-Sources/ai/.cursor/**
-Sources/iam/console/**
 Sources/iam/docs/**
 Sources/iam/ios/**
-Sources/iam/.cursor/**

@@ -13,8 +13,8 @@ import com.lab.tools.spi.DocumentSearchTool;
 import com.lab.tools.spi.WebSearchTool;
 import java.util.ArrayList;
 import java.util.List;
-import lombok.RequiredArgsConstructor;
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
@@ -22,15 +22,29 @@ import reactor.core.scheduler.Schedulers;
 
 /** Spring AI worker invoker that prompts an agent with its system prompt and allowed tools. */
 @Component
-@RequiredArgsConstructor
 public class SpringAiWorkerAgentInvoker implements WorkerAgentInvoker {
 
   private final ChatClientProvider chatClientProvider;
   private final DocumentSearchTool documentSearchTool;
   private final WebSearchTool webSearchTool;
-  private final WeatherTools weatherTool;
-  private final DateTimeTools dateTimeTool;
+  private final ObjectProvider<WeatherTools> weatherTool;
+  private final ObjectProvider<DateTimeTools> dateTimeTool;
   private final AgentSkillsRuntime agentSkillsRuntime;
+
+  public SpringAiWorkerAgentInvoker(
+      ChatClientProvider chatClientProvider,
+      DocumentSearchTool documentSearchTool,
+      WebSearchTool webSearchTool,
+      ObjectProvider<WeatherTools> weatherTool,
+      ObjectProvider<DateTimeTools> dateTimeTool,
+      AgentSkillsRuntime agentSkillsRuntime) {
+    this.chatClientProvider = chatClientProvider;
+    this.documentSearchTool = documentSearchTool;
+    this.webSearchTool = webSearchTool;
+    this.weatherTool = weatherTool;
+    this.dateTimeTool = dateTimeTool;
+    this.agentSkillsRuntime = agentSkillsRuntime;
+  }
 
   @Override
   public Flux<String> invokeStream(AgentDefinition agent, String task) {
@@ -87,8 +101,8 @@ public class SpringAiWorkerAgentInvoker implements WorkerAgentInvoker {
     for (String name : names) {
       switch (name) {
         case "web" -> callbacks.add(webSearchTool);
-        case "weather" -> callbacks.add(weatherTool);
-        case "datetime" -> callbacks.add(dateTimeTool);
+        case "weather" -> weatherTool.ifAvailable(callbacks::add);
+        case "datetime" -> dateTimeTool.ifAvailable(callbacks::add);
         case "document" -> callbacks.add(documentSearchTool);
         default -> {
           // ignore unknown keys (already validated for library saves)
