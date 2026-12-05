@@ -1,10 +1,10 @@
 package com.ai.rag.infra.websearch;
 
-import com.ai.common.infra.llm.ToolEventChannel;
-import com.ai.common.service.llm.WebSearchTool;
 import com.ai.common.service.llm.WebSourcesEvent;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.lab.llm.channel.ToolEventChannel;
+import com.lab.tools.spi.WebSearchTool;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;

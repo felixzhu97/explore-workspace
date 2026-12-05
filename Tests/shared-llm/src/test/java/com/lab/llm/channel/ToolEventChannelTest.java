@@ -1,4 +1,4 @@
-package com.ai.common.infra.llm;
+package com.lab.llm.channel;
 
 import static org.assertj.core.api.Assertions.assertThat;
 

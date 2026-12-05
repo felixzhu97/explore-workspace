@@ -6,12 +6,12 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 import com.ai.common.infra.prompt.PromptTemplates;
-import com.ai.common.service.llm.DocumentSearchTool;
 import com.ai.common.service.llm.TextChatOptions;
-import com.ai.common.service.llm.WebSearchTool;
 import com.ai.tools.domain.model.WeatherSimulator;
 import com.ai.tools.infra.tools.DateTimeTools;
 import com.ai.tools.infra.tools.WeatherTools;
+import com.lab.tools.spi.DocumentSearchTool;
+import com.lab.tools.spi.WebSearchTool;
 import java.time.Clock;
 import java.util.List;
 import org.junit.jupiter.api.DisplayName;
@@ -88,6 +88,7 @@ class ChatClientFactoryMcpMergeTest {
         new StubWebSearchTool(),
         new DateTimeTools(Clock.systemUTC()),
         mcpProvider,
+        mock(ObjectProvider.class),
         false);
   }
 

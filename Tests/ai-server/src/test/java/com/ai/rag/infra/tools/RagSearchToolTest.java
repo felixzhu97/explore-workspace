@@ -11,10 +11,10 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import com.ai.account.controller.OwnerContext;
-import com.ai.common.infra.llm.ToolEventChannel;
 import com.ai.rag.domain.model.RagDocument;
 import com.ai.rag.domain.model.SourceCitation;
 import com.ai.rag.service.RagApplicationService;
+import com.lab.llm.channel.ToolEventChannel;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;

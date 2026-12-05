@@ -3,11 +3,12 @@ package com.ai.common.infra.llm;
 import com.ai.common.infra.prompt.PromptTemplates;
 import com.ai.common.service.llm.ChatClientProfile;
 import com.ai.common.service.llm.ChatClientProvider;
-import com.ai.common.service.llm.DocumentSearchTool;
 import com.ai.common.service.llm.TextChatOptions;
-import com.ai.common.service.llm.WebSearchTool;
 import com.ai.tools.infra.tools.DateTimeTools;
 import com.ai.tools.infra.tools.WeatherTools;
+import com.lab.llm.channel.ToolEventChannel;
+import com.lab.tools.spi.DocumentSearchTool;
+import com.lab.tools.spi.WebSearchTool;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -22,6 +23,7 @@ import org.springframework.ai.tool.ToolCallback;
 import org.springframework.ai.tool.method.MethodToolCallbackProvider;
 import org.springframework.ai.tool.toolsearch.index.regex.RegexToolIndex;
 import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
@@ -33,6 +35,7 @@ public class ChatClientFactory implements ChatClientProvider {
   private final ChatMemory chatMemory;
   private final PromptTemplates promptTemplates;
   private final ObjectProvider<ToolCallback[]> mcpToolCallbacks;
+  private final ObjectProvider<ToolCallback[]> systemToolCallbacks;
   private final boolean toolSearchEnabled;
   private final ToolCallback[] localToolCallbacks;
   private final RegexToolIndex toolSearchIndex;
@@ -45,12 +48,14 @@ public class ChatClientFactory implements ChatClientProvider {
       DocumentSearchTool documentSearchTool,
       WebSearchTool webSearchTool,
       DateTimeTools dateTimeTool,
-      ObjectProvider<ToolCallback[]> mcpToolCallbacks,
+      @Qualifier("mcpToolCallbacks") ObjectProvider<ToolCallback[]> mcpToolCallbacks,
+      @Qualifier("systemToolCallbacks") ObjectProvider<ToolCallback[]> systemToolCallbacks,
       @Value("${app.ai.tool-search.enabled:false}") boolean toolSearchEnabled) {
     this.chatModelResolver = chatModelResolver;
     this.chatMemory = chatMemory;
     this.promptTemplates = promptTemplates;
     this.mcpToolCallbacks = mcpToolCallbacks;
+    this.systemToolCallbacks = systemToolCallbacks;
     this.toolSearchEnabled = toolSearchEnabled;
     this.toolSearchIndex = new RegexToolIndex();
     this.localToolCallbacks =
@@ -159,6 +164,15 @@ public class ChatClientFactory implements ChatClientProvider {
       String name = callback.getToolDefinition().name();
       if (names.add(name)) {
         callbacks.add(new NotifyingToolCallback(callback, id));
+      }
+    }
+    ToolCallback[] system = systemToolCallbacks.getIfAvailable();
+    if (system != null) {
+      for (ToolCallback callback : system) {
+        String name = callback.getToolDefinition().name();
+        if (names.add(name)) {
+          callbacks.add(new NotifyingToolCallback(callback, id));
+        }
       }
     }
     // Prefer local @Tool over MCP when names collide (DeepSeek/Spring AI reject duplicates).

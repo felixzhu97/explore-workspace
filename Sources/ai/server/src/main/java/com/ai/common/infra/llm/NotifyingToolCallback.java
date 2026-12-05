@@ -4,6 +4,7 @@ import com.ai.common.service.llm.ToolCallEvent;
 import com.ai.common.service.llm.ToolResultEvent;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.lab.llm.channel.ToolEventChannel;
 import lombok.RequiredArgsConstructor;
 import org.springframework.ai.chat.model.ToolContext;
 import org.springframework.ai.tool.ToolCallback;
