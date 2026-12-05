@@ -25,6 +25,7 @@ dependencies {
     implementation(project(":shared-kernel"))
     implementation(project(":shared-llm"))
     implementation(project(":shared-tools"))
+    implementation(project(":shared-mcp"))
     implementation("org.springframework.boot:spring-boot-starter-web")
     implementation("org.springframework.boot:spring-boot-starter-websocket")
     implementation("org.springframework.boot:spring-boot-starter-actuator")
