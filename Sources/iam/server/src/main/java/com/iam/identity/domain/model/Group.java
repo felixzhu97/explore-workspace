@@ -1,8 +1,8 @@
 package com.iam.identity.domain.model;
 
-import com.explore.kernel.AbstractEntity;
 import com.iam.common.domain.base.DomainStrings;
 import com.iam.common.domain.model.ResourceName;
+import com.lab.kernel.AbstractEntity;
 import jakarta.persistence.AttributeOverride;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
@@ -23,6 +23,7 @@ import java.util.Set;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+
 
 /**
  * Named collection of IAM users.
@@ -115,7 +116,7 @@ public class Group extends AbstractEntity<GroupId> {
 
   /** Returns the resource name for this group. */
   public ResourceName getResourceName() {
-    return new ResourceName("arn:iam::explore-iam:group/" + getName());
+    return new ResourceName("arn:iam::iam:group/" + getName());
   }
 
   /**

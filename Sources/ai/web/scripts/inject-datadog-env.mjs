@@ -8,7 +8,7 @@ const envPath = join(root, 'src/environments/environment.prod.ts');
 const applicationId = process.env.DD_APPLICATION_ID?.trim() ?? '';
 const clientToken = process.env.DD_CLIENT_TOKEN?.trim() ?? '';
 const site = process.env.DD_SITE?.trim() || 'us5.datadoghq.com';
-const service = process.env.DD_SERVICE?.trim() || 'explore-ai-web';
+const service = process.env.DD_SERVICE?.trim() || 'ai-web';
 const env = process.env.DD_ENV?.trim() || 'production';
 
 if (!applicationId || !clientToken) {

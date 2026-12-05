@@ -13,7 +13,7 @@ public class TtsProperties {
 
   private boolean enabled = true;
 
-  /** speech (explore-ml Qwen3-TTS) or openai (Spring AI). */
+  /** speech (ml Qwen3-TTS) or openai (Spring AI). */
   private String provider = "speech";
 
   private String model = "gpt-4o-mini-tts";

@@ -3,12 +3,12 @@ server:
 
 spring:
   application:
-    name: explore-iam
+    name: iam
   mvc:
     problemdetails:
       enabled: true
   datasource:
-    url: jdbc:h2:file:./data/explore-iam;AUTO_SERVER=TRUE
+    url: jdbc:h2:file:./data/iam;AUTO_SERVER=TRUE
     driver-class-name: org.h2.Driver
     username: sa
     password:
@@ -58,23 +58,23 @@ app:
     resubmit-interval: PT5M
     resubmit-older-than: PT5M
     targets:
-      # Push is off until EXPLORE_AI_SCIM_URL is set, e.g. http://localhost:9000/scim/v2.
-      - name: explore-ai
-        base-url: ${EXPLORE_AI_SCIM_URL:}
+      # Push is off until AI_SCIM_URL is set, e.g. http://localhost:9000/scim/v2.
+      - name: ai
+        base-url: ${AI_SCIM_URL:}
         registration-id: iam-scim-outbound
-        assignment-group: ${EXPLORE_AI_SCIM_ASSIGNMENT_GROUP:}
+        assignment-group: ${AI_SCIM_ASSIGNMENT_GROUP:}
   demo-user:
     enabled: ${APP_DEMO_USER_ENABLED:true}
     username: ${APP_DEMO_USER_USERNAME:demo}
     password: ${APP_DEMO_USER_PASSWORD:demo-password}
-    email: ${APP_DEMO_USER_EMAIL:demo@explore-iam.local}
+    email: ${APP_DEMO_USER_EMAIL:demo@iam.local}
   security:
     token:
       access-token-ttl: ${APP_ACCESS_TOKEN_TTL:PT15M}
       assume-role-ttl: ${APP_ASSUME_ROLE_TTL:PT1H}
     webauthn:
       rp-id: ${APP_WEBAUTHN_RP_ID:localhost}
-      rp-name: ${APP_WEBAUTHN_RP_NAME:Explore IAM}
+      rp-name: ${APP_WEBAUTHN_RP_NAME:IAM}
       allowed-origins: ${APP_WEBAUTHN_ALLOWED_ORIGINS:http://localhost:9100,http://127.0.0.1:9100,http://localhost:4201}
     totp:
       # Required at runtime — do not commit defaults (secret scanners).
@@ -91,14 +91,14 @@ app:
       grant-types: [authorization_code, refresh_token]
       auth-methods: [client_secret_basic, client_secret_post, none]
     seed-clients:
-      - client-id: ${IAM_CLIENT_EXPLORE_AI_ID:explore-ai}
-        client-name: Explore AI
-        client-secret: ${IAM_CLIENT_EXPLORE_AI_SECRET:explore-ai-dev-secret}
+      - client-id: ${IAM_CLIENT_AI_ID:ai-web}
+        client-name: AI
+        client-secret: ${IAM_CLIENT_AI_SECRET:ai-dev-secret}
         redirect-uris:
-          - http://localhost:4200/login/oauth2/code/explore-iam
-          - http://127.0.0.1:4200/login/oauth2/code/explore-iam
-          - http://localhost:9000/login/oauth2/code/explore-iam
-          - http://127.0.0.1:9000/login/oauth2/code/explore-iam
+          - http://localhost:4200/login/oauth2/code/iam
+          - http://127.0.0.1:4200/login/oauth2/code/iam
+          - http://localhost:9000/login/oauth2/code/iam
+          - http://127.0.0.1:9000/login/oauth2/code/iam
         post-logout-redirect-uris:
           - http://localhost:4200/
           - http://127.0.0.1:4200/
@@ -114,11 +114,11 @@ app:
           - write:ai_media
           - write:ai_agent
           - write:ai_tools
-      - client-id: ${IAM_CLIENT_EXPLORE_AI_IOS_ID:explore-ai-ios}
-        client-name: Explore AI iOS
+      - client-id: ${IAM_CLIENT_AI_IOS_ID:ai-ios}
+        client-name: AI iOS
         public-client: true
         redirect-uris:
-          - com.explore.ai://oauth/callback
+          - com.lab.ai://oauth/callback
         scopes:
           - openid
           - profile
@@ -143,12 +143,12 @@ app:
         machine-client: true
         scopes:
           - write:ai_scim
-      - client-id: ${IAM_CLIENT_EXPLORE_CHAT_ID:explore-chat}
-        client-name: Explore Chat
-        client-secret: ${IAM_CLIENT_EXPLORE_CHAT_SECRET:explore-chat-dev-secret}
+      - client-id: ${IAM_CLIENT_CHAT_ID:chat}
+        client-name: Chat
+        client-secret: ${IAM_CLIENT_CHAT_SECRET:chat-dev-secret}
         redirect-uris:
-          - http://localhost:4300/login/oauth2/code/explore-iam
-          - http://127.0.0.1:4300/login/oauth2/code/explore-iam
+          - http://localhost:4300/login/oauth2/code/iam
+          - http://127.0.0.1:4300/login/oauth2/code/iam
         post-logout-redirect-uris:
           - http://localhost:4300/
           - http://127.0.0.1:4300/
@@ -160,11 +160,11 @@ app:
           - write:chat_social
           - admin:chat
           - write:ai_agent
-      - client-id: ${IAM_CLIENT_EXPLORE_CHAT_IOS_ID:explore-chat-ios}
-        client-name: Explore Chat iOS
+      - client-id: ${IAM_CLIENT_CHAT_IOS_ID:chat-ios}
+        client-name: Chat iOS
         public-client: true
         redirect-uris:
-          - com.explore.chat://oauth/callback
+          - com.lab.chat://oauth/callback
         scopes:
           - openid
           - profile

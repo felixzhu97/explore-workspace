@@ -1,6 +1,6 @@
 # References
 
-Explore Commerce — 电商交易。总册 [../References.md](../References.md)。
+Commerce — 电商交易。总册 [../References.md](../References.md)。
 
 ## 目录
 

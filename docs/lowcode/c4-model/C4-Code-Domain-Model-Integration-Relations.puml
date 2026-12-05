@@ -3,11 +3,11 @@
 
 hide members
 
-title 系统对接关系 — Explore Lowcode
+title 系统对接关系 — Lowcode
 
 !include ../../c4-model/legend-stereotype-integration.puml
 
-package "探索 Lowcode\nExplore Lowcode" {
+package "探索 Lowcode\nLowcode" {
   package "Core Domain\n核心领域" {
     class Page as "Page\n页面" <<Entity>>
     class Component as "Component\n组件" <<Entity>>

@@ -3,7 +3,7 @@
 Local loopback video generation (CogVideoX). Plain **Video** name — Apple has no
 Image Playground–style generative video API.
 
-Package `video` in the single Explore ML app (port 8000): `module.py` /
+Package `video` in the single ML app (port 8000): `module.py` /
 `config.py` / `controller/` / `service/` / `domain/` / `infra/` / `tests/`.
 Video has no `training/`.
 

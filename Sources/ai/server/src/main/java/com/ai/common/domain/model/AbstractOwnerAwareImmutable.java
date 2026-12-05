@@ -1,7 +1,7 @@
 package com.ai.common.domain.model;
 
-import com.explore.kernel.AbstractEmbeddable;
-import com.explore.kernel.AbstractImmutableEntity;
+import com.lab.kernel.AbstractEmbeddable;
+import com.lab.kernel.AbstractImmutableEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.MappedSuperclass;
 import jakarta.validation.constraints.NotNull;

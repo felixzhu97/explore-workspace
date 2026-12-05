@@ -4,23 +4,23 @@ import express from 'express';
 
 const router = express.Router();
 
-function exploreAiConfigured(): boolean {
-  return Boolean(process.env.EXPLORE_AI_BASE_URL && process.env.EXPLORE_AI_SERVICE_KEY);
+function aiUpstreamConfigured(): boolean {
+  return Boolean(process.env.AI_BASE_URL && process.env.AI_SERVICE_KEY);
 }
 
 function agentsBase(): string {
-  return String(process.env.EXPLORE_AI_BASE_URL).replace(/\/$/, '') + '/api/agents';
+  return String(process.env.AI_BASE_URL).replace(/\/$/, '') + '/api/agents';
 }
 
 function serviceHeaders(clientId: string): HeadersInit {
   return {
     'Content-Type': 'application/json',
-    'X-Service-Key': String(process.env.EXPLORE_AI_SERVICE_KEY),
+    'X-Service-Key': String(process.env.AI_SERVICE_KEY),
     'X-Client-Id': clientId,
   };
 }
 
-/** Stable UUID for Explore AI X-Client-Id (never email / display name). */
+/** Stable UUID for AI X-Client-Id (never email / display name). */
 function resolveClientId(req: express.Request): string {
   const auth = (req as express.Request & { auth?: { id?: string; sub?: string } }).auth;
   const raw = String(auth?.id || auth?.sub || req.header('x-client-id') || '').trim();
@@ -34,10 +34,10 @@ function resolveClientId(req: express.Request): string {
   return randomUUID();
 }
 
-/** Lists Explore AI Gallery agents via Commerce BFF. */
+/** Lists AI Gallery agents via Commerce BFF. */
 router.get('/', async (req, res) => {
-  if (!exploreAiConfigured()) {
-    return res.status(503).json({ status: 'error', message: 'Explore AI BFF is not configured' });
+  if (!aiUpstreamConfigured()) {
+    return res.status(503).json({ status: 'error', message: 'AI BFF is not configured' });
   }
   const lang = typeof req.query.lang === 'string' ? `?lang=${encodeURIComponent(req.query.lang)}` : '';
   try {
@@ -54,10 +54,10 @@ router.get('/', async (req, res) => {
   }
 });
 
-/** Invokes one Explore AI agent; optional orderSummary grounding in body. */
+/** Invokes one AI agent; optional orderSummary grounding in body. */
 router.post('/:type/invoke', async (req, res) => {
-  if (!exploreAiConfigured()) {
-    return res.status(503).json({ status: 'error', message: 'Explore AI BFF is not configured' });
+  if (!aiUpstreamConfigured()) {
+    return res.status(503).json({ status: 'error', message: 'AI BFF is not configured' });
   }
   const agentType = String(req.params.type || '').trim();
   const userMessage = typeof req.body?.message === 'string' ? req.body.message.trim() : '';

@@ -7,7 +7,7 @@ import com.ai.textanalysis.domain.model.LanguageHint;
 import com.ai.textanalysis.domain.model.Sentiment;
 import com.ai.textanalysis.domain.model.TextAnalysis;
 import com.ai.textanalysis.domain.repository.TextAnalysisGateway;
-import com.explore.errors.DomainException;
+import com.lab.errors.DomainException;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.ai.chat.client.AdvisorParams;

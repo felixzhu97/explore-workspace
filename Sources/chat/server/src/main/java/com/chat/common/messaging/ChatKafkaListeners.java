@@ -34,7 +34,7 @@ public class ChatKafkaListeners {
    */
   @KafkaListener(
       topics = "${chat.kafka.topic-feed-fanout:feed.fanout}",
-      groupId = "${chat.kafka.consumer-group:explore-chat}",
+      groupId = "${chat.kafka.consumer-group:chat}",
       autoStartup = "false")
   public void onFeedFanout(String payload) {
     log.debug("Received feed.fanout event: {}", payload);
@@ -47,7 +47,7 @@ public class ChatKafkaListeners {
    */
   @KafkaListener(
       topics = "${chat.kafka.topic-analytics-events:analytics.events}",
-      groupId = "${chat.kafka.consumer-group:explore-chat}",
+      groupId = "${chat.kafka.consumer-group:chat}",
       autoStartup = "false")
   public void onAnalyticsEvent(String payload) {
     try {

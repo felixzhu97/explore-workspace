@@ -2,7 +2,7 @@
 
 ## How to report a security vulnerability
 
-Explore Workspace prioritizes the security of its open source projects and values the contributions of the security research community.
+lab prioritizes the security of its open source projects and values the contributions of the security research community.
 If you believe that you have discovered a security vulnerability in our open source software,
   please report it to us using the [GitHub private vulnerability feature](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/privately-reporting-a-security-vulnerability).
 This can be done by navigating to the "Security" tab of the specific repository where you found the issue.

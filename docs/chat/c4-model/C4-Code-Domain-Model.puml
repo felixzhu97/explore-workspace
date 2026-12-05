@@ -3,7 +3,7 @@
 hide stereotype
 hide circle
 
-title 领域模型 — Explore Chat
+title 领域模型 — Chat
 
 !include ../../c4-model/legend-stereotype.puml
 

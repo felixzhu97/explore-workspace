@@ -1,6 +1,6 @@
 package com.ai.common.controller;
 
-import com.explore.errors.Problems;
+import com.lab.errors.Problems;
 import java.util.stream.Collectors;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;

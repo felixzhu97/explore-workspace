@@ -1,6 +1,6 @@
 # References
 
-Explore Portfolio — 财富与投组。总册 [../References.md](../References.md)。演示环境，非持牌结论。
+Portfolio — 财富与投组。总册 [../References.md](../References.md)。演示环境，非持牌结论。
 
 ## 目录
 

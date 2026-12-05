@@ -1,11 +1,11 @@
 package com.ai.scim.controller;
 
-import static com.explore.provisioning.ScimJsonHttpMessageConverter.SCIM_JSON_VALUE;
+import static com.lab.provisioning.ScimJsonHttpMessageConverter.SCIM_JSON_VALUE;
 import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 
 import com.ai.scim.service.ScimAccountService;
-import com.explore.provisioning.ScimEndpoints;
-import com.explore.provisioning.ScimMeta;
+import com.lab.provisioning.ScimEndpoints;
+import com.lab.provisioning.ScimMeta;
 import com.unboundid.scim2.common.exceptions.ScimException;
 import com.unboundid.scim2.common.messages.ListResponse;
 import com.unboundid.scim2.common.messages.PatchRequest;
@@ -26,7 +26,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-/** SCIM 2.0 {@code /Users} endpoint for Explore IAM (RFC 7644 §3). */
+/** SCIM 2.0 {@code /Users} endpoint for IAM (RFC 7644 §3). */
 @RestController
 @RequiredArgsConstructor
 @RequestMapping(

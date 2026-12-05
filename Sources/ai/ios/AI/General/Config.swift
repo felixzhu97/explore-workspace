@@ -13,8 +13,8 @@ struct Config: Sendable {
     #if targetEnvironment(simulator)
     return "localhost"
     #else
-    // Override with EXPLORE_DEV_HOST if you change networks.
-    return ProcessInfo.processInfo.environment["EXPLORE_DEV_HOST"]
+    // Override with LAB_DEV_HOST if you change networks.
+    return ProcessInfo.processInfo.environment["LAB_DEV_HOST"]
       ?? "192.168.3.100"
     #endif
   }()
@@ -22,9 +22,9 @@ struct Config: Sendable {
   static let local = Config(
     apiBaseURL: URL(string: "http://\(developmentHost):9000")!,
     iamIssuerURL: URL(string: "http://\(developmentHost):9100")!,
-    iamClientId: "explore-ai-ios",
-    iamRedirectURI: "com.explore.ai://oauth/callback",
-    iamCallbackScheme: "com.explore.ai"
+    iamClientId: "ai-ios",
+    iamRedirectURI: "com.lab.ai://oauth/callback",
+    iamCallbackScheme: "com.lab.ai"
   )
 
   var asrWebSocketURL: URL {

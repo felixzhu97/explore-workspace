@@ -2,7 +2,7 @@
 # https://render.com/docs/blueprint-spec
 services:
   - type: web
-    name: explore-ai
+    name: ai
     runtime: docker
     dockerContext: .
     dockerfilePath: ./Sources/ai/server/Dockerfile
@@ -84,7 +84,7 @@ services:
         value: https://www.felixzhu.chat/login/oauth2/code/github
 
   - type: web
-    name: explore-iam
+    name: iam
     runtime: docker
     dockerContext: .
     dockerfilePath: ./Sources/iam/server/Dockerfile
@@ -117,12 +117,12 @@ services:
       - key: APP_DEMO_USER_PASSWORD
         sync: false
       - key: APP_DEMO_USER_EMAIL
-        value: demo@explore-iam.local
+        value: demo@iam.local
       - key: APP_TOTP_ENCRYPT_PASSWORD
         generateValue: true
       - key: APP_TOTP_ENCRYPT_SALT
         value: "0123456789abcdef"
-      - key: IAM_CLIENT_EXPLORE_AI_ID
-        value: explore-ai
-      - key: IAM_CLIENT_EXPLORE_AI_SECRET
+      - key: IAM_CLIENT_AI_ID
+        value: ai
+      - key: IAM_CLIENT_AI_SECRET
         sync: false

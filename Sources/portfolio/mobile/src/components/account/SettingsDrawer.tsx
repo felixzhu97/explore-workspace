@@ -12,8 +12,8 @@ import {
   View,
 } from "react-native";
 import { useRouter } from "expo-router";
-import { LOGOUT, PASSWORD_CHANGE } from "@explore/portfolio-analytics";
-import { useAnalytics } from "@explore/portfolio-analytics/react";
+import { LOGOUT, PASSWORD_CHANGE } from "@lab/portfolio-analytics";
+import { useAnalytics } from "@lab/portfolio-analytics/react";
 import { useDraggableDrawer, usePreferences, useAuth } from "@/src/hooks";
 import { useTheme } from "@/src/theme";
 import {

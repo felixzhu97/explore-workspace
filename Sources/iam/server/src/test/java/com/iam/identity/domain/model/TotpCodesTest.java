@@ -15,7 +15,7 @@ class TotpCodesTest {
     String secret = TotpCodes.generateSecret();
     // RFC 6238 test vector secret "12345678901234567890" in Base32 is known;
     // here we only assert otpauth URI shape and verify rejects garbage.
-    assertThat(TotpCodes.otpAuthUri("Explore IAM", "demo", secret)).contains("otpauth://totp/");
+    assertThat(TotpCodes.otpAuthUri("IAM", "demo", secret)).contains("otpauth://totp/");
     assertThat(TotpCodes.verifyCode(secret, "000000", Instant.now())).isFalse();
   }
 }

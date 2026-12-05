@@ -13,7 +13,7 @@ database "Metadata DB\nusers · groups · event_publication" as db <<db>>
 participant "ScimPushListener\n@ApplicationModuleListener" as listener <<java>>
 participant "ScimTargetClient\nRestClient + OAuth2" as client <<java>>
 participant "IAM OIDC Provider\n/oauth2/token" as token <<java>>
-participant "Explore AI\n/scim/v2/Users" as ai <<external>>
+participant "AI\n/scim/v2/Users" as ai <<external>>
 
 == Inbound: IdP provisions IAM ==
 idp -> token: client_credentials (scope write:iam_scim)
@@ -27,7 +27,7 @@ handlers -> db: AdminActivity identity:* (actor = scim-provisioner)\ndelete Fede
 identity -> db: Event publication for after-commit listeners
 scim --> idp: 201 / 200 / 204 + ETag
 
-== Outbound: IAM pushes to Explore AI (after commit, async) ==
+== Outbound: IAM pushes to AI (after commit, async) ==
 db -> listener: Event (ids only)
 listener -> listener: Load ProvisioningTarget\nassigned? (assignment group)\nalready synced at this version? → skip
 listener -> client: create / replace / setActive(false) / delete

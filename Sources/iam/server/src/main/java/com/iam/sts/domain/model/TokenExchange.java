@@ -1,8 +1,8 @@
 package com.iam.sts.domain.model;
 
-import com.explore.kernel.AbstractImmutableEntity;
 import com.iam.common.domain.base.DomainStrings;
 import com.iam.common.domain.model.ResourceName;
+import com.lab.kernel.AbstractImmutableEntity;
 import jakarta.persistence.AttributeOverride;
 import jakarta.persistence.Column;
 import jakarta.persistence.Embedded;
@@ -14,6 +14,7 @@ import java.time.Instant;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+
 
 /** Temporary credentials issued by AssumeRole. */
 @Entity

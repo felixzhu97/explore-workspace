@@ -6,7 +6,7 @@ import com.ai.image.domain.model.ImageOptions;
 import com.ai.image.domain.model.ImagePrompt;
 import com.ai.image.domain.repository.ImageGenerationGateway;
 import com.ai.image.infra.config.ImageProperties;
-import com.explore.errors.DomainException;
+import com.lab.errors.DomainException;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

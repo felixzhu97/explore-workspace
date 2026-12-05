@@ -3,7 +3,7 @@
 !include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
 !include ../../c4-model/style-c4.puml
 LAYOUT_WITH_LEGEND()
-title 容器图 — Explore Three
+title 容器图 — Three
 
 Person(user, "Browser User", "终端用户")
 

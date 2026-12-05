@@ -3,7 +3,7 @@
 import * as React from "react";
 import * as ProgressPrimitive from "@radix-ui/react-progress";
 
-import { cn } from "@explore/portfolio-utils";
+import { cn } from "@lab/portfolio-utils";
 
 function Progress({
   className,

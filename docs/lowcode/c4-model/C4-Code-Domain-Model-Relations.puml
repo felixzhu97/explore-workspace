@@ -1,7 +1,7 @@
 @startuml C4-Code-Domain-Model-Relations
 !include ../../c4-model/style.puml
 
-title 领域模型关系 — Explore Lowcode
+title 领域模型关系 — Lowcode
 
 hide members
 

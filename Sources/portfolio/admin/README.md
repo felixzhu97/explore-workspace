@@ -23,7 +23,7 @@ pnpm dev
 pnpm --filter portfolio-admin dev
 
 # The application will be available at http://localhost:4220
-# From explore-workspace root: pnpm dev portfolio
+# From lab root: pnpm dev portfolio
 ```
 
 ## Build
@@ -76,6 +76,6 @@ src/
 - **React Router 7**: Routing
 - **TypeScript**: Type safety
 - **Emotion** (@emotion/react, @emotion/styled): Robinhood-style styling
-- **@explore/portfolio-ui**: Shared UI components (Radix-based)
+- **@lab/portfolio-ui**: Shared UI components (Radix-based)
 - **recharts**: Charts
 - **ag-grid-react**: Data grids

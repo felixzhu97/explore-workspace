@@ -1,4 +1,4 @@
-# Glossary | Explore Chat
+# Glossary | Chat
 
 > 统一语言。列仅为 **名称 / Name**、**定义 / Definition**。  
 > 名称：中文在前、英文在后。定义：中文在上、英文换行；定义含举例。
@@ -31,7 +31,7 @@
 | 广告 / Ads | 面向用户投放的广告。<br>Ads served to users. |
 | 管理 / Admin | 系统管理与运营能力（如：运营后台管理员）。<br>System management and operational capabilities. (e.g. ops back-office admin). |
 | 本地 AI / AI Chat | 与模型进行的文本对话。<br>Text conversation with the model. |
-| Explore AI 代理 / Explore AI BFF | 面向客户端聚合 AI 能力的后端中间层。<br>Backend middleware layer that aggregates AI capabilities for clients. |
+| AI 代理 / AI BFF | 面向客户端聚合 AI 能力的后端中间层。<br>Backend middleware layer that aggregates AI capabilities for clients. |
 | 健康检查 / Health | 系统可用性与就绪状态的检查。<br>Checking system availability and readiness. |
 
 ## Preferred Terms | 术语表
@@ -42,7 +42,7 @@
 | 封面 URL / Cover URL | 媒体内容的封面图像地址。<br>The cover image address of the media content. |
 | 信息流条目 / Feed Entry | 信息流中的一条内容引用。<br>A content reference in the feed. |
 | 互动 / Engagement | 用户与内容的互动行为。<br>User interaction with content. |
-| Explore AI BFF / Explore AI BFF | 面向客户端聚合 AI 能力的后端中间层。<br>Backend middleware layer that aggregates AI capabilities for clients. |
+| AI BFF / AI BFF | 面向客户端聚合 AI 能力的后端中间层。<br>Backend middleware layer that aggregates AI capabilities for clients. |
 | 客户端身份 / Client Identity | 客户端的稳定身份标识（如：App / Web 客户端标识）。<br>Stable identity of the client. (e.g. App / Web client identity). |
 | 主目的地 / Primary Destination | 应用主导航的目标位置。<br>Target location of the app's main navigation. |
 | AIP REST / AIP REST | 遵循 Google AIP 惯例的资源导向 HTTP API（如：GET /v1/orders/{id}）。<br>A resource-oriented HTTP API that follows Google AIP conventions. (e.g. GET /v1/orders/{id}). |

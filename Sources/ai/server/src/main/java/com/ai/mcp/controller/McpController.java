@@ -27,7 +27,7 @@ public class McpController {
   @Operation(summary = "MCP Server health check")
   public ResponseEntity<McpHealthResponse> getHealth() {
     return ResponseEntity.ok(
-        new McpHealthResponse(HealthStatus.UP, "explore-ai-mcp-server", "1.0.0", "MCP 1.0"));
+        new McpHealthResponse(HealthStatus.UP, "ai-mcp-server", "1.0.0", "MCP 1.0"));
   }
 
   @GetMapping("/info")
@@ -35,7 +35,7 @@ public class McpController {
   public ResponseEntity<McpInfoResponse> getInfo() {
     return ResponseEntity.ok(
         new McpInfoResponse(
-            "explore-ai-mcp-server",
+            "ai-mcp-server",
             "1.0.0",
             "AI Explore MCP Server with RAG, Weather, and Chat tools",
             new McpCapabilitiesResponse(true, true, true),

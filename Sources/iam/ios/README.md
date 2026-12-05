@@ -1,6 +1,6 @@
 # IAM iOS (SwiftUI)
 
-Native hello-world shell for Explore IAM. Authorization Code + login for
+Native hello-world shell for IAM. Authorization Code + login for
 relying parties still run on the Authorization Server (`:9100`).
 
 ## Requirements
@@ -25,8 +25,8 @@ Seeded public clients (PKCE required):
 
 | client_id | redirect |
 | --- | --- |
-| `explore-ai-ios` | `com.explore.ai://oauth/callback` |
-| `explore-chat-ios` | `com.explore.chat://oauth/callback` |
+| `ai-ios` | `com.lab.ai://oauth/callback` |
+| `chat-ios` | `com.lab.chat://oauth/callback` |
 
 ## Test
 
@@ -37,4 +37,4 @@ xcodebuild test -scheme IAM \
   CODE_SIGNING_ALLOWED=NO
 ```
 
-Bundle ID: `com.explore.iam`
+Bundle ID: `com.lab.iam`

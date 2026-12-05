@@ -1,4 +1,4 @@
-"""Recommendation module entry: routes and health for the Explore ML app."""
+"""Recommendation module entry: routes and health for the ML app."""
 
 from recommendation.controller.api import router
 from recommendation.service.recommendation import get_recommendation_service

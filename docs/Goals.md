@@ -1,6 +1,6 @@
 # Goals
 
-Explore Workspace 目标态索引。细节在各产品 `goals/`；不得当作现行架构。现行模型以 [c4-model](c4-model/) 为准。
+lab 目标态索引。细节在各产品 `goals/`；不得当作现行架构。现行模型以 [c4-model](c4-model/) 为准。
 
 ## 目录
 

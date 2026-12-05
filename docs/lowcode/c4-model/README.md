@@ -1,6 +1,6 @@
 # C4 模型文档
 
-PlantUML 绘制的 C4 架构模型，描述 Explore Lowcode（低代码）架构。
+PlantUML 绘制的 C4 架构模型，描述 Lowcode（低代码）架构。
 
 ## 文件
 

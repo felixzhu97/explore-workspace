@@ -80,7 +80,7 @@ public class TokenExchangeService {
     Instant now = Instant.now();
     JwtClaimsSet claims =
         JwtClaimsSet.builder()
-            .issuer("explore-iam-sts")
+            .issuer("iam-sts")
             .subject(session.getCallerPrincipal())
             .issuedAt(now)
             .expiresAt(session.getExpiresAt())

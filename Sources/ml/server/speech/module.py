@@ -1,4 +1,4 @@
-"""Speech module entry: routes and health for the Explore ML app."""
+"""Speech module entry: routes and health for the ML app."""
 
 from speech import config
 from speech.controller.api import router

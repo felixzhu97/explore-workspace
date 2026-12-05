@@ -61,7 +61,7 @@ public class TotpService {
     totpCredentialRepository.save(credential);
     return new TotpEnrollment(
         secret,
-        TotpCodes.otpAuthUri("Explore IAM", user.getUsername(), secret),
+        TotpCodes.otpAuthUri("IAM", user.getUsername(), secret),
         backupCodes);
   }
 

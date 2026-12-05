@@ -1,6 +1,6 @@
 package com.iam.common.domain.model;
 
-import com.explore.kernel.AbstractEmbeddable;
+import com.lab.kernel.AbstractEmbeddable;
 import jakarta.persistence.Embeddable;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
@@ -10,6 +10,7 @@ import lombok.AccessLevel;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+
 
 /** Stable identifier for an IAM principal (user, role session, etc.). */
 @Embeddable

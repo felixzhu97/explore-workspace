@@ -45,7 +45,7 @@ class WebAuthnConfig {
   @Bean
   WebAuthnProperties webAuthnProperties(
       @Value("${app.security.webauthn.rp-id:localhost}") String rpId,
-      @Value("${app.security.webauthn.rp-name:Explore IAM}") String rpName,
+      @Value("${app.security.webauthn.rp-name:IAM}") String rpName,
       @Value("${app.security.webauthn.allowed-origins:http://localhost:9100}")
           String allowedOrigins) {
     return new WebAuthnProperties(rpId, rpName, allowedOrigins.split("\\s*,\\s*"));

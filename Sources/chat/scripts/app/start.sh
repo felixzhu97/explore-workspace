@@ -14,7 +14,7 @@ echo "Chat ($ENV) — Spring Boot + Next.js"
 if [[ "$ENV" == "prod" ]]; then
   export NODE_ENV=production
   ./gradlew bootJar --quiet
-  exec java -jar build/libs/explore-chat-*.jar
+  exec java -jar build/libs/chat-*.jar
 fi
 
 pnpm --filter @chat/analytics build

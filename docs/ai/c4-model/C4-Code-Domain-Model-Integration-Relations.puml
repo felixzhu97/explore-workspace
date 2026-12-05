@@ -5,11 +5,11 @@ hide circle
 
 hide members
 
-title 系统对接关系 — Explore AI
+title 系统对接关系 — AI
 
 !include ../../c4-model/legend-stereotype-integration.puml
 
-package "探索 AI\nExplore AI" {
+package "探索 AI\nAI" {
   package "Core Domain\n核心领域" {
     class AbstractEmbeddable as "AbstractEmbeddable\n抽象可嵌入类型" <<Entity>>
     class TypedId as "TypedId\n类型化标识" <<Entity>>
@@ -25,8 +25,8 @@ package "探索 AI\nExplore AI" {
   }
 }
 
-package "Explore IAM" {
-  class explore_iam_Facade as "Explore IAM\n探索 IAM 对接门面" <<Aggregate Root>>
+package "IAM" {
+  class explore_iam_Facade as "IAM\n探索 IAM 对接门面" <<Aggregate Root>>
 }
 
 package "LaunchDarkly" {
@@ -65,8 +65,8 @@ package "Tesseract OCR [local]" {
   class tesseract_Facade as "Tesseract OCR [local]\nTesseract 对接门面" <<Aggregate Root>>
 }
 
-package "explore-ml speech [local]" {
-  class speech_Facade as "explore-ml speech [local]\n语音对接门面" <<Aggregate Root>>
+package "ml speech [local]" {
+  class speech_Facade as "ml speech [local]\n语音对接门面" <<Aggregate Root>>
 }
 
 package "Image Analysis ONNX [local]" {

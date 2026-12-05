@@ -11,10 +11,10 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 
 import { csrfHeaders } from '../shared/csrf';
 
-const COLLAPSED_KEY = 'explore-iam.console.sidebarCollapsed';
-const MANAGE_KEY = 'explore-iam.console.manageAccountOpen';
-const APPEARANCE_KEY = 'explore-iam.console.appearance';
-const LANG_KEY = 'explore-iam.console.lang';
+const COLLAPSED_KEY = 'iam.console.sidebarCollapsed';
+const MANAGE_KEY = 'iam.console.manageAccountOpen';
+const APPEARANCE_KEY = 'iam.console.appearance';
+const LANG_KEY = 'iam.console.lang';
 const DOCS_URL = 'https://docs.spring.io/spring-authorization-server/reference/';
 
 type UserSubmenu = 'profile' | 'billing' | 'appearance' | 'language' | 'timezone' | null;
@@ -62,7 +62,7 @@ type UserSubmenu = 'profile' | 'billing' | 'appearance' | 'language' | 'timezone
               ></path>
             </svg>
             @if (!collapsed()) {
-              <span class="truncate">Explore IAM</span>
+              <span class="truncate">IAM</span>
             }
           </a>
         </div>
@@ -91,7 +91,7 @@ type UserSubmenu = 'profile' | 'billing' | 'appearance' | 'language' | 'timezone
                 d="M9.5 12.5l1.75 1.75L14.75 10.5"
               ></path>
             </svg>
-            <span>Explore IAM</span>
+            <span>IAM</span>
           </a>
 
           <div class="relative">
@@ -162,7 +162,7 @@ type UserSubmenu = 'profile' | 'billing' | 'appearance' | 'language' | 'timezone
                     @case ('billing') {
                       <p class="console-user-submenu-title">账单</p>
                       <p class="console-user-submenu-copy">
-                        Explore IAM 本地开发环境不启用计费。生产账单将在后续接入。
+                        IAM 本地开发环境不启用计费。生产账单将在后续接入。
                       </p>
                       <a
                         class="console-user-submenu-link"
@@ -394,7 +394,7 @@ type UserSubmenu = 'profile' | 'billing' | 'appearance' | 'language' | 'timezone
                 class="hover:text-[var(--console-fg)]"
                 >Support</a
               >
-              <span class="sm:ml-auto">© {{ year }} Explore IAM</span>
+              <span class="sm:ml-auto">© {{ year }} IAM</span>
             </div>
           </footer>
         </div>

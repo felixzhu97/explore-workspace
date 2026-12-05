@@ -1,12 +1,13 @@
 package com.iam.common.controller;
 
-import com.explore.errors.Problems;
+import com.lab.errors.Problems;
 import java.net.URI;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
+
 
 /**
  * Maps domain validation failures to RFC 9457 problem details.

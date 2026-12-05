@@ -1,6 +1,6 @@
 # C4 模型
 
-PlantUML C4 视图，描述 Explore Three（交互式 Three.js 地球仪）**现行架构**。
+PlantUML C4 视图，描述 Three（交互式 Three.js 地球仪）**现行架构**。
 
 目标态见 [`../goals/`](../goals/) · [`Goals.md`](../../Goals.md)。
 

@@ -23,7 +23,7 @@ import com.ai.rag.domain.repository.DocumentReader;
 import com.ai.rag.domain.repository.DocumentRepository;
 import com.ai.rag.domain.repository.DocumentTransformer;
 import com.ai.rag.domain.repository.DocumentWriter;
-import com.explore.errors.DomainException;
+import com.lab.errors.DomainException;
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;

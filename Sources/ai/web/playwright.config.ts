@@ -31,7 +31,7 @@ export default defineConfig({
         APP_AUTOMATION_SCAN_ENABLED: 'false',
         APP_OAUTH_GOOGLE_ENABLED: 'false',
         APP_OAUTH_GITHUB_ENABLED: 'false',
-        APP_OAUTH_EXPLORE_IAM_ENABLED: 'false',
+        APP_OAUTH_IAM_ENABLED: 'false',
       },
     },
     {

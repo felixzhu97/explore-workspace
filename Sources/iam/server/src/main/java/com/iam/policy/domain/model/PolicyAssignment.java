@@ -1,7 +1,7 @@
 package com.iam.policy.domain.model;
 
-import com.explore.kernel.AbstractImmutableEntity;
 import com.iam.common.domain.model.ResourceName;
+import com.lab.kernel.AbstractImmutableEntity;
 import jakarta.persistence.AttributeOverride;
 import jakarta.persistence.Column;
 import jakarta.persistence.Embedded;
@@ -12,6 +12,7 @@ import jakarta.validation.constraints.Size;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+
 
 /** Links a Policy Document to a principal or resource ARN. */
 @Entity

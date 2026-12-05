@@ -1,5 +1,5 @@
 {
-  "name": "@explore/portfolio-analytics",
+  "name": "@lab/portfolio-analytics",
   "version": "0.1.0",
   "private": true,
   "description": "Behavior analytics SDK for FinPulse",

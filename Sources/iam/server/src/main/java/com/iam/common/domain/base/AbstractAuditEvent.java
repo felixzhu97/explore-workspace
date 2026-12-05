@@ -1,7 +1,7 @@
 package com.iam.common.domain.base;
 
-import com.explore.kernel.AbstractEmbeddable;
-import com.explore.kernel.AbstractImmutableEntity;
+import com.lab.kernel.AbstractEmbeddable;
+import com.lab.kernel.AbstractImmutableEntity;
 import jakarta.persistence.AttributeOverride;
 import jakarta.persistence.Column;
 import jakarta.persistence.MappedSuperclass;
@@ -10,6 +10,7 @@ import java.util.Objects;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+
 
 /** Immutable audit aggregate base; {@code occurred_at} replaces {@code created_at}. */
 @MappedSuperclass

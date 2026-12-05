@@ -1,4 +1,4 @@
-"""Vision module entry: routes, lifespan and health for the Explore ML app."""
+"""Vision module entry: routes, lifespan and health for the ML app."""
 
 from contextlib import asynccontextmanager
 

@@ -9,7 +9,7 @@ import com.ai.common.service.llm.ChatClientProvider;
 import com.ai.common.service.llm.TextChatOptions;
 import com.ai.textanalysis.domain.model.AnalysisText;
 import com.ai.textanalysis.domain.model.LanguageHint;
-import com.explore.errors.DomainException;
+import com.lab.errors.DomainException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

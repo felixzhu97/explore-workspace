@@ -3,7 +3,7 @@ package com.ai.audio.domain.repository;
 import org.springframework.web.socket.WebSocketSession;
 
 /**
- * Outbound gateway for streaming speech recognition. Implementation loopbacks to explore-ml speech
+ * Outbound gateway for streaming speech recognition. Implementation loopbacks to ml speech
  * (Qwen3-ASR).
  */
 public interface StreamingTranscriptionGateway {

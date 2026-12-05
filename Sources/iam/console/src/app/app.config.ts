@@ -10,7 +10,7 @@ export const appConfig: ApplicationConfig = {
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes),
     provideHttpClient(),
-    // Lazy-load treeshaken ECharts (same pattern as explore-ai).
+    // Lazy-load treeshaken ECharts (same pattern as ai).
     provideEchartsCore({
       echarts: () => import('./shared/charts/echarts.bundle').then((m) => m.default),
     }),

@@ -1,4 +1,4 @@
-' Explore Workspace — crow's foot domain / class style
+' lab — crow's foot domain / class style
 ' Notation: IE crow's foot (||--o{ / }o--|| / …).
 ' Types: Aggregate Root · Entity · Value Object · Domain Event · Interface.
 ' Pale header by stereotype, white body; hide «stereotype» and type circles.

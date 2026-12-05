@@ -32,7 +32,7 @@ import { Component, input } from '@angular/core';
               d="M9.5 12.5l1.75 1.75L14.75 10.5"
             ></path>
           </svg>
-          <span class="text-base font-medium tracking-tight">Explore IAM</span>
+          <span class="text-base font-medium tracking-tight">IAM</span>
         </div>
 
         <div class="mx-auto w-full max-w-md text-center">

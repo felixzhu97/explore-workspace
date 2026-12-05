@@ -66,7 +66,7 @@ System_Ext(h2, "H2 Embedded", "JDBC + vectors")
 System_Ext(ollama, "Ollama [local]", ":11434")
 System_Ext(serper, "Serper.dev", "Web search")
 System_Ext(launchdarkly, "LaunchDarkly", "Feature flags")
-System_Ext(explore_iam, "Explore IAM", "OIDC / JWKS :9100")
+System_Ext(explore_iam, "IAM", "OIDC / JWKS :9100")
 
 Rel(layout, chat_page, "/chat")
 Rel(layout, rag_page, "/rag")

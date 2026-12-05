@@ -1,6 +1,6 @@
 # References
 
-Explore AI — 对话与智能体。总册 [../References.md](../References.md)；身份主键 [../iam/References.md](../iam/References.md)。
+AI — 对话与智能体。总册 [../References.md](../References.md)；身份主键 [../iam/References.md](../iam/References.md)。
 
 ## 目录
 

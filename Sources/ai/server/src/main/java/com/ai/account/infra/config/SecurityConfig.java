@@ -4,7 +4,7 @@ import com.ai.account.infra.oauth.AccountLogoutHandler;
 import com.ai.account.infra.oauth.OAuthLoginFailureHandler;
 import com.ai.account.infra.oauth.OAuthLoginSuccessHandler;
 import com.ai.common.controller.filter.CsrfProtectionFilter;
-import com.explore.identity.BearerTokenScopeAuthorization;
+import com.lab.identity.BearerTokenScopeAuthorization;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;

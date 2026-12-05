@@ -1,5 +1,5 @@
 {
-  "name": "explore-three",
+  "name": "three",
   "version": "1.0.0",
   "private": true,
   "description": "An interactive 3D globe visualization built with Three.js and Angular.",

@@ -3,11 +3,11 @@
 hide stereotype
 hide circle
 
-title 系统对接 — Explore Chat
+title 系统对接 — Chat
 
 !include ../../c4-model/legend-stereotype-integration.puml
 
-package "探索 Chat\nExplore Chat" {
+package "探索 Chat\nChat" {
   package "Core Domain\n核心领域" {
     class AuthTokens as "AuthTokens\n认证令牌对" <<Entity>> {
       + 标识 (id)
@@ -44,8 +44,8 @@ package "探索 Chat\nExplore Chat" {
   }
 }
 
-package "Explore IAM\n探索 IAM" {
-  class explore_iam_Facade as "Explore IAM\n对接门面" <<Aggregate Root>> {
+package "IAM\n探索 IAM" {
+  class explore_iam_Facade as "IAM\n对接门面" <<Aggregate Root>> {
     + 系统名 (systemName)
     + 协议 (protocol)
     --
@@ -89,8 +89,8 @@ package "STUN / TURN\nSTUN / TURN" {
   }
 }
 
-package "Explore AI\n探索 AI" {
-  class explore_ai_Facade as "Explore AI\n对接门面" <<Aggregate Root>> {
+package "AI\n探索 AI" {
+  class explore_ai_Facade as "AI\n对接门面" <<Aggregate Root>> {
     + 系统名 (systemName)
     + 协议 (protocol)
     --

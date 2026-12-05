@@ -10,6 +10,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.security.oauth2.server.authorization.client.RegisteredClient;
 
+
 class OAuthClientMapperTest {
 
   @Test
@@ -17,9 +18,9 @@ class OAuthClientMapperTest {
   void shouldRequireProofKeyWhenMappingPublicClient() {
     OAuthClient client =
         OAuthClient.createPublicBootstrapOAuthClient(
-            new ClientId("explore-ai-ios"),
-            "Explore AI iOS",
-            Set.of(new RedirectUri("com.explore.ai://oauth/callback")),
+            new ClientId("ai-ios"),
+            "AI iOS",
+            Set.of(new RedirectUri("com.lab.ai://oauth/callback")),
             Set.of(),
             Set.of("openid", "profile", "email"));
 

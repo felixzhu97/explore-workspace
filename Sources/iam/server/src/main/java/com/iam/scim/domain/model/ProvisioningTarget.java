@@ -61,7 +61,7 @@ public class ProvisioningTarget extends AbstractNamedEntity<ProvisioningTargetId
   /**
    * Creates an enabled target.
    *
-   * @param name unique target name, e.g. {@code explore-ai}
+   * @param name unique target name, e.g. {@code ai}
    * @param baseUrl SCIM base URL ending in {@code /scim/v2}
    * @param registrationId OAuth client registration used for pushes
    * @param assignmentGroupId optional group limiting which users are pushed

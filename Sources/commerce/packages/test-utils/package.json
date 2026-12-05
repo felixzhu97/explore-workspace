@@ -1,5 +1,5 @@
 {
-  "name": "@explore-commerce/test-utils",
+  "name": "@lab-commerce/test-utils",
   "version": "0.0.0",
   "private": true,
   "main": "./dist/index.js",

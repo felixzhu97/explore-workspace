@@ -1,6 +1,6 @@
 import nx from '@nx/eslint-plugin';
 
-/** Products allowed in the workspace; `nx g @explore/plugin:product` adds new ones. */
+/** Products allowed in the workspace; `nx g @lab/plugin:product` adds new ones. */
 const products = ['ai', 'iam'];
 
 export default [

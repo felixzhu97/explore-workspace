@@ -10,7 +10,7 @@
 | ----------- | ----------------- |
 | 空间智能 / Spatial AI | 三维场景、空间资产与场景操作贯通对话编排、机器学习与商品预览的目标能力（如：对话描述后在地球仪上放置 glTF）。<br>Target capability that joins 3D scenes, spatial assets, and scene operations across conversation, machine learning, and commerce preview. (e.g. place a glTF on the globe after a conversational description). |
 | 三维可视化 / Visualization | 场景图、图层与航线等三维宿主所在的限界上下文（如：WebGPU 地球仪应用）。<br>Bounded context for the 3D host: scene graph, layers, and routes. (e.g. WebGPU globe app). |
-| 对话与智能体 / Conversational AI | 会话、三维产物契约与场景工具编排所在的限界上下文（如：Explore AI 场景 MCP 工具）。<br>Bounded context for sessions, 3D artifact contracts, and scene-tool orchestration. (e.g. Explore AI scene MCP tools). |
+| 对话与智能体 / Conversational AI | 会话、三维产物契约与场景工具编排所在的限界上下文（如：AI 场景 MCP 工具）。<br>Bounded context for sessions, 3D artifact contracts, and scene-tool orchestration. (e.g. AI scene MCP tools). |
 | 机器学习平台 / ML Platform | 根据少量图片或视频生成空间资产的限界上下文（如：空间生成作业写入对象存储）。<br>Bounded context that generates spatial assets from few images or videos. (e.g. spatial generation job writing to object storage). |
 
 ## Domain Kernel | 领域内核

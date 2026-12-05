@@ -54,7 +54,7 @@ const DOMAIN_VALUES = {
     },
   },
   // Auth storage key constant
-  STORAGE_KEY: "@explore/portfolio/auth_token",
+  STORAGE_KEY: "@lab/portfolio/auth_token",
 } as const;
 
 /**

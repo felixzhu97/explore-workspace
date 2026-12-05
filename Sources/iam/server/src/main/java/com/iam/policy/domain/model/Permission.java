@@ -1,8 +1,8 @@
 package com.iam.policy.domain.model;
 
-import com.explore.kernel.AbstractImmutableEntity;
 import com.iam.common.domain.model.Resource;
 import com.iam.common.domain.model.Scope;
+import com.lab.kernel.AbstractImmutableEntity;
 import jakarta.persistence.AttributeOverride;
 import jakarta.persistence.Column;
 import jakarta.persistence.Embedded;
@@ -15,6 +15,7 @@ import java.util.Objects;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+
 
 /**
  * Catalog entry linking an OAuth {@link Scope} to an action permission and {@link Resource}.

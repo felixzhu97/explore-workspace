@@ -1,4 +1,4 @@
-"""RAG module entry: routes, lifespan, health and error mapping for the Explore ML app."""
+"""RAG module entry: routes, lifespan, health and error mapping for the ML app."""
 
 from contextlib import asynccontextmanager
 

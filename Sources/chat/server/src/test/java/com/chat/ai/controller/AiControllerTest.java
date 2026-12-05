@@ -19,31 +19,30 @@ class AiControllerTest {
 
   @Test
   @DisplayName("should list explore agents through bff")
-  void shouldListExploreAgentsThroughBff() {
+  void shouldListAgentsThroughBff() {
     AiProxyService proxy = mock(AiProxyService.class);
-    when(proxy.listExploreAgents(any(), eq("zh")))
+    when(proxy.listAgents(any(), eq("zh")))
         .thenReturn(List.of(Map.of("type", "support", "name", "Support Agent")));
     AiController controller = new AiController(proxy);
 
     List<Map<String, Object>> result =
-        controller.listExploreAgents(
-            "zh", new UsernamePasswordAuthenticationToken("user-1", "n/a"));
+        controller.listAgents("zh", new UsernamePasswordAuthenticationToken("user-1", "n/a"));
 
     assertThat(result).hasSize(1);
     assertThat(result.get(0).get("type")).isEqualTo("support");
-    verify(proxy).listExploreAgents(eq("user-1"), eq("zh"));
+    verify(proxy).listAgents(eq("user-1"), eq("zh"));
   }
 
   @Test
   @DisplayName("should invoke explore agent through bff")
-  void shouldInvokeExploreAgentThroughBff() {
+  void shouldInvokeAgentThroughBff() {
     AiProxyService proxy = mock(AiProxyService.class);
-    when(proxy.invokeExploreAgent(eq("support"), eq("hello"), eq("user-1"), isNull()))
+    when(proxy.invokeAgent(eq("support"), eq("hello"), eq("user-1"), isNull()))
         .thenReturn(Map.of("type", "support", "message", "hello", "reply", "hi"));
     AiController controller = new AiController(proxy);
 
     Map<String, Object> result =
-        controller.invokeExploreAgent(
+        controller.invokeAgent(
             "support",
             Map.of("message", "hello"),
             null,

@@ -30,8 +30,8 @@ import { marked } from 'marked';
 import { provideEchartsCore } from 'ngx-echarts';
 import {
   ChartComponentImplementation,
-  EXPLORE_CHAT_CATALOG_ID,
-} from './chat-shell/a2ui-explore-chat.catalog';
+  CHAT_CATALOG_ID,
+} from './chat-shell/a2ui-chat.catalog';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -72,7 +72,7 @@ export const appConfig: ApplicationConfig = {
     {
       provide: BASIC_CATALOG_OPTIONS,
       useValue: {
-        id: EXPLORE_CHAT_CATALOG_ID,
+        id: CHAT_CATALOG_ID,
         extraComponents: [ChartComponentImplementation],
       },
     },

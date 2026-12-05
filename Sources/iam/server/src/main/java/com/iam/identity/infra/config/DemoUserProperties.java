@@ -13,5 +13,5 @@ public class DemoUserProperties {
   private boolean enabled = true;
   private String username = "demo";
   private String password = "demo-password";
-  private String email = "demo@explore-iam.local";
+  private String email = "demo@iam.local";
 }

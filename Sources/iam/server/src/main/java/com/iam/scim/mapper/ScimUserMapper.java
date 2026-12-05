@@ -1,15 +1,16 @@
 package com.iam.scim.mapper;
 
-import com.explore.provisioning.ScimEmails;
-import com.explore.provisioning.ScimMeta;
 import com.iam.identity.domain.model.ExternalId;
 import com.iam.identity.domain.model.User;
 import com.iam.identity.service.UserProfile;
+import com.lab.provisioning.ScimEmails;
+import com.lab.provisioning.ScimMeta;
 import com.unboundid.scim2.common.exceptions.BadRequestException;
 import com.unboundid.scim2.common.types.Name;
 import com.unboundid.scim2.common.types.UserResource;
 import java.util.Objects;
 import org.springframework.stereotype.Component;
+
 
 /** Maps IAM users to SCIM User resources and back; holds no business rules. */
 @Component

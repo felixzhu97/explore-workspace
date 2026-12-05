@@ -14,7 +14,7 @@ import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
 
 /**
- * Pins the Spring Boot resource-server behavior that ai relies on for Explore IAM tokens.
+ * Pins the Spring Boot resource-server behavior that ai relies on for IAM tokens.
  */
 @DisplayName("Resource server properties")
 class ResourceServerPropertiesTest {

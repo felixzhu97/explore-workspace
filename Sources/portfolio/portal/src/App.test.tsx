@@ -1,7 +1,7 @@
 import { describe, expect, it, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
-import { CTA_CLICK, PAGE_VIEW } from "@explore/portfolio-analytics";
-import type { AnalyticsClient } from "@explore/portfolio-analytics";
+import { CTA_CLICK, PAGE_VIEW } from "@lab/portfolio-analytics";
+import type { AnalyticsClient } from "@lab/portfolio-analytics";
 
 // Track calls for assertions
 const trackCalls: Array<{ name: string; properties?: Record<string, unknown> }> = [];
@@ -21,7 +21,7 @@ const { mockUseFeatureIsOn, mockUseFeatureValue } = vi.hoisted(() => {
 });
 
 // Mock the analytics package BEFORE importing App
-vi.mock("@explore/portfolio-analytics", () => ({
+vi.mock("@lab/portfolio-analytics", () => ({
   CTA_CLICK: "cta_click",
   PAGE_VIEW: "page_view",
   createConsoleTransport: vi.fn(() => ({
@@ -32,7 +32,7 @@ vi.mock("@explore/portfolio-analytics", () => ({
   createGrowthBook: vi.fn(),
 }));
 
-vi.mock("@explore/portfolio-analytics/react", () => {
+vi.mock("@lab/portfolio-analytics/react", () => {
   return {
     useAnalytics: () => mockAnalyticsClient,
     useFeatureIsOn: (key?: string) => mockUseFeatureIsOn(key),

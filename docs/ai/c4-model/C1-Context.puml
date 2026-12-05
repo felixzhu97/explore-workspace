@@ -10,11 +10,11 @@ Person(admin, "Admin / Developer", "Eval, text analysis, metrics, feature flags,
 
 System_Boundary(ai_platform, "AI Chat & Agent Platform") {
     System(frontend, "Web Frontend", "Angular 22 + TypeScript\nVercel (prod) / ng serve :4200 (dev)")
-    System(ios_app, "AI iOS", "SwiftUI src/main/ios\nPublic OIDC client explore-ai-ios + PKCE")
+    System(ios_app, "AI iOS", "SwiftUI src/main/ios\nPublic OIDC client ai-ios + PKCE")
     System(backend, "AI Platform Backend", "Spring Boot 4.1 / Java 25 / Spring AI 2.0\nGradle :9000 (dev) / Render :8080 (prod)\nOAuth2 Resource Server (IAM JWT)")
 }
 
-System_Ext(explore_iam, "Explore IAM", "OIDC Provider :9100\nDiscovery / authorize / token / JWKS\nSCIM 2.0 Client (provisioning hub)")
+System_Ext(explore_iam, "IAM", "OIDC Provider :9100\nDiscovery / authorize / token / JWKS\nSCIM 2.0 Client (provisioning hub)")
 System_Ext(launchdarkly, "LaunchDarkly", "Feature flags")
 System_Ext(datadog, "Datadog (us5)", "RUM; optional APM")
 System_Ext(deepseek_api, "DeepSeek API", "LLM")
@@ -24,7 +24,7 @@ System_Ext(resend_api, "Resend", "Automations email")
 System_Ext(h2_db, "H2 Embedded", "Sessions + vectors (default)")
 System_Ext(ollama, "Ollama [local]", "Embedding + multimodal RAG")
 System_Ext(tesseract, "Tesseract OCR [local]", "OCR")
-System_Ext(speech, "explore-ml speech [local]", "Qwen3-ASR + TTS")
+System_Ext(speech, "ml speech [local]", "Qwen3-ASR + TTS")
 System_Ext(onnx_vision, "Image Analysis ONNX [local]", "Caption / Detect")
 
 Rel(user, frontend, "Uses Web UI", "HTTPS")

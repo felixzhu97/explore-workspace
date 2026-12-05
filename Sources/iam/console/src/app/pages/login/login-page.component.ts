@@ -8,7 +8,7 @@ import { appendHidden, readCsrfToken, safeContinuePath } from '../../shared/auth
 import { ZardButtonComponent } from '../../shared/components/button/button.component';
 import { ZardInputDirective } from '../../shared/components/input/input.directive';
 
-const REMEMBER_USERNAME_KEY = 'explore-iam.remember-username';
+const REMEMBER_USERNAME_KEY = 'iam.remember-username';
 
 interface LoginContext {
   clientId: string | null;
@@ -23,7 +23,7 @@ interface LoginContext {
   template: `
     <app-auth-shell mission="连接身份与应用，让正确的人在正确的时间使用正确的技术。">
       <h1 class="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-        登录 Explore IAM
+        登录 IAM
       </h1>
       @if (oauthSubtitle()) {
         <p class="mt-2 text-sm text-muted-foreground">{{ oauthSubtitle() }}</p>

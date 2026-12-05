@@ -15,9 +15,9 @@ struct AppConfig: Sendable {
     apiBaseURL: URL(string: "http://localhost:9001")!,
     socketURL: URL(string: "http://localhost:9002")!,
     iamIssuerURL: URL(string: "http://localhost:9100")!,
-    iamClientId: "explore-chat-ios",
-    iamRedirectURI: "com.explore.chat://oauth/callback",
-    iamCallbackScheme: "com.explore.chat"
+    iamClientId: "chat-ios",
+    iamRedirectURI: "com.lab.chat://oauth/callback",
+    iamCallbackScheme: "com.lab.chat"
   )
 
   static func fromBundle() -> AppConfig { .local }

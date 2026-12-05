@@ -79,7 +79,7 @@ class PromptTemplatesTest {
       String prompt = templates.getDefaultSystemPrompt();
 
       assertThat(prompt).contains("```a2ui");
-      assertThat(prompt).contains("https://explore-ai.local/catalogs/chat-v0.9");
+      assertThat(prompt).contains("https://ai.local/catalogs/chat-v0.9");
       assertThat(prompt).contains("\"version\": \"v0.9\"");
       assertThat(prompt).contains("Chart");
       assertThat(prompt)
@@ -172,7 +172,7 @@ class PromptTemplatesTest {
       String prompt = templates.getRagSystemPrompt();
 
       assertThat(prompt).contains("```a2ui");
-      assertThat(prompt).contains("https://explore-ai.local/catalogs/chat-v0.9");
+      assertThat(prompt).contains("https://ai.local/catalogs/chat-v0.9");
       assertThat(prompt).contains("createSurface");
     }
 

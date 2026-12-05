@@ -9,7 +9,7 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class LaunchDarklyFeatureFlagRepository implements FeatureFlagRepository {
 
-  private static final LDContext SERVER_CONTEXT = LDContext.builder("explore-ai-server").build();
+  private static final LDContext SERVER_CONTEXT = LDContext.builder("ai-server").build();
 
   private final LDClient client;
 

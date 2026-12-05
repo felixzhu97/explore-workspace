@@ -2,7 +2,7 @@ package com.chat.common.security;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
-/** Explore IAM issuer settings for accepting IAM Bearer access tokens. */
+/** IAM issuer settings for accepting IAM Bearer access tokens. */
 @ConfigurationProperties(prefix = "chat.iam")
 public class IamProperties {
 

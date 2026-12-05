@@ -1,6 +1,6 @@
 package com.iam.scim.controller;
 
-import com.explore.provisioning.ScimErrors;
+import com.lab.provisioning.ScimErrors;
 import com.unboundid.scim2.common.exceptions.ScimException;
 import com.unboundid.scim2.common.messages.ErrorResponse;
 import org.slf4j.Logger;
@@ -12,6 +12,7 @@ import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.server.ResponseStatusException;
+
 
 /** Translates failures on SCIM endpoints into RFC 7644 §3.12 error bodies. */
 @RestControllerAdvice(assignableTypes = {

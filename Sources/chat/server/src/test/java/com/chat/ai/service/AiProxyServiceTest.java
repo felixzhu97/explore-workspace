@@ -14,13 +14,13 @@ class AiProxyServiceTest {
 
   @Test
   @DisplayName("should reject when explore ai service key missing")
-  void shouldRejectWhenExploreAiServiceKeyMissing() {
+  void shouldRejectWhenAiServiceKeyMissing() {
     UpstreamProperties upstreams = new UpstreamProperties();
-    upstreams.setExploreAi("http://127.0.0.1:9000");
-    upstreams.setExploreAiServiceKey("");
+    upstreams.setAi("http://127.0.0.1:9000");
+    upstreams.setAiServiceKey("");
     AiProxyService service = new AiProxyService(WebClient.builder(), upstreams);
 
-    assertThatThrownBy(() -> service.listExploreAgents(null, null))
+    assertThatThrownBy(() -> service.listAgents(null, null))
         .isInstanceOf(ResponseStatusException.class)
         .extracting(ex -> ((ResponseStatusException) ex).getStatusCode())
         .isEqualTo(HttpStatus.SERVICE_UNAVAILABLE);
@@ -30,7 +30,7 @@ class AiProxyServiceTest {
   @DisplayName("should map non uuid client id to stable uuid")
   void shouldMapNonUuidClientIdToStableUuid() {
     UpstreamProperties upstreams = new UpstreamProperties();
-    upstreams.setExploreAiServiceKey("dev-key");
+    upstreams.setAiServiceKey("dev-key");
     AiProxyService service = new AiProxyService(WebClient.builder(), upstreams);
 
     String first = service.resolveClientId("user-42");
@@ -43,7 +43,7 @@ class AiProxyServiceTest {
   @DisplayName("should keep valid uuid client id")
   void shouldKeepValidUuidClientId() {
     UpstreamProperties upstreams = new UpstreamProperties();
-    upstreams.setExploreAiServiceKey("dev-key");
+    upstreams.setAiServiceKey("dev-key");
     AiProxyService service = new AiProxyService(WebClient.builder(), upstreams);
     String uuid = "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee";
     assertThat(service.resolveClientId(uuid)).isEqualTo(uuid);

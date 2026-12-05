@@ -1,15 +1,15 @@
-# Explore IAM
+# IAM
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](../LICENSE)
 [![Java](https://img.shields.io/badge/Java-25-orange.svg)](https://adoptium.net/)
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.1-green.svg)](https://spring.io/projects/spring-boot)
 [![Angular](https://img.shields.io/badge/Angular-22-red.svg)](https://angular.dev/)
 
-`explore-iam` is a reusable identity and access module. Use it so people and services can authenticate once, receive tokens through standard protocols, and obtain only the access a job needs.
+`iam` is a reusable identity and access module. Use it so people and services can authenticate once, receive tokens through standard protocols, and obtain only the access a job needs.
 
 The module issues and validates OpenID Connect tokens for relying parties, models lasting principals as IAM User, Group, and Role, evaluates identity-based policy, issues short-lived STS sessions after AssumeRole, and keeps management and authorization outcomes auditable. An Angular login SPA covers form sign-in and the OAuth authorize path.
 
-`explore-iam` is built with Java 25, Spring Boot, Spring Authorization Server, Spring Security, Spring Data JPA, and Liquibase. A native SwiftUI hello-world app (**IAM**) lives under `ios/`. Trust boundaries and integration rules live in the [Guideline](../docs/iam/Guideline.md).
+`iam` is built with Java 25, Spring Boot, Spring Authorization Server, Spring Security, Spring Data JPA, and Liquibase. A native SwiftUI hello-world app (**IAM**) lives under `ios/`. Trust boundaries and integration rules live in the [Guideline](../docs/iam/Guideline.md).
 
 ## Get started
 
@@ -20,8 +20,8 @@ You need JDK 25+, Node.js 20+, pnpm 8+, and Git. PlantUML is optional if you wan
 ### Initial install
 
 ```bash
-git clone https://github.com/felixzhu97/explore-workspace.git
-cd explore-workspace
+git clone https://github.com/felixzhu97/lab.git
+cd lab
 cp iam/server/.env.example iam/server/.env   # optional local overrides
 pnpm install
 pnpm dev iam   # server http://localhost:9100, console http://localhost:4201
@@ -67,7 +67,7 @@ Optional seed clients can be declared under `app.oidc.seed-clients` / matching e
 
 Enterprise IdPs such as Okta and Microsoft Entra ID provision users and groups at `/scim/v2` (SCIM 2.0, `application/scim+json`). They authenticate with the `scim-provisioner` client (`client_credentials`, scope `write:iam_scim`); set `IAM_CLIENT_SCIM_PROVISIONER_SECRET` to enable it.
 
-IAM then pushes users to Explore AI's `/scim/v2/Users` with its own `iam-scim-outbound` client (`write:ai_scim`). Push stays off until `EXPLORE_AI_SCIM_URL` is set; `EXPLORE_AI_SCIM_ASSIGNMENT_GROUP` limits it to one group's members. Pushes run after commit through Spring Modulith event publications and are retried until they succeed. See [E8 SCIM provisioning](../docs/iam/user-stories/E8-scim-provisioning.md) for behavior and manual validator checks.
+IAM then pushes users to AI's `/scim/v2/Users` with its own `iam-scim-outbound` client (`write:ai_scim`). Push stays off until `AI_SCIM_URL` is set; `AI_SCIM_ASSIGNMENT_GROUP` limits it to one group's members. Pushes run after commit through Spring Modulith event publications and are retried until they succeed. See [E8 SCIM provisioning](../docs/iam/user-stories/E8-scim-provisioning.md) for behavior and manual validator checks.
 
 ### Configuration
 
@@ -80,9 +80,9 @@ IAM then pushes users to Explore AI's `/scim/v2/Users` with its own `iam-scim-ou
 | `APP_TOTP_ENCRYPT_SALT` | Hex salt for TOTP secret encryption (required) |
 | Seed client env vars | Optional bootstrap OIDC client entries |
 | `IAM_CLIENT_SCIM_PROVISIONER_SECRET` | Secret for the enterprise IdP SCIM client (blank disables it) |
-| `IAM_CLIENT_SCIM_OUTBOUND_SECRET` | Secret for IAM's push client to Explore AI |
-| `EXPLORE_AI_SCIM_URL` | Explore AI SCIM base URL, `https` outside localhost (blank disables push) |
-| `EXPLORE_AI_SCIM_ASSIGNMENT_GROUP` | Optional group whose members are pushed |
+| `IAM_CLIENT_SCIM_OUTBOUND_SECRET` | Secret for IAM's push client to AI |
+| `AI_SCIM_URL` | AI SCIM base URL, `https` outside localhost (blank disables push) |
+| `AI_SCIM_ASSIGNMENT_GROUP` | Optional group whose members are pushed |
 
 Do not commit real secrets.
 
@@ -96,11 +96,11 @@ Do not commit real secrets.
 
 Production is a single Render Web Service (Docker): console SPA and OIDC API share one origin.
 
-1. Connect the GitHub repo [`felixzhu97/explore-iam`](https://github.com/felixzhu97/explore-iam) with the Blueprint in [`render.yaml`](render.yaml) (Dashboard → New → Blueprint, or Render’s Blueprint docs).
+1. Connect the GitHub repo [`felixzhu97/iam`](https://github.com/felixzhu97/iam) with the Blueprint in [`render.yaml`](render.yaml) (Dashboard → New → Blueprint, or Render’s Blueprint docs).
 2. After the first URL exists, set **`OIDC_ISSUER=https://<service>.onrender.com`** in the Render Dashboard (env `sync: false`), plus `APP_DEMO_USER_PASSWORD` and any seed client secrets you need, then redeploy.
 3. Verify `GET /actuator/health` and OpenID discovery at `/.well-known/openid-configuration`, then open the console on the same host.
 
-Plan is Render Starter (Oregon). Disk for H2 under `/app/data` is ephemeral on Starter—same cloud-minimal approach as explore-ai.
+Plan is Render Starter (Oregon). Disk for H2 under `/app/data` is ephemeral on Starter—same cloud-minimal approach as ai.
 
 ## Next steps
 
@@ -123,7 +123,7 @@ Report vulnerabilities as described in [SECURITY.md](../SECURITY.md).
 
 ## Project Status
 
-Explore IAM is under active development. Behavior may change across minor versions until the module reaches a stable release line. Prefer the Guideline and Glossary as the source of truth for naming and trust boundaries while the surface area evolves.
+IAM is under active development. Behavior may change across minor versions until the module reaches a stable release line. Prefer the Guideline and Glossary as the source of truth for naming and trust boundaries while the surface area evolves.
 
 ## License
 

@@ -1,4 +1,4 @@
-# 用户故事地图 | User Story Map — Explore Chat
+# 用户故事地图 | User Story Map — Chat
 > Jeff Patton 用户故事地图；正文与验收标准合并于本文（单一文档）。  
 > Jeff Patton user-story map; epics and GWT acceptance criteria live in this single document.  
 > 格式 / Format：Background → `As a` / `I want` / `So that` → Scenario GIVEN-WHEN-THEN（双语 / bilingual）。
@@ -57,7 +57,7 @@ journey
     section 运营
         管理用户与安全: 4: 管理员
     section AI
-        经 BFF 使用 Explore AI: 4: 终端用户
+        经 BFF 使用 AI: 4: 终端用户
 ```
 
 ---
@@ -68,7 +68,7 @@ journey
 
 | 认证                                                                 | 私信                                                            | 信息流                                                               | Reels/探索                                                         | 互动                                                                      | 通话                                                      | 管理                                                        | AI BFF                                                                                   |
 | -------------------------------------------------------------------- | --------------------------------------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------- | --------------------------------------------------------- | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| [US-01](#us-01-注册与登录) 注册登录 | [US-02](#us-02-实时私信) 实时私信 | [US-03](#us-03-浏览信息流) 浏览信息流 | [US-05](#us-05-浏览-reels) Reels | [US-07](#us-07-点赞收藏与评论) 互动 | [US-09](#us-09-音视频通话) 通话 | [US-10](#us-10-管理后台) 管理后台 | [US-11](#us-11-经-bff-使用-explore-ai) Explore AI BFF |
+| [US-01](#us-01-注册与登录) 注册登录 | [US-02](#us-02-实时私信) 实时私信 | [US-03](#us-03-浏览信息流) 浏览信息流 | [US-05](#us-05-浏览-reels) Reels | [US-07](#us-07-点赞收藏与评论) 互动 | [US-09](#us-09-音视频通话) 通话 | [US-10](#us-10-管理后台) 管理后台 | [US-11](#us-11-经-bff-使用-ai) AI BFF |
 |                                                                      |                                                                 | [US-04](#us-04-发布帖子) 发帖         | [US-06](#us-06-探索网格) 探索    | [US-08](#us-08-关注关系) 关注       |                                                           |                                                             |                                                                                          |
 
 ### 进行中
@@ -99,7 +99,7 @@ journey
 | E5 互动与社交 | [#e5](#e5) | — |
 | E6 音视频通话 | [#e6](#e6) | — |
 | E7 管理后台 | [#e7](#e7) | — |
-| E8 Explore AI BFF | [#e8](#e8) | — |
+| E8 AI BFF | [#e8](#e8) | — |
 | E9 平台与未来 | [#e9](#e9) | — |
 
 
@@ -376,18 +376,18 @@ journey
 
 ### 背景 | Background
 
-用户希望在消息场景中使用 AI 助手，但不应在浏览器中暴露上游服务凭证。直连上游会增加泄露风险并违背安全预期。我们需要经 Chat 后端安全转发的 Explore AI 能力。 / Users want AI help in messaging without exposing upstream credentials in the browser. Direct upstream access raises leakage risk. We need Explore AI capabilities proxied securely through the Chat backend.
+用户希望在消息场景中使用 AI 助手，但不应在浏览器中暴露上游服务凭证。直连上游会增加泄露风险并违背安全预期。我们需要经 Chat 后端安全转发的 AI 能力。 / Users want AI help in messaging without exposing upstream credentials in the browser. Direct upstream access raises leakage risk. We need AI capabilities proxied securely through the Chat backend.
 
-### US-11 通过 Chat 安全使用 Explore AI / Use Explore AI securely through Chat
+### US-11 通过 Chat 安全使用 AI / Use AI securely through Chat
 
 **As a** 终端用户 / End user  
-**I want** 在应用内使用 Explore AI 能力（如询问助手） / to use Explore AI capabilities in the app (for example, ask an agent)  
+**I want** 在应用内使用 AI 能力（如询问助手） / to use AI capabilities in the app (for example, ask an agent)  
 **So that** 我无需接触也不应看到上游 AI 服务凭证 / I neither need nor should see upstream AI service credentials
 
 #### 验收标准 | Acceptance Criteria
 
 1. **Scenario** 客户端仅请求 Chat 后端 / Client only calls the Chat backend  
-   **GIVEN** Chat 后端已配置与 Explore AI 的安全连接 / the Chat backend is configured for secure Explore AI access  
+   **GIVEN** Chat 后端已配置与 AI 的安全连接 / the Chat backend is configured for secure AI access  
    **WHEN** 用户触发应用内的 AI 能力 / the user triggers an in-app AI feature  
    **THEN** 浏览器请求发往 Chat 提供的 AI 接口 / browser requests go to Chat-hosted AI endpoints  
    **AND** 上游服务密钥不出现在客户端 / upstream service keys do not appear on the client  
@@ -395,7 +395,7 @@ journey
 2. **Scenario** 列出并调用 Gallery 助手 / List and invoke Gallery assistants  
    **GIVEN** 同上且用户已登录 / the same as above and the user is signed in  
    **WHEN** 用户查看助手列表或向某类助手提问 / the user lists assistants or invokes one by type  
-   **THEN** Chat 代为转发 Explore AI 并返回结构化回复 / Chat proxies Explore AI and returns a structured response  
+   **THEN** Chat 代为转发 AI 并返回结构化回复 / Chat proxies AI and returns a structured response  
    **AND** 未配置服务密钥时用户看到服务不可用提示 / if service keys are missing, the user sees a clear unavailable response  
 
 #### 状态 | Status

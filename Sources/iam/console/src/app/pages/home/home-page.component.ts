@@ -57,7 +57,7 @@ const BTN_PRIMARY =
     <app-console-shell>
       <div class="w-full">
         <div class="flex flex-col items-center text-center">
-          <p class="m-0 text-xs font-medium text-[var(--console-muted)]">Explore IAM</p>
+          <p class="m-0 text-xs font-medium text-[var(--console-muted)]">IAM</p>
           <h1
             class="mt-[0.35rem] mb-0 text-[clamp(1.75rem,2.5vw,2.25rem)] font-semibold tracking-[-0.03em] leading-[1.15]"
           >

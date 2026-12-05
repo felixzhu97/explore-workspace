@@ -9,7 +9,7 @@ public class ExternalIdentity {
   String provider;
   String subject;
 
-  public static final String EXPLORE_IAM = "explore-iam";
+  public static final String IAM = "iam";
 
   static final String UNKNOWN_PROVIDER = "unknown";
   static final int MAX_PROVIDER_LENGTH = 32;
@@ -27,9 +27,9 @@ public class ExternalIdentity {
     return new ExternalIdentity(provider, subject);
   }
 
-  /** Identity of an Explore IAM access token subject. */
+  /** Identity of an IAM access token subject. */
   public static ExternalIdentity createIamIdentity(String subject) {
-    return new ExternalIdentity(EXPLORE_IAM, subject);
+    return new ExternalIdentity(IAM, subject);
   }
 
   private static String normalizeProvider(String provider) {

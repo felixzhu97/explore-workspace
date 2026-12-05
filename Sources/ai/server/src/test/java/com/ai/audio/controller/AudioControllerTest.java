@@ -8,7 +8,7 @@ import com.ai.audio.domain.model.SynthesizedAudio;
 import com.ai.audio.domain.model.VoiceInfo;
 import com.ai.audio.service.AudioService;
 import com.ai.testsupport.SliceWebMvcTest;
-import com.explore.errors.DomainException;
+import com.lab.errors.DomainException;
 import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

@@ -8,7 +8,7 @@ spring:
     oauth2:
       resourceserver:
         jwt:
-          # Explore IAM access tokens (native apps, API Bearer, SCIM). Blank turns validation off;
+          # IAM access tokens (native apps, API Bearer, SCIM). Blank turns validation off;
           # local dev sets SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUERURI in .env.
           issuer-uri: ""
           authorities-claim-name: scope
@@ -37,7 +37,7 @@ spring:
         type: SYNC
         stdio: false
         protocol: STREAMABLE
-        name: explore-ai-mcp-server
+        name: ai-mcp-server
         version: "1.0.0"
         description: AI Explore MCP Server with RAG, Weather, and Chat tools
         annotation-scanner:
@@ -76,7 +76,7 @@ spring:
           model: claude-sonnet-5
 
   datasource:
-    url: ${H2_URL:jdbc:h2:file:./data/explore-ai;AUTO_SERVER=TRUE}
+    url: ${H2_URL:jdbc:h2:file:./data/ai;AUTO_SERVER=TRUE}
     username: ${H2_USER:sa}
     password: ${H2_PASSWORD:}
     driver-class-name: org.h2.Driver
@@ -114,7 +114,7 @@ server:
   servlet:
     session:
       cookie:
-        # Distinct from explore-iam JSESSIONID — browsers ignore port on localhost.
+        # Distinct from iam JSESSIONID — browsers ignore port on localhost.
         name: EASESSIONID
         same-site: lax
   tomcat:
@@ -180,19 +180,19 @@ app:
       enabled: ${AI_TOOL_SEARCH_ENABLED:false}
     tts:
       enabled: ${TTS_ENABLED:true}
-      # Default: explore-ml speech (local Qwen3-TTS). Set TTS_PROVIDER=openai for OpenAI.
+      # Default: ml speech (local Qwen3-TTS). Set TTS_PROVIDER=openai for OpenAI.
       provider: ${TTS_PROVIDER:speech}
       model: ${TTS_MODEL:gpt-4o-mini-tts}
       voice: ${TTS_VOICE:alloy}
       api-key: ${TTS_API_KEY:${OPENAI_API_KEY:}}
       base-url: ${TTS_BASE_URL:https://api.openai.com/v1}
-      speech-base-url: ${EXPLORE_ML_API_URL:http://localhost:8000}
+      speech-base-url: ${ML_API_URL:http://localhost:8000}
       speech:
         connect-timeout: 5s
         read-timeout: 120s
   asr:
     speech:
-      base-url: ${EXPLORE_ML_API_URL:http://localhost:8000}
+      base-url: ${ML_API_URL:http://localhost:8000}
       connect-timeout: 5s
   cors:
     allowed-origin-patterns:
@@ -202,8 +202,8 @@ app:
       - http://127.0.0.1:4200
       - http://127.0.0.1:4000
       - http://127.0.0.1:4321
-      - https://explore-ai-git-*-felixzhu97s-projects.vercel.app
-      - https://explore-ai-three.vercel.app
+      - https://ai-git-*-felixzhu97s-projects.vercel.app
+      - https://ai-three.vercel.app
       - https://www.felixzhu.chat
       - https://felixzhu.chat
   anonymous-id:
@@ -225,15 +225,15 @@ app:
       client-id: ${GITHUB_CLIENT_ID:}
       client-secret: ${GITHUB_CLIENT_SECRET:}
       redirect-uri: ${APP_OAUTH_GITHUB_REDIRECT_URI:}
-    explore-iam:
-      enabled: ${APP_OAUTH_EXPLORE_IAM_ENABLED:false}
+    iam:
+      enabled: ${APP_OAUTH_IAM_ENABLED:false}
       client-id: ${EXPLORE_IAM_CLIENT_ID:}
       client-secret: ${EXPLORE_IAM_CLIENT_SECRET:}
       # Issuer for OAuth2 Login; Bearer tokens use spring.security.oauth2.resourceserver.
-      issuer-uri: ${APP_OAUTH_EXPLORE_IAM_ISSUER_URI:http://localhost:9100}
-      redirect-uri: ${APP_OAUTH_EXPLORE_IAM_REDIRECT_URI:}
+      issuer-uri: ${APP_OAUTH_IAM_ISSUER_URI:http://localhost:9100}
+      redirect-uri: ${APP_OAUTH_IAM_REDIRECT_URI:}
   service-auth:
-    api-key: ${EXPLORE_AI_SERVICE_KEY:}
+    api-key: ${AI_SERVICE_KEY:}
   rate-limit:
     enabled: true
     requests-per-window: 60

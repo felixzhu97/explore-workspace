@@ -3,11 +3,11 @@
 
 hide members
 
-title 系统对接关系 — Explore Workspace
+title 系统对接关系 — lab
 
 !include legend-stereotype-integration.puml
 
-package "Explore Workspace\n探索工作区" {
+package "lab\n实验室" {
   package "Integration Config\n对接配置" {
     class IntegrationConfig as "IntegrationConfig\n对接配置" <<Aggregate Root>>
   }

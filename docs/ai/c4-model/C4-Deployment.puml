@@ -17,13 +17,13 @@ Deployment_Node(dev, "Developer workstation", "local/dev") {
     }
     Deployment_Node(jvm, "JVM", "JDK 25 / Gradle") {
         Container(backend_dev, "AI Platform Backend", "Spring Boot 4.1", ":9000 · IAM JWT RS")
-        Container(iam_dev, "Explore IAM", "Spring Boot", ":9100 · OIDC Provider")
-        ContainerDb(h2_dev, "H2 Embedded", "file DB", "./data/explore-ai")
+        Container(iam_dev, "IAM", "Spring Boot", ":9100 · OIDC Provider")
+        ContainerDb(h2_dev, "H2 Embedded", "file DB", "./data/ai")
         ContainerDb(vision_models, "Image Analysis Models", "ONNX + tessdata", "models/")
     }
     Deployment_Node(local_ai, "Local AI (dev)", "optional") {
         Container_Ext(ollama, "Ollama", "embed + vision", ":11434")
-        Container_Ext(speech, "explore-ml speech", "Qwen3-ASR + TTS", ":8000 (one Explore ML app)")
+        Container_Ext(speech, "ml speech", "Qwen3-ASR + TTS", ":8000 (one ML app)")
         Container_Ext(tesseract, "Tesseract", "OCR", "native")
     }
 }
@@ -35,7 +35,7 @@ Deployment_Node(prod, "Production", "Vercel + Render Starter") {
     }
     Deployment_Node(render, "Render Starter", "Docker / JRE 25") {
         Container(backend_prod, "AI Platform Backend", "Spring Boot prod", ":8080")
-        ContainerDb(h2_prod, "H2 File DB", "ephemeral", "/app/data/explore-ai")
+        ContainerDb(h2_prod, "H2 File DB", "ephemeral", "/app/data/ai")
     }
 }
 
@@ -47,7 +47,7 @@ Deployment_Node(cloud, "External services", "HTTPS") {
     System_Ext(resend, "Resend", "Automations email (prod)")
     System_Ext(launchdarkly, "LaunchDarkly", "Feature flags")
     System_Ext(datadog, "Datadog us5", "RUM (browser, optional)")
-    System_Ext(iam_prod, "Explore IAM (Render)", "OIDC Provider + SCIM Client")
+    System_Ext(iam_prod, "IAM (Render)", "OIDC Provider + SCIM Client")
 }
 
 Rel(user, angular_dev, "Uses UI", "HTTP :4200")
@@ -83,7 +83,7 @@ Rel(backend_prod, resend, "Automation mail", "HTTPS")
 note right of prod
   **cloud-minimal prod**
   · Vercel: https://www.felixzhu.chat
-  · Render: explore-ai :8080 (512MB, no javaagent)
+  · Render: ai :8080 (512MB, no javaagent)
   · **On**: module-pipelines / module-skills
   · **Off**: Vision / ASR / MCP / Eval / Ollama
   · Docker bootJar -PcloudMinimal (no ONNX/Tess4J/MCP jars)

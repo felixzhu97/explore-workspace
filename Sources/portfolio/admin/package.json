@@ -17,8 +17,8 @@
   "dependencies": {
     "@emotion/react": "^11.11.0",
     "@emotion/styled": "^11.11.0",
-    "@explore/portfolio-analytics": "workspace:*",
-    "@explore/portfolio-utils": "workspace:*",
+    "@lab/portfolio-analytics": "workspace:*",
+    "@lab/portfolio-utils": "workspace:*",
     "ag-grid-community": "^35.0.0",
     "ag-grid-react": "^35.0.0",
     "react": "^19.0.0",

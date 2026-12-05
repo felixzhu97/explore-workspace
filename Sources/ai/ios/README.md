@@ -1,6 +1,6 @@
 # AI iOS (SwiftUI)
 
-Native iOS app for Explore AI with **in-app** Explore IAM Sign in
+Native iOS app for AI with **in-app** IAM Sign in
 (Authorization Code + PKCE via `ASWebAuthenticationSession`) and a
 **ChatGPT-style chat** surface (text + Qwen ASR/TTS via Speech).
 
@@ -15,9 +15,9 @@ After sign-in the root shows **Chat** (no Home).
 
 - Xcode 16+ / [XcodeGen](https://github.com/yonaskolb/XcodeGen)
 - iOS 17+ simulator or device
-- Local Explore IAM (`http://localhost:9100`) and Explore AI API (`http://localhost:9000`)
+- Local IAM (`http://localhost:9100`) and AI API (`http://localhost:9000`)
   with JWT resource server enabled (`SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUERURI=http://localhost:9100`)
-- Voice / dictation: explore-ml **Speech** on `:8000` (Qwen3-ASR + Qwen3-TTS)
+- Voice / dictation: ml **Speech** on `:8000` (Qwen3-ASR + Qwen3-TTS)
 - Physical device uses Mac LAN host `192.168.3.100` (not `localhost`) for API + IAM
 
 ## Open
@@ -32,13 +32,13 @@ open AI.xcodeproj
 
 1. Start IAM (`:9100`) and AI (`:9000`).
 2. Run the AI scheme on the Simulator.
-3. Tap **Sign in with IAM** — system sheet (client `explore-ai-ios`).
+3. Tap **Sign in with IAM** — system sheet (client `ai-ios`).
 4. Demo user: `demo` / `demo`.
 5. Land on **Chat** (pill composer).
 
 ## Chat (self-test)
 
-1. Start Explore ML (`:8000`), AI (`:9000`), IAM.
+1. Start ML (`:8000`), AI (`:9000`), IAM.
 2. Type in the pill composer and send (↑), or:
    - **Mic** — dictate into the draft (Qwen ASR)
    - **Waveform** — full voice turn (ASR → chat → TTS)

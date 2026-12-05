@@ -3,11 +3,11 @@
 
 hide members
 
-title 系统对接关系 — Explore Commerce
+title 系统对接关系 — Commerce
 
 !include ../../c4-model/legend-stereotype-integration.puml
 
-package "探索 Commerce\nExplore Commerce" {
+package "探索 Commerce\nCommerce" {
   package "Core Domain\n核心领域" {
     class Order as "Order\n订单" <<Entity>>
     class OrderLine as "OrderLine\n订单明细" <<Entity>>

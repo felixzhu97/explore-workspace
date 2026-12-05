@@ -1,6 +1,6 @@
 # Machine learning helpers
 
-One FastAPI app on port **8000** serves six modules. Sibling Explore APIs
+One FastAPI app on port **8000** serves six modules. Sibling APIs
 and the UI call it over loopback.
 
 | Module | Package | Role | Operations |
@@ -79,6 +79,6 @@ pytest -q tests rag/tests     # what CI runs
 ## Container
 
 ```bash
-docker build -t explore-ml server
-docker run -p 8000:8000 --env-file server/.env explore-ml
+docker build -t ml server
+docker run -p 8000:8000 --env-file server/.env ml
 ```
