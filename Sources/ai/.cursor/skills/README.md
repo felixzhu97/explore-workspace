@@ -1,8 +1,11 @@
-# Skills (global)
+# Skills
 
-Repo-local skill copies were removed. Use:
+AI agent skills for this monorepo live at the repository root:
 
-- `~/.cursor/skills/scrum-team/developers/EXPLORE_SKILLS.md`
-- `developer`, `product-owner`, `spring-ai`, and other skills under that folder
+- [`skills/spring-ai/`](../../../skills/spring-ai/) — Spring AI / RAG / tools / MCP
 
-Architecture rule: `~/.cursor/rules/architecture.mdc`
+Cursor discovers them via [`.cursor/skills`](../../../.cursor/skills) → `../skills`.
+The AI Engineer agent is [`.cursor/agents/ai-engineer.md`](../../../.cursor/agents/ai-engineer.md).
+
+Other scrum skills (developer, product-owner, …) remain under
+`~/.cursor/skills/` until lifted separately.
