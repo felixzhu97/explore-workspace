@@ -1,0 +1,42 @@
+name: Build Container Images
+
+on:
+  push:
+    branches: [main]
+    paths: &paths
+      - "Sources/ai/server/**"
+      - "Sources/iam/server/**"
+      - "Sources/iam/console/**"
+      - "Sources/shared/**"
+      - "build-logic/**"
+      - "gradle/**"
+      - "*.gradle.kts"
+      - "gradle.properties"
+      - "pnpm-lock.yaml"
+      - ".github/workflows/build-container-images.yml"
+      - ".github/workflows/reusable-build-container-image.yml"
+  pull_request:
+    paths: *paths
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build Container Images
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - dockerfile: Sources/ai/server/Dockerfile
+            tag: ai
+          - dockerfile: Sources/iam/server/Dockerfile
+            tag: iam
+    uses: ./.github/workflows/reusable-build-container-image.yml
+    with:
+      dockerfile: ${{ matrix.dockerfile }}
+      tag: ${{ matrix.tag }}

@@ -1,4 +1,4 @@
-name: CI
+name: Continuous Integration
 
 on:
   push:
@@ -9,8 +9,10 @@ permissions:
   contents: read
 
 jobs:
-  main:
+  verify-affected-projects:
+    name: Verify Affected Projects
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     env:
       # Only pushes to main may write to the remote cache; pull requests read
       # only, and fork pull requests get no secrets and use the local cache.

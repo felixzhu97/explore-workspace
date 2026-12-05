@@ -1,0 +1,26 @@
+name: Build Container Image
+
+on:
+  workflow_call:
+    inputs:
+      dockerfile:
+        description: Path to the Dockerfile
+        required: true
+        type: string
+      tag:
+        description: Local image tag
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build Container Image
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build image
+        run: docker build -f "${{ inputs.dockerfile }}" -t "${{ inputs.tag }}" .
