@@ -40,7 +40,7 @@ FinPulse 单体仓的 PlantUML C4 图。
 - Admin — React + Vite + Emotion: Vite 默认
 - Portal — React + Vite + Emotion: Vite 默认
 - Mobile — React Native + Expo: Expo
-- Java API — Spring Boot（Bazel `//:server`）: **8801**（入口）
+- Java API — Spring Boot（Gradle `:portfolio-server`）: **8801**（入口）
 - Python Analytics — FastAPI: **8800**
 - DB — Postgres（Docker）/ H2 本地偏好: —
 
