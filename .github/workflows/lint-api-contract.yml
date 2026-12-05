@@ -1,0 +1,35 @@
+name: Lint API Contract
+
+on:
+  push:
+    branches: [main]
+    paths: &paths
+      - "Sources/chat/im-contract/**"
+      - "Sources/chat/.spectral.yml"
+      - ".github/workflows/lint-api-contract.yml"
+  pull_request:
+    paths: *paths
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Lint API Contract
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: Sources/chat
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm dlx @stoplight/spectral-cli@6.15.0 lint im-contract/openapi.yaml -r .spectral.yml
