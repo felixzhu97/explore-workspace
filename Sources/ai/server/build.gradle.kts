@@ -23,6 +23,8 @@ dependencies {
     implementation(project(":shared-provisioning"))
     implementation(project(":shared-identity"))
     implementation(project(":shared-kernel"))
+    implementation(project(":shared-llm"))
+    implementation(project(":shared-tools"))
     implementation("org.springframework.boot:spring-boot-starter-web")
     implementation("org.springframework.boot:spring-boot-starter-websocket")
     implementation("org.springframework.boot:spring-boot-starter-actuator")

@@ -1,4 +1,4 @@
-package com.ai.common.infra.llm;
+package com.lab.llm.channel;
 
 import java.util.Objects;
 import java.util.Optional;
@@ -7,8 +7,7 @@ import reactor.core.publisher.Flux;
 import reactor.core.publisher.Sinks;
 
 /**
- * Request-scoped sink for tool/source JSON events during chat streaming. Each item is a JSON object
- * string ({@code type}=tool_call|tool_result|sources) sent as SSE data. Channels are keyed by
+ * Request-scoped sink for tool/source JSON events during streaming. Channels are keyed by
  * session/request id — never shared via a global stack peek.
  */
 public final class ToolEventChannel {
@@ -29,7 +28,7 @@ public final class ToolEventChannel {
     return sink;
   }
 
-  /** Records whose data tools may read while the channel is open; cleared by {@link #close}. */
+  /** Records whose data tools may read while the channel is open. */
   public static void bindOwnerId(String channelId, String ownerId) {
     OWNER_BY_ID.put(channelId, ownerId);
   }
@@ -73,7 +72,7 @@ public final class ToolEventChannel {
     return sink.asFlux();
   }
 
-  /** Completes and removes the channel's sink, unbinding it from the current thread if bound. */
+  /** Completes and removes the channel's sink. */
   public static void closeChannel(String channelId) {
     if (channelId == null) {
       return;

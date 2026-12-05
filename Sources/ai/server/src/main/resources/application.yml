@@ -263,6 +263,19 @@ app:
     from: ${APP_MAIL_FROM:onboarding@resend.dev}
     resend-api-key: ${APP_MAIL_RESEND_API_KEY:}
     resend-base-url: ${APP_MAIL_RESEND_BASE_URL:https://api.resend.com}
+  agent:
+    loop:
+      max-tool-rounds: ${APP_AGENT_LOOP_MAX_ROUNDS:8}
+      tool-search-enabled: ${AI_TOOL_SEARCH_ENABLED:false}
+      compress-after-chars: ${APP_AGENT_LOOP_COMPRESS_AFTER:}
+  tools:
+    system:
+      # Shared Grep/Glob/Read/Write/Bash; off by default until allow-roots are set.
+      enabled: ${APP_TOOLS_SYSTEM_ENABLED:false}
+      allow-roots: []
+      read-enabled: true
+      write-enabled: false
+      shell-enabled: false
   agent-skills:
     enabled: ${AGENT_SKILLS_ENABLED:false}
     ids: []

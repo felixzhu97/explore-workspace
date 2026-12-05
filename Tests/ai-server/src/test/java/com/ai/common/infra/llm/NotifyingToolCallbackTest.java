@@ -2,6 +2,7 @@ package com.ai.common.infra.llm;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import com.lab.llm.channel.ToolEventChannel;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.AfterEach;

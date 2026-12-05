@@ -1,9 +1,9 @@
 package com.ai.mcp.infra.server;
 
 import com.ai.chat.service.ChatService;
-import com.ai.common.service.llm.DocumentSearchTool;
 import com.ai.rag.infra.config.RagProperties;
 import com.ai.tools.infra.tools.WeatherTools;
+import com.lab.tools.spi.DocumentSearchTool;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.ai.mcp.annotation.McpResource;
