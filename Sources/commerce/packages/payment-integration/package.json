@@ -20,9 +20,9 @@
     "typescript": "^5.2.2"
   },
   "devDependencies": {
-    "esbuild": "^0.20.2",
+    "esbuild": "^0.28.1",
     "eslint": "^8.48.0",
-    "vitest": "^1.4.0"
+    "vitest": "^3.2.5"
   },
   "peerDependencies": {
     "alipay-sdk": "*",

@@ -25,9 +25,9 @@
   "devDependencies": {
     "@types/react": "^19",
     "@vitest/coverage-v8": "^1.6.1",
-    "esbuild": "^0.20.2",
+    "esbuild": "^0.28.1",
     "eslint": "^8.48.0",
     "react": "^19",
-    "vitest": "^1.4.0"
+    "vitest": "^3.2.5"
   }
 }
